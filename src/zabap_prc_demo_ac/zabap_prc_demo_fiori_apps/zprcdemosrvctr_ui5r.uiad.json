@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Demo: Service Contract"
+  },
+  "ui5AppDetails": {
+    "appId": "abap.demo.processingcenter.demosrvctr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9F8F22CC4CD7428D2E796C417C062539F1E745D9_TM",
+    "semanticObject": "ABAP_PRC_Demo_ServiceContract",
+    "action": "show",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9F8F22CC4CD7428D2E796C417C062539F1E745D9_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Demo: Service Contract",
+        "subtitle": "Mass Rate Adjustment"
+      }
+    }
+  ]
+}

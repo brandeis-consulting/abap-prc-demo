@@ -3,8 +3,8 @@
  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
   <asx:values>
    <DEVC>
-    <CTEXT>ABAP-PRC Demo: Fiori apps (on-premise)</CTEXT>
-    <SRV_CHECK>X</SRV_CHECK>
+    <CTEXT>ABAP-PRC Demo: Fiori-Apps (BSP) - ABAP Cloud</CTEXT>
+    <PACKKIND>5</PACKKIND>
    </DEVC>
   </asx:values>
  </asx:abap>
