@@ -1,0 +1,14 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DDLS/ZR_PRC_DEMO_BR_PPPRC/00001 DDDDLSRC02BT, maxlen=60
+msgid "BAPI & RAP 4: Order (post-proc. w. PRC)"
+msgstr "BAPI & RAP 4: Auftrag (Folgeverarb. mit PRC)"
+
+#: DDLT/ZR_PRC_DEMO_BR_PPPRC/00001 DDDDLSRCT, maxlen=60
+msgid "BAPI & RAP 4: Order (post-processing with PRC)"
+msgstr "BAPI & RAP 4: Auftrag (Folgeverarbeitung mit PRC)"

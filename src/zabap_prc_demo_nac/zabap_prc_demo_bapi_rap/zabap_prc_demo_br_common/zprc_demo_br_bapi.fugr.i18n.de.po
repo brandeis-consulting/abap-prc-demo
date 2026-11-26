@@ -1,0 +1,26 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: FNC1/Z_PRC_DEMO_BR_MAINTAIN ZPRC_DEMO_BR_BAPI/TFTIT 00001, maxlen=74
+msgid "ABAP-PRC Demo BAPI & RAP: BAPI A create/change"
+msgstr "ABAP-PRC Demo BAPI & RAP: BAPI A anlegen/ändern"
+
+#: FNC1/Z_PRC_DEMO_BR_FOLLOWUP ZPRC_DEMO_BR_BAPI/TFTIT 00001, maxlen=74
+msgid "ABAP-PRC Demo BAPI & RAP: BAPI B follow-up"
+msgstr "ABAP-PRC Demo BAPI & RAP: BAPI B Folgebeleg"
+
+#: FNC1/Z_PRC_DEMO_BR_POST ZPRC_DEMO_BR_BAPI/TFTIT 00001, maxlen=74
+msgid "ABAP-PRC Demo BAPI & RAP: Update module BAPI A"
+msgstr "ABAP-PRC Demo BAPI & RAP: Verbuchungsbaustein BAPI A"
+
+#: FNC1/Z_PRC_DEMO_BR_FOLLOWUP_POST ZPRC_DEMO_BR_BAPI/TFTIT 00001, maxlen=74
+msgid "ABAP-PRC Demo BAPI & RAP: Update module BAPI B"
+msgstr "ABAP-PRC Demo BAPI & RAP: Verbuchungsbaustein BAPI B"
+
+#: LBT1/ZPRC_DEMO_BR_BAPI/AREAT 00001, maxlen=40
+msgid "BAPI and RAP: Demo BAPIs"
+msgstr "BAPI und RAP: Demo-BAPIs"

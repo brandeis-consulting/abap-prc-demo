@@ -80,15 +80,6 @@
      <MASK>  CUKY</MASK>
     </DD03P>
    </DD03P_TABLE>
-   <I18N_LANGS>
-    <LANGU>D</LANGU>
-   </I18N_LANGS>
-   <DD02_TEXTS>
-    <item>
-     <DDLANGUAGE>D</DDLANGUAGE>
-     <DDTEXT>BAPI &amp; Jobs: Demo-Auftrag (Job-Eingabe)</DDTEXT>
-    </item>
-   </DD02_TEXTS>
    <TABL_EXTRAS>
     <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
    </TABL_EXTRAS>

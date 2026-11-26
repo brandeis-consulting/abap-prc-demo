@@ -1,0 +1,50 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRC_DEMO_CONS_CHECK/STEXT, maxlen=60
+msgid "ABAP-PRC Demo: Consistency check"
+msgstr "ABAP-PRC Demo: Konsistenzprüfung"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK004/TEXT, maxlen=73
+msgid "Consistency check of service contract &1 scheduled"
+msgstr "Konsistenzprüfung von Servicevertrag &1 eingeplant"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK010/TEXT, maxlen=73
+msgid "Consistency check run for all unreleased service contracts started"
+msgstr "Konsistenzprüfung aller nicht freigegebenen Serviceverträge gestartet"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK001/TEXT, maxlen=73
+msgid "Item &1: equipment &2 is already in released contract &3"
+msgstr "Position &1: Equipment &2 ist bereits im freigegebenen Vertrag &3"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK008/TEXT, maxlen=73
+msgid "Service contract &1"
+msgstr "Servicevertrag &1"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK005/TEXT, maxlen=73
+msgid "Service contract &1 is already released"
+msgstr "Servicevertrag &1 ist bereits freigegeben"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK006/TEXT, maxlen=73
+msgid "Service contract &1 is consistent"
+msgstr "Servicevertrag &1 ist konsistent"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK009/TEXT, maxlen=73
+msgid "Service contract &1 not found"
+msgstr "Servicevertrag &1 nicht gefunden"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK003/TEXT, maxlen=73
+msgid "Service contract &1 not released: resolve the findings first"
+msgstr "Servicevertrag &1 nicht freigegeben: zuerst die Befunde beheben"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK002/TEXT, maxlen=73
+msgid "Service contract &1 released"
+msgstr "Servicevertrag &1 freigegeben"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK007/TEXT, maxlen=73
+msgid "Service contract &1: &2 finding(s) - correct them and check again"
+msgstr "Servicevertrag &1: &2 Befund(e) - korrigieren und erneut prüfen"

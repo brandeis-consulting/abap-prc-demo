@@ -1,0 +1,18 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: VALU/ZPRC_DEMO_ERROR_STATUS/DDTEXT 00001, maxlen=60
+msgid "Contains Error"
+msgstr "Enthält Fehler"
+
+#: DOMA/ZPRC_DEMO_ERROR_STATUS/DDTEXT A, maxlen=60
+msgid "Error Status"
+msgstr "Fehlerstatus"
+
+#: VALU/ZPRC_DEMO_ERROR_STATUS/DDTEXT 00002, maxlen=60
+msgid "No Error"
+msgstr "Kein Fehler"

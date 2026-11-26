@@ -1,0 +1,38 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRC_DEMO_ADJUST_RUN/STEXT, maxlen=60
+msgid "Adjustment Run"
+msgstr "Anpassungslauf"
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN003/TEXT, maxlen=73
+msgid "Billing plan overlap, settlement period violates item contract duration."
+msgstr "Fakturaplan überlappt, Abrechnungszeitraum verletzt Laufzeit der Pos."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN002/TEXT, maxlen=73
+msgid "Contract &1 - &2: rate component adjusted."
+msgstr "Vertrag &1 - &2: Preiskomponente angepasst."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN009/TEXT, maxlen=73
+msgid "Contract &1:"
+msgstr "Vertrag &1:"
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN004/TEXT, maxlen=73
+msgid "Contract &1: Locked by another user."
+msgstr "Vertrag &1: Von einem anderen Benutzer gesperrt."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN006/TEXT, maxlen=73
+msgid "Contract &1: Successfully processed."
+msgstr "Vertrag &1: Erfolgreich verarbeitet."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN005/TEXT, maxlen=73
+msgid "Contract &1: Sum of billing plan items deviates from item net value."
+msgstr "Vertrag &1: Summe der Fakturaplanpositionen weicht vom Nettowert ab."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN001/TEXT, maxlen=73
+msgid "No rate components to process."
+msgstr "Keine Preiskomponenten zu verarbeiten."

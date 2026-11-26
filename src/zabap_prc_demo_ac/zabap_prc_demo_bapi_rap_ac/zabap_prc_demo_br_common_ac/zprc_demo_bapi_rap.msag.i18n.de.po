@@ -1,0 +1,82 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRC_DEMO_BAPI_RAP/STEXT, maxlen=60
+msgid "BAPI and RAP: Messages"
+msgstr "BAPI und RAP: Meldungen"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 001/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Description is missing"
+msgstr "Demo-Meldung - BAPI A: Beschreibung fehlt"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 010/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Document &1 saved successfully"
+msgstr "Demo-Meldung - BAPI A: Beleg &1 erfolgreich gesichert"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 004/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: No authorization for ZPRC_PROC"
+msgstr "Demo-Meldung - BAPI A: Keine Berechtigung für ZPRC_PROC"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 005/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Number assignment locked by &1"
+msgstr "Demo-Meldung - BAPI A: Nummernvergabe gesperrt durch &1"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 020/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Check before save: Error message"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Prüfung vor Sichern: Fehlermeldung"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 021/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Save: Error message"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Sichern: Fehlermeldung"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 024/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Save: Lock error (locked by &1)"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Sichern: Sperrfehler (Sperre: &1)"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 022/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Save: MESSAGE E"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Sichern: MESSAGE E"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 023/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Save: MESSAGE X"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Sichern: MESSAGE X"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 025/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Update task: MESSAGE A"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Verbuchung: MESSAGE A"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 026/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Provoked - Update task: MESSAGE X"
+msgstr "Demo-Meldung - BAPI A: Provoziert - Verbuchung: MESSAGE X"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 003/TEXT, maxlen=73
+msgid "Demo Message - BAPI B: Document &1 not found on database"
+msgstr "Demo-Meldung - BAPI B: Beleg &1 nicht auf der Datenbank gefunden"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 011/TEXT, maxlen=73
+msgid "Demo Message - BAPI B: Follow-up document for &1 saved successfully"
+msgstr "Demo-Meldung - BAPI B: Folgebeleg zu &1 erfolgreich gesichert"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 031/TEXT, maxlen=73
+msgid "Demo Message - PRC: &1 resumed asynchronously - refresh for the result"
+msgstr "Demo-Meldung - PRC: &1 asynchron fortgesetzt - Ergebnis per Aktualisieren"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 030/TEXT, maxlen=73
+msgid "Demo Message - PRC: &1 started asynchronously - refresh for the result"
+msgstr "Demo-Meldung - PRC: &1 asynchron gestartet - Ergebnis per Aktualisieren"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 033/TEXT, maxlen=73
+msgid "Demo Message - PRC: Follow-up created for legacy document &1"
+msgstr "Demo-Meldung - PRC: Folgebeleg zu Legacy-Beleg &1 angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 032/TEXT, maxlen=73
+msgid "Demo Message - PRC: Legacy document &1 created"
+msgstr "Demo-Meldung - PRC: Legacy-Beleg &1 angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_RAP 006/TEXT, maxlen=73
+msgid "Demo Message - PRC: No legacy document found for order &1"
+msgstr "Demo-Meldung - PRC: Kein Legacy-Beleg zu Auftrag &1 gefunden"

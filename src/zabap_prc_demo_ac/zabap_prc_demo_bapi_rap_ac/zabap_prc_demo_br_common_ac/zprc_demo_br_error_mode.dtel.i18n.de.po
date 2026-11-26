@@ -1,0 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DTEL/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT, maxlen=60
+msgid "BAPI & RAP: Provoked error mode"
+msgstr "BAPI & RAP: Provozierter Fehlermodus"
+
+#: DTEL/ZPRC_DEMO_BR_ERROR_MODE/SCRTEXT_S, maxlen=10
+msgid "Error mode"
+msgstr "Fehlermod."
+
+#: DTEL/ZPRC_DEMO_BR_ERROR_MODE/REPTEXT, maxlen=19
+#: DTEL/ZPRC_DEMO_BR_ERROR_MODE/SCRTEXT_L, maxlen=19
+#: DTEL/ZPRC_DEMO_BR_ERROR_MODE/SCRTEXT_M, maxlen=19
+msgid "Provoked error mode"
+msgstr "Prov. Fehlermodus"

@@ -1,0 +1,66 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DOMA/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT A, maxlen=60
+msgid "BAPI & Jobs: Provoked error"
+msgstr "BAPI & Jobs: Provozierter Fehler"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00004, maxlen=60
+msgid "BAPI A: COMMIT WORK"
+msgstr "BAPI A: COMMIT WORK"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00001, maxlen=60
+msgid "BAPI A: Error message"
+msgstr "BAPI A: Fehlermeldung"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00005, maxlen=60
+msgid "BAPI A: Lock error"
+msgstr "BAPI A: Sperrfehler"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00002, maxlen=60
+msgid "BAPI A: MESSAGE E"
+msgstr "BAPI A: MESSAGE E"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00003, maxlen=60
+msgid "BAPI A: MESSAGE X"
+msgstr "BAPI A: MESSAGE X"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00006, maxlen=60
+msgid "BAPI A: Update task MESSAGE A"
+msgstr "BAPI A: Verbuchung MESSAGE A"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00007, maxlen=60
+msgid "BAPI A: Update task MESSAGE X"
+msgstr "BAPI A: Verbuchung MESSAGE X"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00011, maxlen=60
+msgid "BAPI B: COMMIT WORK"
+msgstr "BAPI B: COMMIT WORK"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00008, maxlen=60
+msgid "BAPI B: Error message"
+msgstr "BAPI B: Fehlermeldung"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00012, maxlen=60
+msgid "BAPI B: Lock error"
+msgstr "BAPI B: Sperrfehler"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00009, maxlen=60
+msgid "BAPI B: MESSAGE E"
+msgstr "BAPI B: MESSAGE E"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00010, maxlen=60
+msgid "BAPI B: MESSAGE X"
+msgstr "BAPI B: MESSAGE X"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00013, maxlen=60
+msgid "BAPI B: Update task MESSAGE A"
+msgstr "BAPI B: Verbuchung MESSAGE A"
+
+#: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00014, maxlen=60
+msgid "BAPI B: Update task MESSAGE X"
+msgstr "BAPI B: Verbuchung MESSAGE X"

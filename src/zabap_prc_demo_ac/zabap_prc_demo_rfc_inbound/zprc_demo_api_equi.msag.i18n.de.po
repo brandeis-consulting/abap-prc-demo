@@ -1,0 +1,62 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRC_DEMO_API_EQUI/STEXT, maxlen=60
+msgid "Create Equipment"
+msgstr "Equipment anlegen"
+
+#: MESS/ZPRC_DEMO_API_EQUI 009/TEXT, maxlen=73
+msgid "Equipment &1:"
+msgstr "Equipment &1:"
+
+#: MESS/ZPRC_DEMO_API_EQUI 004/TEXT, maxlen=73
+msgid "Equipment created."
+msgstr "Equipment angelegt."
+
+#: MESS/ZPRC_DEMO_API_EQUI 011/TEXT, maxlen=73
+msgid "Equipment creation not successful."
+msgstr "Anlegen des Equipments nicht erfolgreich."
+
+#: MESS/ZPRC_DEMO_API_EQUI 003/TEXT, maxlen=73
+msgid "Equipment exists already."
+msgstr "Equipment existiert bereits."
+
+#: MESS/ZPRC_DEMO_API_EQUI 008/TEXT, maxlen=73
+msgid "Equipment installed on Truck 0815."
+msgstr "Equipment auf Lkw 0815 eingebaut."
+
+#: MESS/ZPRC_DEMO_API_EQUI 013/TEXT, maxlen=73
+msgid "Equipment requires installation."
+msgstr "Equipment erfordert Einbau."
+
+#: MESS/ZPRC_DEMO_API_EQUI 012/TEXT, maxlen=73
+msgid "Equipment requires no installation."
+msgstr "Equipment erfordert keinen Einbau."
+
+#: MESS/ZPRC_DEMO_API_EQUI 005/TEXT, maxlen=73
+msgid "Error during assignment of serial number 4711 to Sales Order SO000 - 01."
+msgstr "Fehler beim Zuordnen der Serialnummer 4711 zu Kundenauftrag SO000 - 01."
+
+#: MESS/ZPRC_DEMO_API_EQUI 006/TEXT, maxlen=73
+msgid "Linked equipment to SalesOrder SO002-04."
+msgstr "Equipment mit Kundenauftrag SO002-04 verknüpft."
+
+#: MESS/ZPRC_DEMO_API_EQUI 001/TEXT, maxlen=73
+msgid "No serial number provided."
+msgstr "Keine Serialnummer angegeben."
+
+#: MESS/ZPRC_DEMO_API_EQUI 002/TEXT, maxlen=73
+msgid "Successfully validated."
+msgstr "Erfolgreich geprüft."
+
+#: MESS/ZPRC_DEMO_API_EQUI 007/TEXT, maxlen=73
+msgid "Superordinate equipment 0815 has errors."
+msgstr "Übergeordnetes Equipment 0815 hat Fehler."
+
+#: MESS/ZPRC_DEMO_API_EQUI 010/TEXT, maxlen=73
+msgid "Validation not successful."
+msgstr "Prüfung nicht erfolgreich."

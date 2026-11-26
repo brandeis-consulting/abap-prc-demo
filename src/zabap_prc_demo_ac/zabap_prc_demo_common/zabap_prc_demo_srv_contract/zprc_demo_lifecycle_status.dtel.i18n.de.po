@@ -1,0 +1,17 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DTEL/ZPRC_DEMO_LIFECYCLE_STATUS/SCRTEXT_S, maxlen=9
+msgid "Lifecycle"
+msgstr "Lebensz."
+
+#: DTEL/ZPRC_DEMO_LIFECYCLE_STATUS/DDTEXT, maxlen=60
+#: DTEL/ZPRC_DEMO_LIFECYCLE_STATUS/REPTEXT, maxlen=16
+#: DTEL/ZPRC_DEMO_LIFECYCLE_STATUS/SCRTEXT_L, maxlen=16
+#: DTEL/ZPRC_DEMO_LIFECYCLE_STATUS/SCRTEXT_M, maxlen=16
+msgid "Lifecycle Status"
+msgstr "Lebenszyklusstatus"

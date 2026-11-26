@@ -1,0 +1,17 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DTEL/ZPRC_DEMO_ERROR_STATUS/SCRTEXT_S, maxlen=5
+msgid "Error"
+msgstr "Fehl."
+
+#: DTEL/ZPRC_DEMO_ERROR_STATUS/DDTEXT, maxlen=60
+#: DTEL/ZPRC_DEMO_ERROR_STATUS/REPTEXT, maxlen=12
+#: DTEL/ZPRC_DEMO_ERROR_STATUS/SCRTEXT_L, maxlen=12
+#: DTEL/ZPRC_DEMO_ERROR_STATUS/SCRTEXT_M, maxlen=12
+msgid "Error Status"
+msgstr "Fehlerstatus"

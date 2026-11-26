@@ -69,68 +69,6 @@
      <TEXT>Consistency check run for all unreleased service contracts started</TEXT>
     </T100>
    </T100>
-   <I18N_LANGS>
-    <LANGU>D</LANGU>
-   </I18N_LANGS>
-   <T100T>
-    <T100T>
-     <SPRSL>D</SPRSL>
-     <ARBGB>ZPRC_DEMO_CONS_CHECK</ARBGB>
-     <STEXT>ABAP-PRC Demo: Konsistenzprüfung</STEXT>
-    </T100T>
-   </T100T>
-   <T100_TEXTS>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>001</MSGNR>
-     <TEXT>Position &amp;1: Equipment &amp;2 ist bereits im freigegebenen Vertrag &amp;3</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>002</MSGNR>
-     <TEXT>Servicevertrag &amp;1 freigegeben</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>003</MSGNR>
-     <TEXT>Servicevertrag &amp;1 nicht freigegeben: zuerst die Befunde beheben</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>004</MSGNR>
-     <TEXT>Konsistenzprüfung von Servicevertrag &amp;1 eingeplant</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>005</MSGNR>
-     <TEXT>Servicevertrag &amp;1 ist bereits freigegeben</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>006</MSGNR>
-     <TEXT>Servicevertrag &amp;1 ist konsistent</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>007</MSGNR>
-     <TEXT>Servicevertrag &amp;1: &amp;2 Befund(e) - korrigieren und erneut prüfen</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>008</MSGNR>
-     <TEXT>Servicevertrag &amp;1</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>009</MSGNR>
-     <TEXT>Servicevertrag &amp;1 nicht gefunden</TEXT>
-    </item>
-    <item>
-     <SPRSL>D</SPRSL>
-     <MSGNR>010</MSGNR>
-     <TEXT>Konsistenzprüfung aller nicht freigegebenen Serviceverträge gestartet</TEXT>
-    </item>
-   </T100_TEXTS>
   </asx:values>
  </asx:abap>
 </abapGit>

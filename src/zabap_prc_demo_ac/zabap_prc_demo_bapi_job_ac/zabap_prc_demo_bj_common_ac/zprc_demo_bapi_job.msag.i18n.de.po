@@ -1,0 +1,90 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 018/TEXT, maxlen=73
+msgid "&1: &2&3&4"
+msgstr "&1: &2&3&4"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 014/TEXT, maxlen=73
+msgid "&1: Demo Message - Job: Processed completely"
+msgstr "&1: Demo-Meldung - Job: Vollständig verarbeitet"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 017/TEXT, maxlen=73
+msgid "&1: Demo Message - Job: Processing started"
+msgstr "&1: Demo-Meldung - Job: Verarbeitung gestartet"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 013/TEXT, maxlen=73
+msgid "&1: Demo Message - Job: Update task failed"
+msgstr "&1: Demo-Meldung - Job: Verbuchung fehlgeschlagen"
+
+#: MSAG/ZPRC_DEMO_BAPI_JOB/STEXT, maxlen=60
+msgid "BAPI and Jobs: Messages"
+msgstr "BAPI und Jobs: Meldungen"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 020/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - Error message"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - Fehlermeldung"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 023/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - Lock error (locked by &2)"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - Sperrfehler (Sperre: &2)"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 021/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - MESSAGE E"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - MESSAGE E"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 022/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - MESSAGE X"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - MESSAGE X"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 024/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - Update task MESSAGE A"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - Verbuchung MESSAGE A"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 025/TEXT, maxlen=73
+msgid "Demo Message - BAPI &1: Provoked - Update task MESSAGE X"
+msgstr "Demo-Meldung - BAPI &1: Provoziert - Verbuchung MESSAGE X"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 001/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Description is missing"
+msgstr "Demo-Meldung - BAPI A: Beschreibung fehlt"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 010/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Document &2 saved successfully"
+msgstr "Demo-Meldung - BAPI A: Beleg &2 erfolgreich gesichert"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 003/TEXT, maxlen=73
+msgid "Demo Message - BAPI A: Number assignment locked by &1"
+msgstr "Demo-Meldung - BAPI A: Nummernvergabe gesperrt durch &1"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 002/TEXT, maxlen=73
+msgid "Demo Message - BAPI B: Document &1 not found on database"
+msgstr "Demo-Meldung - BAPI B: Beleg &1 nicht auf der Datenbank gefunden"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 011/TEXT, maxlen=73
+msgid "Demo Message - BAPI B: Follow-up document for &2 saved successfully"
+msgstr "Demo-Meldung - BAPI B: Folgebeleg zu &2 erfolgreich gesichert"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 016/TEXT, maxlen=73
+msgid "Demo Message - Job: &1 demo orders created"
+msgstr "Demo-Meldung - Job: &1 Demo-Aufträge angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 015/TEXT, maxlen=73
+msgid "Demo Message - Job: &1 orders selected, &2 completed, &3 failed"
+msgstr "Demo-Meldung - Job: &1 Aufträge selektiert, &2 fertig, &3 fehlgeschlagen"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 004/TEXT, maxlen=73
+msgid "Demo Message - Job: No legacy document found for order &1"
+msgstr "Demo-Meldung - Job: Kein Legacy-Beleg zu Auftrag &1 gefunden"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 031/TEXT, maxlen=73
+msgid "Demo Message - PRC: Follow-up created for legacy document &1"
+msgstr "Demo-Meldung - PRC: Folgebeleg zu Legacy-Beleg &1 angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB 030/TEXT, maxlen=73
+msgid "Demo Message - PRC: Legacy document &1 created"
+msgstr "Demo-Meldung - PRC: Legacy-Beleg &1 angelegt"

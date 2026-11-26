@@ -1,0 +1,42 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DOMA/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT A, maxlen=60
+msgid "BAPI & RAP: Provoked error mode"
+msgstr "BAPI & RAP: Provozierter Fehlermodus"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00001, maxlen=60
+msgid "Check before save: Error message"
+msgstr "Prüfung vor dem Sichern: Fehlermeldung"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00005, maxlen=60
+msgid "Save: COMMIT WORK"
+msgstr "Sichern: COMMIT WORK"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00002, maxlen=60
+msgid "Save: Error message"
+msgstr "Sichern: Fehlermeldung"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00006, maxlen=60
+msgid "Save: Lock error"
+msgstr "Sichern: Sperrfehler"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00003, maxlen=60
+msgid "Save: MESSAGE E"
+msgstr "Sichern: MESSAGE E"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00004, maxlen=60
+msgid "Save: MESSAGE X"
+msgstr "Sichern: MESSAGE X"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00007, maxlen=60
+msgid "Update task: MESSAGE A"
+msgstr "Verbuchung: MESSAGE A"
+
+#: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00008, maxlen=60
+msgid "Update task: MESSAGE X"
+msgstr "Verbuchung: MESSAGE X"

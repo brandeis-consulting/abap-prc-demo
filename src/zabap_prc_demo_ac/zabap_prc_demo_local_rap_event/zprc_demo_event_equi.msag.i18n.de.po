@@ -1,0 +1,30 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MESS/ZPRC_DEMO_EVENT_EQUI001/TEXT, maxlen=73
+msgid "Equipment &1 assigned to service contract &2, item &3"
+msgstr "Equipment &1 Servicevertrag &2, Position &3 zugeordnet"
+
+#: MESS/ZPRC_DEMO_EVENT_EQUI002/TEXT, maxlen=73
+msgid "Equipment &1 could not be assigned to a service contract"
+msgstr "Equipment &1 konnte keinem Servicevertrag zugeordnet werden"
+
+#: MESS/ZPRC_DEMO_EVENT_EQUI005/TEXT, maxlen=73
+msgid "Equipment &1:"
+msgstr "Equipment &1:"
+
+#: MSAG/ZPRC_DEMO_EVENT_EQUI/STEXT, maxlen=60
+msgid "Event Handling for equipments"
+msgstr "Event-Verarbeitung für Equipments"
+
+#: MESS/ZPRC_DEMO_EVENT_EQUI003/TEXT, maxlen=73
+msgid "No free item in an open or in-process service contract"
+msgstr "Keine freie Position in einem offenen oder laufenden Servicevertrag"
+
+#: MESS/ZPRC_DEMO_EVENT_EQUI004/TEXT, maxlen=73
+msgid "Service contract &1 is locked - the assignment will be retried"
+msgstr "Servicevertrag &1 ist gesperrt - die Zuordnung wird wiederholt"

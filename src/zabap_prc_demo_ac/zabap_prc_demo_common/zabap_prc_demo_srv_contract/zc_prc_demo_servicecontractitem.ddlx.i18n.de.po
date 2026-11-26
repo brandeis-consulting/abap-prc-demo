@@ -1,0 +1,46 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000030005TEXT, maxlen=255
+msgid "Discount (in %)"
+msgstr "Rabatt (in %)"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000040005TEXT, maxlen=255
+msgid "Equipment"
+msgstr "Equipment"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000050005TEXT, maxlen=255
+msgid "Item Position"
+msgstr "Positionsnummer"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000060005TEXT, maxlen=255
+msgid "Net price"
+msgstr "Nettopreis"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000080005TEXT, maxlen=255
+msgid "Quantity"
+msgstr "Menge"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000070005TEXT, maxlen=255
+msgid "Service"
+msgstr "Service"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000010005TEXT, maxlen=255
+msgid "Service Contract Item"
+msgstr "Servicevertragsposition"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000020005TEXT, maxlen=255
+msgid "Service Contract Items"
+msgstr "Servicevertragspositionen"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000090005TEXT, maxlen=255
+msgid "Unit of Measure"
+msgstr "Mengeneinheit"
+
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 02/0000010004DESCRIPTION, maxlen=60
+msgid "ZC_R0_SERVICECONTRACT"
+msgstr "ZC_R0_SERVICECONTRACT"
