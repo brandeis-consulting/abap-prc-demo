@@ -276,10 +276,10 @@ CLASS lhc_ServiceContract IMPLEMENTATION.
     DATA(job_name) = |Service Contract Consistency Check - { cl_abap_context_info=>get_system_date( ) }, |
                   && |{ cl_abap_context_info=>get_system_time( ) } - { cl_abap_context_info=>get_user_technical_name( ) }|.
 
-    " No selection: the run checks all unreleased contracts
+    " Filter values of the list report; without a selection the run checks all unreleased contracts
     DATA(run_uuid) = zcl_prc_run_initiator=>get_instance( )->schedule_run(
       EXPORTING
-        i_selection_json    = ``
+        i_selection_json    = keys[ 1 ]-%param-selectOptions
         i_parameters        = VALUE #( )
         i_application_name  = zcl_prc_demo_cons_check_job=>co_application_name
         i_job_name          = job_name
@@ -287,6 +287,7 @@ CLASS lhc_ServiceContract IMPLEMENTATION.
       IMPORTING
         e_messages          = messages ).
 
+    " Run rejected (e.g. unknown parameter): show the reasons, no run is created
     IF run_uuid IS INITIAL.
       APPEND VALUE #( %cid = keys[ 1 ]-%cid ) TO failed-servicecontract.
       LOOP AT messages INTO DATA(message).
@@ -296,10 +297,7 @@ CLASS lhc_ServiceContract IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    APPEND VALUE #( %cid = keys[ 1 ]-%cid
-                    %msg = new_message( id       = 'ZPRC_DEMO_CONS_CHECK'
-                                        number   = '010'
-                                        severity = if_abap_behv_message=>severity-success ) ) TO reported-servicecontract.
+    " No success message: the UI navigates to the Run app with the returned run UUID
     APPEND VALUE #( %cid           = keys[ 1 ]-%cid
                     %param-runUUID = run_uuid ) TO result.
   ENDMETHOD.

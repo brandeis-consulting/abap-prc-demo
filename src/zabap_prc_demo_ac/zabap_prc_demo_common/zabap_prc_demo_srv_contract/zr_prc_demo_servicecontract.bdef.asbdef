@@ -17,7 +17,8 @@ authorization master ( global )
   // Consistency check demo: an equipment must not be in two released contracts
   action checkConsistency result [1] $self;
   action ( features : instance ) release result [1] $self;
-  static action checkAllConsistency result [1] ZA_PRC_RunActionResponse;
+  // Run for the unreleased contracts matching the filter values of the list report
+  static action checkAllConsistency parameter ZA_PRC_DEMO_CheckParamSelOpt result [1] ZA_PRC_RunActionResponse;
 
   validation checkReleasedEquipment on save { create; field LifecycleStatus; }
   determination setErrorStatus on save { create; field LifecycleStatus; }

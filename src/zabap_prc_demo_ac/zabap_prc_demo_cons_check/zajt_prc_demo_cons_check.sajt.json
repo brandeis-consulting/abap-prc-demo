@@ -14,6 +14,28 @@
         "name": "P_UUID",
         "value": ""
       }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "S_CTR",
+        "valueRanges": []
+      },
+      {
+        "name": "S_ERR",
+        "valueRanges": []
+      },
+      {
+        "name": "S_LIFE",
+        "valueRanges": []
+      },
+      {
+        "name": "S_SHIP",
+        "valueRanges": []
+      },
+      {
+        "name": "S_SOLD",
+        "valueRanges": []
+      }
     ]
   }
 }

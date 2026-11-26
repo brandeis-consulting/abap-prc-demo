@@ -10,6 +10,21 @@
   },
   "parameters": [
     {
+      "name": "S_CTR"
+    },
+    {
+      "name": "S_SOLD"
+    },
+    {
+      "name": "S_SHIP"
+    },
+    {
+      "name": "S_LIFE"
+    },
+    {
+      "name": "S_ERR"
+    },
+    {
       "name": "P_UUID"
     }
   ]
