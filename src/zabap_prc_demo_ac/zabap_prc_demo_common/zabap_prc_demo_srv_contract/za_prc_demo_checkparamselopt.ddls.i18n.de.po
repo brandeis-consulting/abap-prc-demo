@@ -7,8 +7,8 @@ msgstr ""
 
 #: DDLT/ZA_PRC_DEMO_CHECKPARAMSELOPT/00001 DDDDLSRCT, maxlen=60
 msgid "Action parameter to initiate the check run"
-msgstr ""
+msgstr "Aktionsparameter zum Starten des Prüflaufs"
 
 #: DDLS/ZA_PRC_DEMO_CHECKPARAMSELOPT/00001 DDDDLSRC02BT, maxlen=60
 msgid "Parameter to initiate the check run"
-msgstr ""
+msgstr "Parameter zum Starten des Prüflaufs"

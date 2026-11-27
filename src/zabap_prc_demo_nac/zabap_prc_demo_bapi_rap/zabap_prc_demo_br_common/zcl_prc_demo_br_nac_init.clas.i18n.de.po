@@ -1,0 +1,10 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CLAS/ZCL_PRC_DEMO_BR_NAC_INIT/CLASS 00001, maxlen=60
+msgid "BAPI & RAP: Reset of the Standard ABAP scenarios (C1)"
+msgstr "BAPI & RAP: Zurücksetzen der Standard-ABAP-Szenarien (C1)"

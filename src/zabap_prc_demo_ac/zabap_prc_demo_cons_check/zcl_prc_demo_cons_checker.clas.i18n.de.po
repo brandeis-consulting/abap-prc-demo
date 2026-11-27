@@ -1,0 +1,10 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CLAS/ZCL_PRC_DEMO_CONS_CHECKER/CLASS 00001, maxlen=60
+msgid "Demo: Consistency rule of a service contract"
+msgstr "Demo: Konsistenzregel eines Servicevertrags"

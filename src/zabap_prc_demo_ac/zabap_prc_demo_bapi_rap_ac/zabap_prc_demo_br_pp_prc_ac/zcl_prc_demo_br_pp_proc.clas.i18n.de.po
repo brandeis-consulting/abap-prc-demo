@@ -1,0 +1,10 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CLAS/ZCL_PRC_DEMO_BR_PP_PROC/CLASS 00001, maxlen=60
+msgid "BAPI & RAP 4: PRC process (BAPI A, then BAPI B)"
+msgstr "BAPI & RAP 4: PRC-Prozess (BAPI A, dann BAPI B)"

@@ -1,0 +1,10 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CLAS/ZCL_PRC_DEMO_CREATE_EQUI_PROC/CLASS 00001, maxlen=60
+msgid "ABAP-PRC Demo: Process to create an equipment"
+msgstr "ABAP-PRC Demo: Prozess zum Anlegen eines Equipments"

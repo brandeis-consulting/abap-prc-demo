@@ -1,0 +1,10 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CLAS/ZCL_PRC_DEMO_BJ_BAPI_WRAP/CLASS 00001, maxlen=60
+msgid "BAPI & Jobs: Released wrapper for the demo BAPIs (C1)"
+msgstr "BAPI & Jobs: Freigegebener Wrapper für die Demo-BAPIs (C1)"
