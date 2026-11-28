@@ -23,18 +23,22 @@ CLASS lhc_legacyorder IMPLEMENTATION.
     " Validations run in the early save, where AUTHORITY-CHECK is not allowed.
     " Standard ABAP can disable the BAPI's own check explicitly - ABAP Cloud cannot,
     " and save:early is not supported for managed BOs.
+    " MAPPING FROM ENTITY needs the derived type of an operation (2023: not for a READ result)
+    DATA order_data TYPE STRUCTURE FOR UPDATE zr_prc_demo_br_persist.
+
     READ ENTITIES OF zr_prc_demo_br_persist IN LOCAL MODE
          ENTITY LegacyOrder ALL FIELDS WITH CORRESPONDING #( keys )
          RESULT DATA(orders).
 
     LOOP AT orders INTO DATA(order).
       APPEND VALUE #( %tky = order-%tky %state_area = 'CHECK_BAPI' ) TO reported-legacyorder.
+      order_data = CORRESPONDING #( order ).
 
       AUTHORITY-CHECK DISABLE BEGIN CONTEXT zr_prc_demo_br_persist~NoCheckWhenSaving.
       zcl_prc_demo_br_bapi_wrap=>maintain(
         EXPORTING i_testrun  = abap_true
                   i_order_id = order-OrderID       " initial = create (number not assigned yet)
-                  i_data     = CORRESPONDING #( order MAPPING FROM ENTITY )
+                  i_data     = CORRESPONDING #( order_data MAPPING FROM ENTITY )
                   i_datax    = VALUE #( description = abap_true error_mode = abap_true )
         IMPORTING e_return   = DATA(messages) ).
       AUTHORITY-CHECK DISABLE END.
@@ -73,6 +77,8 @@ CLASS lsc_zr_prc_demo_br_persist IMPLEMENTATION.
     " The BAPI assigns the number: the create BAPI is called here (after the point
     " of no return) and returns the final key. MAPPED holds the %pid of new instances.
     " The BAPI's authority checks are disabled automatically (save:late).
+    " MAPPING FROM ENTITY needs the derived type of an operation (2023: not for a READ result)
+    DATA order_data TYPE STRUCTURE FOR UPDATE zr_prc_demo_br_persist.
     CHECK mapped-legacyorder IS NOT INITIAL.
 
     READ ENTITIES OF zr_prc_demo_br_persist IN LOCAL MODE
@@ -81,9 +87,10 @@ CLASS lsc_zr_prc_demo_br_persist IMPLEMENTATION.
          RESULT DATA(orders).
 
     LOOP AT mapped-legacyorder ASSIGNING FIELD-SYMBOL(<map>).
-      DATA(order) = orders[ KEY pid COMPONENTS %pid = <map>-%pid ].
+      " free key: the secondary key PID differs between releases (2023: %pid and %key)
+      order_data = CORRESPONDING #( orders[ %pid = <map>-%pid ] ).
       zcl_prc_demo_br_bapi_wrap=>maintain(
-        EXPORTING i_data     = CORRESPONDING #( order MAPPING FROM ENTITY )
+        EXPORTING i_data     = CORRESPONDING #( order_data MAPPING FROM ENTITY )
         IMPORTING e_order_id = <map>-OrderID
                   e_return   = DATA(messages) ).
 

@@ -59,6 +59,9 @@ CLASS lhc_demoorder IMPLEMENTATION.
     " of its follow-up document.
     " Validations run in the early save, where AUTHORITY-CHECK is not allowed.
     " Standard ABAP can disable the BAPI's own check explicitly - ABAP Cloud cannot.
+    " MAPPING FROM ENTITY needs the derived type of an operation (2023: not for a READ result)
+    DATA order_data TYPE STRUCTURE FOR UPDATE zr_prc_demo_br_ppsave.
+
     READ ENTITIES OF zr_prc_demo_br_ppsave IN LOCAL MODE
          ENTITY DemoOrder ALL FIELDS WITH CORRESPONDING #( keys )
          RESULT DATA(orders).
@@ -67,12 +70,13 @@ CLASS lhc_demoorder IMPLEMENTATION.
     LOOP AT orders INTO DATA(order).
       APPEND VALUE #( %tky = order-%tky %state_area = 'CHECK_BAPI' ) TO reported-demoorder.
       DATA(order_id) = VALUE #( documents[ order_uuid = order-OrderUUID ]-order_id OPTIONAL ).
+      order_data = CORRESPONDING #( order ).
 
       AUTHORITY-CHECK DISABLE BEGIN CONTEXT zr_prc_demo_br_ppsave~NoCheckWhenSaving.
       zcl_prc_demo_br_bapi_wrap=>maintain(
         EXPORTING i_testrun  = abap_true
                   i_order_id = order_id             " initial = create
-                  i_data     = CORRESPONDING #( order MAPPING FROM ENTITY )
+                  i_data     = CORRESPONDING #( order_data MAPPING FROM ENTITY )
                   i_datax    = VALUE #( description = abap_true error_mode = abap_true )
         IMPORTING e_return   = DATA(messages) ).
       AUTHORITY-CHECK DISABLE END.
