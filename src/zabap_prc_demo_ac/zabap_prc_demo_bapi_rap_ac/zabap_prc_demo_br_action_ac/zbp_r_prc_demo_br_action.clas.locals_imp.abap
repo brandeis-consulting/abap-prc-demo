@@ -61,15 +61,19 @@ CLASS lhc_demoorder IMPLEMENTATION.
     " BAPI test run before the action is executed - interaction phase, so the
     " BAPI's own AUTHORITY-CHECK is allowed (in ABAP Cloud there is no way to
     " disable it in a validation). Errors reject the action: FAILED + transient messages.
+    " MAPPING FROM ENTITY needs the derived type of an operation (2023: not for a READ result)
+    DATA order_data TYPE STRUCTURE FOR UPDATE zr_prc_demo_br_action.
+
     READ ENTITIES OF zr_prc_demo_br_action IN LOCAL MODE
          ENTITY DemoOrder ALL FIELDS WITH CORRESPONDING #( keys )
          RESULT DATA(orders).
 
     LOOP AT orders INTO DATA(order).
+      order_data = CORRESPONDING #( order ).
       " BAPI -> released wrapper (C1) -> ABAP Cloud
       zcl_prc_demo_br_bapi_wrap=>maintain(
         EXPORTING i_testrun = abap_true
-                  i_data    = CORRESPONDING #( order MAPPING FROM ENTITY )
+                  i_data    = CORRESPONDING #( order_data MAPPING FROM ENTITY )
         IMPORTING e_return  = DATA(messages) ).
 
       CHECK zcl_prc_demo_br_bapi_util=>has_error( messages ).
@@ -122,6 +126,9 @@ ENDCLASS.
 CLASS lsc_zr_prc_demo_br_action IMPLEMENTATION.
 
   METHOD save_modified.
+    " MAPPING FROM ENTITY needs the derived type of an operation (2023: not for a READ result)
+    DATA order_data TYPE STRUCTURE FOR UPDATE zr_prc_demo_br_action.
+
     CHECK lcl_buffer=>call_bapi IS NOT INITIAL.
 
     " Current state from the transactional buffer - not a copy from action time
@@ -131,10 +138,11 @@ CLASS lsc_zr_prc_demo_br_action IMPLEMENTATION.
          RESULT DATA(orders).
 
     LOOP AT orders INTO DATA(order).
+      order_data = CORRESPONDING #( order ).
       " The BAPI's own authority checks are disabled automatically in the late save
       " (authorization context NoCheckWhenSaving for disable ( save:late ))
       zcl_prc_demo_br_bapi_wrap=>maintain(
-        EXPORTING i_data   = CORRESPONDING #( order MAPPING FROM ENTITY )
+        EXPORTING i_data   = CORRESPONDING #( order_data MAPPING FROM ENTITY )
         IMPORTING e_return = DATA(messages) ).
 
       IF zcl_prc_demo_br_bapi_util=>has_error( messages ).
