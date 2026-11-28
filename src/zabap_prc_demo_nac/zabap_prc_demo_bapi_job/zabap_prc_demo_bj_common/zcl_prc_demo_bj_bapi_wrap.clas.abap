@@ -80,8 +80,9 @@ CLASS zcl_prc_demo_bj_bapi_wrap IMPLEMENTATION.
 
 
   METHOD reset_demo_data.
-    DELETE FROM zprc_demo_bj_leg.
-    DELETE FROM zprc_demo_bj_fup.
+    " Reset of the demo data: all rows are deleted on purpose
+    DELETE FROM zprc_demo_bj_leg.                        "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_bj_fup.                        "#EC CI_NOWHERE
   ENDMETHOD.
 
 

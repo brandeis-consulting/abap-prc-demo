@@ -133,7 +133,7 @@ CLASS lhc_demoorder IMPLEMENTATION.
     MODIFY ENTITIES OF zr_prc_processedobjecttp PRIVILEGED
            ENTITY ProcessedObject
            EXECUTE resumeProcessing
-           FROM VALUE #( FOR l IN latest WHERE ( state <> zif_prc_process=>co_finished )
+           FROM VALUE #( FOR l IN latest WHERE ( state <> zif_prc_process=>co_finished ) "#EC CI_SORTSEQ
                          ( %key-uuid = l-uuid ) )
            FAILED DATA(resume_failed) ##NEEDED
            REPORTED DATA(resume_reported) ##NEEDED.
@@ -184,7 +184,7 @@ CLASS lsc_zr_prc_demo_br_ppprc IMPLEMENTATION.
                        factoryClassName    = zcl_prc_demo_br_pp_proc=>co_class_name
                        processedObject     = order-Description
                        processedObjectUUID = order-OrderUUID ) ) ).
-      CATCH cx_bgmc.
+      CATCH cx_bgmc ##NO_HANDLER.
         " The processed objects are written anyway: they stay in their start
         " state and the retry job processes them later.
     ENDTRY.

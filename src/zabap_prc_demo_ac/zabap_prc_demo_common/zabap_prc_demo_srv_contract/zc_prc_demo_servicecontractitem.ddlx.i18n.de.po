@@ -29,6 +29,7 @@ msgstr "Menge"
 msgid "Service"
 msgstr "Service"
 
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 02/0000010004DESCRIPTION, maxlen=60
 #: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000010005TEXT, maxlen=255
 msgid "Service Contract Item"
 msgstr "Servicevertragsposition"
@@ -40,7 +41,3 @@ msgstr "Servicevertragspositionen"
 #: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 06/0000090005TEXT, maxlen=255
 msgid "Unit of Measure"
 msgstr "Mengeneinheit"
-
-#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACTITEM 02/0000010004DESCRIPTION, maxlen=60
-msgid "ZC_R0_SERVICECONTRACT"
-msgstr "ZC_R0_SERVICECONTRACT"

@@ -21,9 +21,11 @@ ENDCLASS.
 CLASS zcl_prc_demo_br_nac_init IMPLEMENTATION.
 
   METHOD reset.
-    DELETE FROM zprc_demo_brp_d.     " scenario 2: drafts (the documents belong to the BAPI)
-    DELETE FROM zprc_demo_brs.       " scenario 3: orders
-    DELETE FROM zprc_demo_brs_d.     " scenario 3: drafts
+    " Reset of the demo data: all rows are deleted on purpose.
+    " Scenario 2: drafts (the documents belong to the BAPI); scenario 3: orders and drafts
+    DELETE FROM zprc_demo_brp_d.                         "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brs.                           "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brs_d.                         "#EC CI_NOWHERE
   ENDMETHOD.
 
 ENDCLASS.

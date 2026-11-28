@@ -1,4 +1,4 @@
-FUNCTION Z_PRC_DEMO_BR_MAINTAIN.
+FUNCTION z_prc_demo_br_maintain.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
@@ -84,7 +84,8 @@ FUNCTION Z_PRC_DEMO_BR_MAINTAIN.
       RETURN.
     ENDIF.
 
-    SELECT MAX( order_id ) FROM zprc_demo_br_leg INTO @DATA(lv_max).
+    " Highest number of all documents: the table is locked, the whole table is meant
+    SELECT MAX( order_id ) FROM zprc_demo_br_leg INTO @DATA(lv_max). "#EC CI_NOWHERE
     DATA(lv_next) = nmax( val1 = CONV i( lv_max ) val2 = CONV i( sv_last_number ) ) + 1.
     sv_last_number = lv_next.
     ev_order_id = sv_last_number.

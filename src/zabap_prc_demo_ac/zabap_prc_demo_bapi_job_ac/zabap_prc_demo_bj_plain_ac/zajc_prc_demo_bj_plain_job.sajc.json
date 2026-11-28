@@ -1,7 +1,7 @@
 {
   "formatVersion": "1",
   "header": {
-    "description": "Demo: BAPIs in Jobs - without ABAP-PRC",
+    "description": "ABAP-PRC Demo: BAPIs in Jobs - without ABAP-PRC",
     "originalLanguage": "en",
     "abapLanguageVersion": "cloudDevelopment"
   },

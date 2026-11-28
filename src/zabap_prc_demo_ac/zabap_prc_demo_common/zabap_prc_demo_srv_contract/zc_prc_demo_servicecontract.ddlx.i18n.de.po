@@ -19,6 +19,7 @@ msgstr "Prüfen"
 msgid "Release"
 msgstr "Freigeben"
 
+#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACT 02/0000010004DESCRIPTION, maxlen=60
 #: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACT 06/0000010005TEXT, maxlen=255
 #: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACT 06/0000060005TEXT, maxlen=255
 msgid "Service Contract"
@@ -52,7 +53,3 @@ msgstr "Kontaktkarte Auftraggeber"
 #: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACT 06/0000030005TEXT, maxlen=255
 msgid "Sorted by Service Contract"
 msgstr "Sortiert nach Servicevertrag"
-
-#: TLGS/DDLXZC_PRC_DEMO_SERVICECONTRACT 02/0000010004DESCRIPTION, maxlen=60
-msgid "ZC_R0_SERVICECONTRACT"
-msgstr "ZC_R0_SERVICECONTRACT"

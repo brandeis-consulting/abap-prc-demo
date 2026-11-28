@@ -102,8 +102,9 @@ CLASS zcl_prc_demo_br_bapi_wrap IMPLEMENTATION.
 
 
   METHOD reset_demo_data.
-    DELETE FROM zprc_demo_br_leg.
-    DELETE FROM zprc_demo_br_fup.
+    " Reset of the demo data: all rows are deleted on purpose, then recreated
+    DELETE FROM zprc_demo_br_leg.                        "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_br_fup.                        "#EC CI_NOWHERE
 
     GET TIME STAMP FIELD DATA(now).
     INSERT zprc_demo_br_leg FROM TABLE @( VALUE #( FOR document IN i_documents

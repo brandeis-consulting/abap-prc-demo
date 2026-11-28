@@ -1,7 +1,7 @@
 {
   "formatVersion": "1",
   "header": {
-    "description": "Demo: Service Contract Adjustment Run",
+    "description": "ABAP-PRC Demo: Service Contract Adjustment Run",
     "originalLanguage": "en",
     "abapLanguageVersion": "cloudDevelopment"
   },

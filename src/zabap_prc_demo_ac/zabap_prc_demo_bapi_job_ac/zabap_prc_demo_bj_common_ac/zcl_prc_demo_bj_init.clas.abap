@@ -42,7 +42,8 @@ CLASS zcl_prc_demo_bj_init IMPLEMENTATION.
       COMMIT ENTITIES.
     ENDIF.
 
-    DELETE FROM zprc_demo_bjo.
+    " Reset: the demo orders are recreated completely
+    DELETE FROM zprc_demo_bjo.                           "#EC CI_NOWHERE
     " The legacy documents belong to the BAPIs: reset via the released wrapper
     zcl_prc_demo_bj_bapi_wrap=>reset_demo_data( ).
 

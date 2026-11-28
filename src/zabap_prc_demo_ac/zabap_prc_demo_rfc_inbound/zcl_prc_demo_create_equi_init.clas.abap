@@ -20,7 +20,7 @@ CLASS zcl_prc_demo_create_equi_init IMPLEMENTATION.
   METHOD if_oo_adt_classrun~main.
     initialize( ).
     COMMIT ENTITIES.
-    out->write( |Demo process instances created { sy-uzeit }| ).
+    out->write( |Demo process instances created { cl_abap_context_info=>get_system_time( ) }| ).
   ENDMETHOD.
 
   METHOD initialize.

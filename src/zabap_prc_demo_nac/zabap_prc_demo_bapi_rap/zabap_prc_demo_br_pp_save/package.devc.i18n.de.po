@@ -6,5 +6,5 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: DEVC/PACKAGE/CTEXT, maxlen=60
-msgid "BAPI & RAP 3: Post-processing in the same LUW"
-msgstr "BAPI & RAP 3: Folgebeleg in derselben LUW"
+msgid "ABAP-PRC Demo: BAPI & RAP 3 - Post-processing in same LUW"
+msgstr "ABAP-PRC Demo: BAPI & RAP 3 - Folgebeleg in derselben LUW"

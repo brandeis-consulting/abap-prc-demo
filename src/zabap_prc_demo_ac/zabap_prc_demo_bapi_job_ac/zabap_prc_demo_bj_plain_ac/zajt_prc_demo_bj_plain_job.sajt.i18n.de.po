@@ -6,5 +6,5 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: TLGS/SAJTZAJT_PRC_DEMO_BJ_PLAIN_JOB 02/0000010004TEXT, maxlen=120
-msgid "BAPI and Job: Demo - without ABAP PRC"
-msgstr "BAPI und Job: Demo - ohne ABAP PRC"
+msgid "ABAP-PRC Demo: BAPIs in Jobs - without ABAP-PRC"
+msgstr "ABAP-PRC Demo: BAPIs in Jobs - ohne ABAP-PRC"

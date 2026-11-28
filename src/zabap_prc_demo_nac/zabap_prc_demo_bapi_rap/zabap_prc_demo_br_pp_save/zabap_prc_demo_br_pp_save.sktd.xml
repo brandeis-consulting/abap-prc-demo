@@ -19,7 +19,7 @@
        <URI>/sap/bc/adt/packages/zabap_prc_demo_br_pp_save</URI>
        <TYPE>DEVC/K</TYPE>
        <NAME>ZABAP_PRC_DEMO_BR_PP_SAVE</NAME>
-       <DESCRIPTION>BAPI &amp; RAP 3: Post-processing in the same LUW</DESCRIPTION>
+       <DESCRIPTION>ABAP-PRC Demo: BAPI &amp; RAP 3 - Post-processing in same LUW</DESCRIPTION>
       </REF>
       <TEXT>IyBTY2VuYXJpbyAzOiBGb2xsb3ctdXAgZG9jdW1lbnQgaW4gdGhlIHNhbWUgTFVXCgpUaGUgQk8g
 b3ducyBpdHMgZGF0YTsgZXZlcnkgb3JkZXIgaGFzIGEgZm9sbG93LXVwIGRvY3VtZW50IGluIHRo

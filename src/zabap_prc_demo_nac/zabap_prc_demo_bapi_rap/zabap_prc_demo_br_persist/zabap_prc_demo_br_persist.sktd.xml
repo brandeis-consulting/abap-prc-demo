@@ -19,7 +19,7 @@
        <URI>/sap/bc/adt/packages/zabap_prc_demo_br_persist</URI>
        <TYPE>DEVC/K</TYPE>
        <NAME>ZABAP_PRC_DEMO_BR_PERSIST</NAME>
-       <DESCRIPTION>BAPI &amp; RAP 2: BAPI as persistence (unmanaged save)</DESCRIPTION>
+       <DESCRIPTION>ABAP-PRC Demo: BAPI &amp; RAP 2 - BAPI as persistence</DESCRIPTION>
       </REF>
       <TEXT>IyBTY2VuYXJpbyAyOiBCQVBJIGFzIHBlcnNpc3RlbmNlCgpUaGUgbGVnYWN5IGRvY3VtZW50IGJl
 bG9uZ3MgdG8gdGhlIEJBUEk6IG9ubHkgdGhlIEJBUEkgd3JpdGVzIGl0cyB0YWJsZSBhbmQgYXNz

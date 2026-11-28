@@ -6,5 +6,5 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: DEVC/PACKAGE/CTEXT, maxlen=60
-msgid "BAPI & RAP 2: BAPI as persistence (unmanaged save)"
-msgstr "BAPI & RAP 2: BAPI als Persistenz (Unmanaged Save)"
+msgid "ABAP-PRC Demo: BAPI & RAP 2 - BAPI as persistence"
+msgstr "ABAP-PRC Demo: BAPI & RAP 2 - BAPI als Persistenz"

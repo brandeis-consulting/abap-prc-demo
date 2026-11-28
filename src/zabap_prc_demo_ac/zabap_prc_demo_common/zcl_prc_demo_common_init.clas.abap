@@ -21,12 +21,13 @@ ENDCLASS.
 CLASS zcl_prc_demo_common_init IMPLEMENTATION.
   METHOD if_oo_adt_classrun~main.
     TRY.
-        DELETE FROM zprc_demo_bupa.
-        DELETE FROM zprc_demo_equi.
-        DELETE FROM zprc_demo_eq_cat.
-        DELETE FROM zprc_demo_mat.
-        DELETE FROM zprc_demo_srvctr.
-        DELETE FROM zprc_demo_sc_itm.
+        " Reset: the demo master data is recreated completely
+        DELETE FROM zprc_demo_bupa.                      "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_equi.                      "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_eq_cat.                    "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_mat.                       "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_srvctr.                    "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_sc_itm.                    "#EC CI_NOWHERE
 
         DATA lt_bupa_data TYPE STANDARD TABLE OF zprc_demo_bupa WITH EMPTY KEY.
 

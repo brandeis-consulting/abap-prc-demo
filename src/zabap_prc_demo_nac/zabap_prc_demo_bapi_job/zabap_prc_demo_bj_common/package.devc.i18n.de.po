@@ -6,5 +6,5 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: DEVC/PACKAGE/CTEXT, maxlen=60
-msgid "BAPI & Jobs: BAPIs, tables, messages, helpers"
-msgstr "BAPI & Jobs: BAPIs, Tabellen, Meldungen, Hilfsklassen"
+msgid "ABAP-PRC Demo: BAPI & Jobs - BAPIs, tables, messages"
+msgstr "ABAP-PRC Demo: BAPI & Jobs - BAPIs, Tabellen, Meldungen"

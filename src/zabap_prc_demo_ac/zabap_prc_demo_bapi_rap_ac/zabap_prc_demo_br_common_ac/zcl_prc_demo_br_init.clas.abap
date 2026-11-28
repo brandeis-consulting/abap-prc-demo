@@ -39,13 +39,13 @@ CLASS zcl_prc_demo_br_init IMPLEMENTATION.
       COMMIT ENTITIES.
     ENDIF.
 
-    " Scenarios 1, 4, 5: ABAP Cloud tables
-    DELETE FROM zprc_demo_bra.
-    DELETE FROM zprc_demo_bra_d.
-    DELETE FROM zprc_demo_brc.
-    DELETE FROM zprc_demo_brc_d.
-    DELETE FROM zprc_demo_brq.
-    DELETE FROM zprc_demo_brq_d.
+    " Scenarios 1, 4, 5: ABAP Cloud tables - reset, the demo data is recreated completely
+    DELETE FROM zprc_demo_bra.                           "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_bra_d.                         "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brc.                           "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brc_d.                         "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brq.                           "#EC CI_NOWHERE
+    DELETE FROM zprc_demo_brq_d.                         "#EC CI_NOWHERE
 
     " Scenarios 2, 3: Standard ABAP - reset via the released class
     zcl_prc_demo_br_nac_init=>reset( ).
