@@ -1,5 +1,5 @@
 "! <p class="shorttext synchronized">Deployment descriptor: Demo Business Partner app</p>
-"! BAdI ZPRC_FIORI_APP_DEPLOYMENT, filter SERVICE_BINDING = ZUI_PRC_DEMO_BUPA_O4: launchpad app.
+"! BAdI ZAIK_FIORI_APP_DEPLOYMENT, filter SERVICE_BINDING = ZUI_PRC_DEMO_BUPA_O4: launchpad app.
 "! Read by installation tools, not used at runtime.
 CLASS zcl_prc_demo_depl_app_bupa DEFINITION
   PUBLIC
@@ -7,7 +7,7 @@ CLASS zcl_prc_demo_depl_app_bupa DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zif_prc_fiori_app_deployment.
+    INTERFACES zif_aik_fiori_app_deployment.
 
 ENDCLASS.
 
@@ -15,7 +15,7 @@ ENDCLASS.
 
 CLASS zcl_prc_demo_depl_app_bupa IMPLEMENTATION.
 
-  METHOD zif_prc_fiori_app_deployment~get_descriptor.
+  METHOD zif_aik_fiori_app_deployment~get_descriptor.
     " launchpad texts are data per language (not translated via text elements)
     result-launchpad_app = VALUE #(
       catalog = `ZABAP_PROCESSING_CENTER` semantic_object = `ABAP_PRC_Demo_BusinessPartner` action = `show`
@@ -25,3 +25,4 @@ CLASS zcl_prc_demo_depl_app_bupa IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+
