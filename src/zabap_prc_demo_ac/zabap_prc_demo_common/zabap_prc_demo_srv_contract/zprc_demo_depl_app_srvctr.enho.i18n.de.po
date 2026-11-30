@@ -5,6 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: CLAS/ZCL_PRC_DEMO_AD_BUPA/CLASS 00001, maxlen=60
-msgid "App descriptor: Demo Business Partner app"
+#: TLGS/ENHOZPRC_DEMO_DEPL_APP_SRVCTR 13/0000010007TEXT, maxlen=255
+msgid "Deployment descriptor: Demo Service Contracts app"
 msgstr ""

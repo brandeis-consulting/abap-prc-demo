@@ -1,23 +1,23 @@
-"! <p class="shorttext synchronized">App descriptor: Demo Service Contracts app</p>
-"! BAdI ZPRC_APP_DESCRIPTOR, filter OBJECT_NAME = ZUI_PRC_DEMO_SRVCTR_O4: launchpad app of the service
-"! binding. Read by installation tools, not used at runtime.
-CLASS zcl_prc_demo_ad_srv_contract DEFINITION
+"! <p class="shorttext synchronized">Deployment descriptor: Demo Service Contracts app</p>
+"! BAdI ZPRC_FIORI_APP_DEPLOYMENT, filter SERVICE_BINDING = ZUI_PRC_DEMO_SRVCTR_O4: launchpad app.
+"! Read by installation tools, not used at runtime.
+CLASS zcl_prc_demo_depl_app_srvctr DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zif_prc_app_descriptor.
+    INTERFACES zif_prc_fiori_app_deployment.
 
 ENDCLASS.
 
 
 
-CLASS zcl_prc_demo_ad_srv_contract IMPLEMENTATION.
+CLASS zcl_prc_demo_depl_app_srvctr IMPLEMENTATION.
 
-  METHOD zif_prc_app_descriptor~get_descriptor.
+  METHOD zif_prc_fiori_app_deployment~get_descriptor.
     " launchpad texts are data per language (not translated via text elements)
-    result-app = VALUE #(
+    result-launchpad_app = VALUE #(
       catalog = `ZABAP_PROCESSING_CENTER` semantic_object = `ABAP_PRC_Demo_ServiceContract` action = `show`
       ui5_app_id = `abap.demo.processingcenter.demosrvctr` bsp = `ZPRCDEMOSRVCTR`
       texts = VALUE #( ( langu = `E` title = `Demo: Service Contracts` subtitle = `Mass Rate Adjustment` ) ##NO_TEXT
