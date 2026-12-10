@@ -41,9 +41,14 @@ CLASS lhc_equipment IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    " Highest identifier currently in use - active persistence and drafts.
-    SELECT SINGLE FROM zprc_demo_equi   FIELDS MAX( id )         INTO @DATA(max_active).
-    SELECT SINGLE FROM zprc_demo_equi_d FIELDS MAX( identifier ) INTO @DATA(max_draft).
+    " Highest numeric identifier currently in use - active persistence and drafts.
+    " Identifiers entered by users may contain letters; they do not take part in the numbering.
+    SELECT SINGLE FROM zprc_demo_equi   FIELDS MAX( id )
+           WHERE id BETWEEN '0000000000' AND '9999999999'
+           INTO @DATA(max_active).
+    SELECT SINGLE FROM zprc_demo_equi_d FIELDS MAX( identifier )
+           WHERE identifier BETWEEN '0000000000' AND '9999999999'
+           INTO @DATA(max_draft).
 
     DATA(max_used) = COND zprc_demo_equi-id( WHEN max_active > max_draft THEN max_active ELSE max_draft ).
 
@@ -85,10 +90,7 @@ CLASS lhc_equipment IMPLEMENTATION.
 
       " Identifier stays empty on purpose - early numbering assigns it.
       " The copy is created as a draft so the user can review it before saving.
-      DATA(lv_new_identifier) = reference-Identifier.
-      lv_new_identifier(1) = 'C'. " Prefix the identifier with 'C' to indicate it's a copy.
       APPEND VALUE #( %cid              = key-%cid
-                      Identifier        = lv_new_identifier
                       EquipmentCategory = reference-EquipmentCategory )
              TO copies.
 
@@ -100,7 +102,7 @@ CLASS lhc_equipment IMPLEMENTATION.
 
     MODIFY ENTITIES OF zr_prc_demo_equipment IN LOCAL MODE
            ENTITY Equipment
-           CREATE FIELDS ( Identifier EquipmentCategory )
+           CREATE FIELDS ( EquipmentCategory )
            WITH copies
            MAPPED DATA(mapped_copies)
            FAILED DATA(failed_copies)
