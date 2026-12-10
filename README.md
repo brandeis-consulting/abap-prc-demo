@@ -6,7 +6,7 @@ where ABAP-PRC pays off – and where not.
 > **Not for productive systems.** The demos create their own tables, apps, jobs and test data; the init classes
 > delete and rebuild that data. Install them in a development system.
 
-Beta (0.x), like the core. The kit installs `main` – the latest release.
+Beta, like the core – 1.0 is planned for 2026-12-31. The kit installs `main` – the latest release.
 
 ## Installation
 
