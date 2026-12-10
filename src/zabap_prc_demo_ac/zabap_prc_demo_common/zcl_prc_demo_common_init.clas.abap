@@ -2,7 +2,7 @@
 "!
 "! Classrun: deletes and recreates the master data all demo scenarios use -
 "! business partners, equipment categories, materials, 10,000 equipments and
-"! 20 service contracts with 9 items each. Items 1-8 carry equipments 1-160;
+"! 50 service contracts with 9 items each. Items 1-8 carry equipments 1-400;
 "! item 9 of every contract stays free for scenario Local RAP Event, which
 "! assigns new equipments to the first free item of an open or in-process contract.
 CLASS zcl_prc_demo_common_init DEFINITION
@@ -82,7 +82,7 @@ CLASS zcl_prc_demo_common_init IMPLEMENTATION.
         DATA lt_srv_ctr_item      TYPE STANDARD TABLE OF zprc_demo_sc_itm WITH EMPTY KEY.
         DATA(lv_equipment_id) = 0.
 
-        DO 20 TIMES.
+        DO 50 TIMES.
           idx = sy-index.
 
           DATA(lv_srv_ctr_uuid) = cl_system_uuid=>create_uuid_x16_static( ).
