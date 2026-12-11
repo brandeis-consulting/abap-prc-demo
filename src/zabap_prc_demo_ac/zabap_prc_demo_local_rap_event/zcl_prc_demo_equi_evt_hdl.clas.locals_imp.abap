@@ -14,9 +14,9 @@ CLASS lhe_equipment IMPLEMENTATION.
           VALUE #( FOR k IN equipment_created
                    ( processedObject  = k-Identifier
                      processName      = zcl_prc_demo_equi_assign_proc=>co_process_name
-                     factoryClassName = zcl_prc_demo_equi_assign_proc=>co_class_name
-                     " Recipient of the error notification (job ZAJT_PRC_ERROR_NOTIFICATION)
-                     mailAddress      = 'demo@abap-processing-center.de' ) ) ).
+                     factoryClassName = zcl_prc_demo_equi_assign_proc=>co_class_name ) ) ).
+                     " No mailAddress: the demo sends no error notification. To try the job
+                     " ZAJT_PRC_ERROR_NOTIFICATION, pass your own address as mailAddress.
       CATCH cx_bgmc ##NO_HANDLER.
         " Decision of this consumer: the equipment is saved already, so the objects are kept.
         " They stay in their start state and the retry job assigns the equipment later.
