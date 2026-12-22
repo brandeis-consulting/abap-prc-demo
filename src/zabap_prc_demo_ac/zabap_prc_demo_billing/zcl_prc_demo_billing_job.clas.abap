@@ -91,7 +91,7 @@ CLASS zcl_prc_demo_billing_job IMPLEMENTATION.
       WHERE contract~lifecycle_status    =  @zcl_prc_demo_cons_checker=>co_released
         AND contract~service_contract_id IN @contracts
         AND contract~sold_to_party_id    IN @sold_to_parties
-        AND NOT EXISTS ( SELECT contract_uuid FROM zprc_demo_billitm
+        AND NOT EXISTS ( SELECT contract_uuid FROM zprc_demo_billed
                            WHERE contract_uuid = contract~uuid )
       ORDER BY contract~service_contract_id
       INTO TABLE @DATA(selected).

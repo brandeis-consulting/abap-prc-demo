@@ -28,7 +28,7 @@ CLASS zcl_prc_demo_common_init IMPLEMENTATION.
         DELETE FROM zprc_demo_mat.                       "#EC CI_NOWHERE
         DELETE FROM zprc_demo_srvctr.                    "#EC CI_NOWHERE
         DELETE FROM zprc_demo_sc_itm.                    "#EC CI_NOWHERE
-        DELETE FROM zprc_demo_billitm.                   "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_billed.                   "#EC CI_NOWHERE
 
         DATA lt_bupa_data TYPE STANDARD TABLE OF zprc_demo_bupa WITH EMPTY KEY.
 

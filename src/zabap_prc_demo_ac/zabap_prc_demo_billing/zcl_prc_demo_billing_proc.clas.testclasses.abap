@@ -37,7 +37,7 @@ CLASS ltc_billing IMPLEMENTATION.
   METHOD class_setup.
     environment = cl_osql_test_environment=>create( i_dependency_list = VALUE #( ( 'ZPRC_DEMO_SRVCTR' )
                                                                                  ( 'ZPRC_DEMO_SC_ITM' )
-                                                                                 ( 'ZPRC_DEMO_BILLITM' ) ) ).
+                                                                                 ( 'ZPRC_DEMO_BILLED' ) ) ).
   ENDMETHOD.
 
 
@@ -99,7 +99,7 @@ CLASS ltc_billing IMPLEMENTATION.
 
     cl_abap_unit_assert=>assert_equals( exp = zif_prc_process=>co_finished act = new_state ).
     assert_header( i_msgid = co_msgid i_msgty = 'S' i_msgno = '005' ).
-    SELECT FROM zprc_demo_billitm FIELDS SUM( billed_amount ) WHERE contract_uuid = @co_contract_uuid
+    SELECT FROM zprc_demo_billed FIELDS SUM( billed_amount ) WHERE contract_uuid = @co_contract_uuid
       INTO @DATA(billed).
     cl_abap_unit_assert=>assert_equals( exp = 200 act = billed ).
   ENDMETHOD.

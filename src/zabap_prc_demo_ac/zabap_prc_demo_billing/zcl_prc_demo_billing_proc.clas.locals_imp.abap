@@ -6,11 +6,11 @@ CLASS lcl_bill DEFINITION INHERITING FROM zcl_prc_transition_handlr_base.
     METHODS get_message_prefix_for_log REDEFINITION.
 
   PRIVATE SECTION.
-    TYPES ty_amount TYPE zprc_demo_billitm-billed_amount.
+    TYPES ty_amount TYPE zprc_demo_billed-billed_amount.
 
     "! Total of the contract and its currency, set by PERFORM_TRANSITION
     DATA total    TYPE ty_amount.
-    DATA currency TYPE zprc_demo_billitm-currency.
+    DATA currency TYPE zprc_demo_billed-currency.
 
     METHODS to_text IMPORTING i_amount      TYPE ty_amount
                     RETURNING VALUE(r_text) TYPE string.
@@ -47,7 +47,7 @@ CLASS lcl_bill IMPLEMENTATION.
     GET TIME STAMP FIELD DATA(now).
     LOOP AT items INTO DATA(item).
       DATA(amount) = CONV ty_amount( item-quantity * item-net_price * ( 100 - item-discount_percent ) / 100 ).
-      INSERT zprc_demo_billitm FROM @( VALUE #( contract_uuid = i_processed_object_ext_uuid
+      INSERT zprc_demo_billed FROM @( VALUE #( contract_uuid = i_processed_object_ext_uuid
                                                 item_number   = item-item_number
                                                 billed_amount = amount
                                                 currency      = item-currency
