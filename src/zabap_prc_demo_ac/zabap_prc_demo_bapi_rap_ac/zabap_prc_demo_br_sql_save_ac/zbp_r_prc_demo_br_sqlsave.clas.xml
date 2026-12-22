@@ -13,12 +13,6 @@
     <UNICODE>5</UNICODE>
     <CLSDEFINT>ZR_PRC_DEMO_BR_SQLSAVE</CLSDEFINT>
    </VSEOCLASS>
-   <DESCRIPTIONS_CLASS>
-    <SEOCLASSTX>
-     <LANGU>D</LANGU>
-     <DESCRIPT>BAPI &amp; RAP 5: Verhaltensimplementierung</DESCRIPT>
-    </SEOCLASSTX>
-   </DESCRIPTIONS_CLASS>
   </asx:values>
  </asx:abap>
 </abapGit>
