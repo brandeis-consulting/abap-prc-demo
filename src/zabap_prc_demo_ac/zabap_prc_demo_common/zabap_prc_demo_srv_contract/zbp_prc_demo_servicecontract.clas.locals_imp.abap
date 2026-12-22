@@ -204,10 +204,12 @@ CLASS lhc_ServiceContract IMPLEMENTATION.
                                 i_severity  = if_abap_behv_message=>severity-warning ) INTO DATA(finding).
         APPEND VALUE #( %tky-UUID = check_result-uuid %msg = finding ) TO reported-servicecontract.
       ENDLOOP.
+      " Success, not information: UI5 1.120 shows a single information of an instance twice,
+      " as message box "Error" and as message dialog, but a single success as one toast
       APPEND VALUE #( %tky-UUID = check_result-uuid
                       %msg      = new_message( id       = 'ZPRC_DEMO_CONS_CHECK'
                                                number   = '004'
-                                               severity = if_abap_behv_message=>severity-information
+                                               severity = if_abap_behv_message=>severity-success
                                                v1       = check_result-contract_id ) ) TO reported-servicecontract.
       " The documented check in the Processing Center starts with the save
       APPEND VALUE #( uuid = check_result-uuid id = check_result-contract_id ) TO lcl_buffer=>check_consistency.
