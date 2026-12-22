@@ -23,6 +23,13 @@ authorization master ( global )
   validation checkReleasedEquipment on save { create; field LifecycleStatus; }
   determination setErrorStatus on save { create; field LifecycleStatus; }
 
+  // The action result does not contain the texts of the status fields
+  side effects
+  {
+    action checkConsistency affects field ErrorStatus, field ErrorStatusCriticality, entity _ErrorStatus;
+    action release affects field LifecycleStatus, field ErrorStatus, field ErrorStatusCriticality, entity _LifecycleStatus, entity _ErrorStatus;
+  }
+
   mapping for zprc_demo_srvctr
     {
       UUID               = UUID;

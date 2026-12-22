@@ -1,5 +1,6 @@
 projection;
 strict ( 2 );
+use side effects;
 
 define behavior for ZC_PRC_DEMO_ServiceContract alias ServiceContract
 {
