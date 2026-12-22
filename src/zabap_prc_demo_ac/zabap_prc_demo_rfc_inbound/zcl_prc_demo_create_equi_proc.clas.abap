@@ -28,6 +28,10 @@ ENDCLASS.
 CLASS zcl_prc_demo_create_equi_proc IMPLEMENTATION.
 
 
+  METHOD zif_prc_process~get_process_name.
+    r_process_name = co_process_name.
+  ENDMETHOD.
+
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition( ( start_state = zif_prc_process~co_start  end_state   = co_create_equi )
                                          ( start_state = co_create_equi            end_state   = co_link_serial )
