@@ -1,0 +1,154 @@
+"! Shared arrangement: two contracts on the test double, billed like one step of
+"! the engine. C1 has two items (100.00 and 200.00 less 50 %, total
+"! 200.00 EUR); C2 has one item and the error status "Contains Error".
+CLASS ltc_billing DEFINITION INHERITING FROM zcl_prc_transition_handlr_test FINAL
+  FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+
+  PRIVATE SECTION.
+    CONSTANTS co_msgid         TYPE symsgid     VALUE 'ZPRC_DEMO_BILLING'.
+    CONSTANTS co_contract_uuid TYPE sysuuid_x16 VALUE '000000000000000000000000000000C1'.
+    CONSTANTS co_with_error    TYPE sysuuid_x16 VALUE '000000000000000000000000000000C2'.
+    CONSTANTS co_unknown_uuid  TYPE sysuuid_x16 VALUE '000000000000000000000000000000FF'.
+
+    CLASS-DATA environment TYPE REF TO if_osql_test_environment.
+
+    CLASS-METHODS class_setup.
+    CLASS-METHODS class_teardown.
+    METHODS setup.
+    METHODS teardown.
+
+    METHODS given_limit IMPORTING i_limit         TYPE i
+                                  i_contract_uuid TYPE sysuuid_x16 DEFAULT co_contract_uuid.
+    "! Bills the contract and expects a failed step with the message as header
+    METHODS assert_fails_with IMPORTING i_msgno TYPE symsgno.
+
+    METHODS total_at_limit_is_billed FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS total_above_limit_fails  FOR TESTING.
+    METHODS billed_contract_fails    FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS contract_without_items   FOR TESTING.
+    METHODS contract_with_error      FOR TESTING.
+    METHODS payload_round_trip       FOR TESTING.
+    METHODS prefix_names_contract    FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltc_billing IMPLEMENTATION.
+
+  METHOD class_setup.
+    environment = cl_osql_test_environment=>create( i_dependency_list = VALUE #( ( 'ZPRC_DEMO_SRVCTR' )
+                                                                                 ( 'ZPRC_DEMO_SC_ITM' )
+                                                                                 ( 'ZPRC_DEMO_BILLITM' ) ) ).
+  ENDMETHOD.
+
+
+  METHOD class_teardown.
+    environment->destroy( ).
+  ENDMETHOD.
+
+
+  METHOD setup.
+    environment->clear_doubles( ).
+    DATA contracts TYPE STANDARD TABLE OF zprc_demo_srvctr WITH EMPTY KEY.
+    DATA items     TYPE STANDARD TABLE OF zprc_demo_sc_itm WITH EMPTY KEY.
+    contracts = VALUE #( ( uuid = co_contract_uuid error_status = 'N' )
+                         ( uuid = co_with_error    error_status = 'E' ) ).
+    items = VALUE #( quantity    = 1
+                     currency    = 'EUR'
+                     parent_uuid = co_contract_uuid
+                     ( uuid = '000000000000000000000000000000E1' item_number = '000010' net_price = 100 )
+                     ( uuid = '000000000000000000000000000000E2' item_number = '000020' net_price = 200
+                       discount_percent = 50 )
+                     parent_uuid = co_with_error
+                     ( uuid = '000000000000000000000000000000E3' item_number = '000010' net_price = 100
+                       discount_percent = 0 ) ).
+    environment->insert_test_data( contracts ).
+    environment->insert_test_data( items ).
+  ENDMETHOD.
+
+
+  METHOD teardown.
+    ROLLBACK ENTITIES.
+  ENDMETHOD.
+
+
+  METHOD given_limit.
+    initialize( i_process_class             = zcl_prc_demo_billing_proc=>co_class_name
+                i_process_name              = zcl_prc_demo_billing_proc=>co_process_name
+                i_processed_object_ext_id   = 'SC-1'
+                i_processed_object_ext_uuid = i_contract_uuid
+                i_payload_json              = zcl_prc_demo_billing_proc=>to_payload( VALUE #( approval_limit = i_limit ) )
+                " No RAP buffer: nothing to simulate
+                i_simulate_save             = abap_false ).
+  ENDMETHOD.
+
+
+  METHOD assert_fails_with.
+    TRY.
+        perform_transition( zif_prc_process=>co_start ).
+        cl_abap_unit_assert=>fail( `The step must fail` ).
+      CATCH zcx_prc_unit_of_work_failed.
+        assert_header( i_msgid = co_msgid i_msgty = 'E' i_msgno = i_msgno ).
+    ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD total_at_limit_is_billed.
+    given_limit( 200 ).
+
+    DATA(new_state) = perform_transition( zif_prc_process=>co_start ).
+
+    cl_abap_unit_assert=>assert_equals( exp = zif_prc_process=>co_finished act = new_state ).
+    assert_header( i_msgid = co_msgid i_msgty = 'S' i_msgno = '005' ).
+    SELECT FROM zprc_demo_billitm FIELDS SUM( billed_amount ) WHERE contract_uuid = @co_contract_uuid
+      INTO @DATA(billed).
+    cl_abap_unit_assert=>assert_equals( exp = 200 act = billed ).
+  ENDMETHOD.
+
+
+  METHOD total_above_limit_fails.
+    given_limit( 199 ).
+    assert_fails_with( '004' ).
+    " The check is late: both items were billed before
+    assert_message_exists( i_msgid = co_msgid i_msgty = 'S' i_msgno = '003' ).
+  ENDMETHOD.
+
+
+  METHOD billed_contract_fails.
+    given_limit( 200 ).
+    perform_transition( zif_prc_process=>co_start ).
+
+    given_limit( 200 ).
+    assert_fails_with( '002' ).
+  ENDMETHOD.
+
+
+  METHOD contract_without_items.
+    given_limit( i_limit         = 200
+                 i_contract_uuid = co_unknown_uuid ).
+    assert_fails_with( '001' ).
+  ENDMETHOD.
+
+
+  METHOD contract_with_error.
+    given_limit( i_limit         = 200
+                 i_contract_uuid = co_with_error ).
+    assert_fails_with( '007' ).
+  ENDMETHOD.
+
+
+  METHOD payload_round_trip.
+    DATA(payload) = VALUE zcl_prc_demo_billing_proc=>ty_payload( approval_limit = 1500 ).
+    cl_abap_unit_assert=>assert_equals(
+        exp = payload
+        act = zcl_prc_demo_billing_proc=>from_payload( zcl_prc_demo_billing_proc=>to_payload( payload ) ) ).
+  ENDMETHOD.
+
+
+  METHOD prefix_names_contract.
+    given_limit( 200 ).
+    cl_abap_unit_assert=>assert_equals(
+        exp = VALUE symsg( msgty = 'I' msgid = co_msgid msgno = '006' msgv1 = 'SC-1' )
+        act = get_message_prefix_for_log( zif_prc_process=>co_start ) ).
+  ENDMETHOD.
+
+ENDCLASS.

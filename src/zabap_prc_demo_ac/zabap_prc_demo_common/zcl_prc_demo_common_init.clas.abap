@@ -28,6 +28,7 @@ CLASS zcl_prc_demo_common_init IMPLEMENTATION.
         DELETE FROM zprc_demo_mat.                       "#EC CI_NOWHERE
         DELETE FROM zprc_demo_srvctr.                    "#EC CI_NOWHERE
         DELETE FROM zprc_demo_sc_itm.                    "#EC CI_NOWHERE
+        DELETE FROM zprc_demo_billitm.                   "#EC CI_NOWHERE
 
         DATA lt_bupa_data TYPE STANDARD TABLE OF zprc_demo_bupa WITH EMPTY KEY.
 
@@ -107,7 +108,8 @@ CLASS zcl_prc_demo_common_init IMPLEMENTATION.
 
           APPEND VALUE #( uuid                = lv_srv_ctr_uuid
                           service_contract_id = |3{ idx WIDTH = 9 ALIGN = RIGHT PAD = '0' }|
-                          error_status        = lv_error_status
+                          " One released contract with an error: scenario Billing Run
+                          error_status        = COND #( WHEN idx = 11 THEN 'E' ELSE lv_error_status )
                           description         = |Test Contract { idx }|
                           sold_to_party_id    = |100000000{ idx MOD 10 + 1 } |
                           ship_to_party_id    = |100000000{ idx MOD 10 + 1 } |

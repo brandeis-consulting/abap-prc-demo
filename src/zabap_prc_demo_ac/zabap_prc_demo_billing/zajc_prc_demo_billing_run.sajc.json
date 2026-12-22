@@ -1,0 +1,25 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "ABAP-PRC Demo: Billing Run",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "className": "ZCL_PRC_DEMO_BILLING_JOB"
+  },
+  "parameters": [
+    {
+      "name": "S_CTR"
+    },
+    {
+      "name": "S_SOLD"
+    },
+    {
+      "name": "P_LIMIT"
+    },
+    {
+      "name": "P_UUID"
+    }
+  ]
+}

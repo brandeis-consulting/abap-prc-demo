@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ABAP-PRC Demo: Billing run</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Contract &amp;1: no items to bill</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Contract &amp;1: item &amp;2 is billed already</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Item &amp;1 billed: &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Contract &amp;1 not billed: total &amp;2 above approval limit &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Contract &amp;1 billed: &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Contract &amp;1:</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Contract &amp;1 not billed: check its error status first</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>
