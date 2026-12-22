@@ -3,10 +3,12 @@
 "! One step START to FINISHED per service contract: bills every item and then
 "! checks the total against the approval limit of the run. The total is known
 "! only after all items are priced, so the check cannot run before the billing.
-"! Above the limit the step fails and the engine rolls back the billed items.
+"! Above the limit the object ends with an error (ERRORS_ALLOWED): FINISHED,
+"! no retry, no resume, since the same limit would apply again. The engine rolls
+"! back the billed items.
 "!
-"! A contract with the error status "Contains Error" fails as well. This error can
-"! be corrected: check the contract in the service contract app and resume the object.
+"! A contract with the error status "Contains Error" fails the step instead. This error
+"! can be corrected: check the contract in the service contract app and resume the object.
 "!
 "! The approval limit is a parameter of the run, not contract data, so it
 "! travels in the payload.
@@ -44,7 +46,9 @@ ENDCLASS.
 CLASS zcl_prc_demo_billing_proc IMPLEMENTATION.
 
   METHOD zif_prc_process~get_transitions.
-    r_transitions = VALUE #( ( start_state = zif_prc_process~co_start end_state = zif_prc_process~co_finished ) ).
+    r_transitions = VALUE #( ( start_state    = zif_prc_process~co_start
+                               end_state      = zif_prc_process~co_finished
+                               errors_allowed = abap_true ) ).
   ENDMETHOD.
 
 

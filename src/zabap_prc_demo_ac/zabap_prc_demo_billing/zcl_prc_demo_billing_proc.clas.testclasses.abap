@@ -23,7 +23,7 @@ CLASS ltc_billing DEFINITION INHERITING FROM zcl_prc_transition_handlr_test FINA
     METHODS assert_fails_with IMPORTING i_msgno TYPE symsgno.
 
     METHODS total_at_limit_is_billed FOR TESTING RAISING zcx_prc_unit_of_work_failed.
-    METHODS total_above_limit_fails  FOR TESTING.
+    METHODS total_above_limit_ends   FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS billed_contract_fails    FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS contract_without_items   FOR TESTING.
     METHODS contract_with_error      FOR TESTING.
@@ -105,9 +105,13 @@ CLASS ltc_billing IMPLEMENTATION.
   ENDMETHOD.
 
 
-  METHOD total_above_limit_fails.
+  METHOD total_above_limit_ends.
     given_limit( 199 ).
-    assert_fails_with( '004' ).
+
+    DATA(new_state) = perform_transition( zif_prc_process=>co_start ).
+
+    cl_abap_unit_assert=>assert_equals( act = new_state exp = zif_prc_process=>co_finished msg = 'No retry, no resume' ).
+    assert_header( i_msgid = 'ZPRC_DEMO_BILLING' i_msgty = 'E' i_msgno = '004' ).
     " The check is late: both items were billed before
     assert_message_exists( i_msgid = co_msgid i_msgty = 'S' i_msgno = '003' ).
   ENDMETHOD.

@@ -64,13 +64,14 @@ CLASS lcl_bill IMPLEMENTATION.
       get_message_handler( )->add_message_from_sy( ).
     ENDLOOP.
 
-    " Late precondition: only now is the total known. The error fails the step,
-    " the engine rolls back the items billed above. A resume meets the same limit.
+    " Late precondition: only now is the total known. A resume would meet the same limit,
+    " so the error does not fail the step: the object ends with it in FINISHED, and the
+    " engine rolls back the items billed above.
     IF total > limit.
       DATA(total_text) = to_text( total ).
       DATA(limit_text) = to_text( limit ).
       MESSAGE e004(zprc_demo_billing) WITH i_processed_object_ext_id total_text limit_text currency INTO dummy.
-      get_message_handler( )->add_message_from_sy( ).
+      get_message_handler( )->add_message_from_sy( i_fail_step = abap_false ).
     ENDIF.
   ENDMETHOD.
 
