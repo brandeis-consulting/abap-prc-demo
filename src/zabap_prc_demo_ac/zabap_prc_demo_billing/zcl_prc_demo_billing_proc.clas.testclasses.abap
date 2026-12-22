@@ -112,8 +112,8 @@ CLASS ltc_billing IMPLEMENTATION.
 
     cl_abap_unit_assert=>assert_equals( act = new_state exp = zif_prc_process=>co_finished msg = 'No retry, no resume' ).
     assert_header( i_msgid = 'ZPRC_DEMO_BILLING' i_msgty = 'E' i_msgno = '004' ).
-    " The check is late: both items were billed before
-    assert_message_exists( i_msgid = co_msgid i_msgty = 'S' i_msgno = '003' ).
+    " The check is late: both items were calculated before
+    assert_message_exists( i_msgid = co_msgid i_msgty = 'I' i_msgno = '003' ).
   ENDMETHOD.
 
 

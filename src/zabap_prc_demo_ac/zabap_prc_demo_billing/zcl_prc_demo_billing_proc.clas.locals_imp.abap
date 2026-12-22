@@ -60,7 +60,8 @@ CLASS lcl_bill IMPLEMENTATION.
       total += amount.
 
       DATA(amount_text) = to_text( amount ).
-      MESSAGE s003(zprc_demo_billing) WITH item-item_number amount_text currency INTO dummy.
+      " Not a success yet: above the limit the item is rolled back
+      MESSAGE i003(zprc_demo_billing) WITH item-item_number amount_text currency INTO dummy.
       get_message_handler( )->add_message_from_sy( ).
     ENDLOOP.
 

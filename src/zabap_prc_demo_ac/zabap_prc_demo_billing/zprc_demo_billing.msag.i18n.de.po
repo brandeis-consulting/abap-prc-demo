@@ -34,5 +34,5 @@ msgid "Contract &1: no items to bill"
 msgstr "Vertrag &1: keine Positionen zu fakturieren"
 
 #: MESS/ZPRC_DEMO_BILLING 003/TEXT, maxlen=73
-msgid "Item &1 billed: &2 &3"
-msgstr "Position &1 fakturiert: &2 &3"
+msgid "Item &1 calculated: &2 &3"
+msgstr "Position &1 berechnet: &2 &3"

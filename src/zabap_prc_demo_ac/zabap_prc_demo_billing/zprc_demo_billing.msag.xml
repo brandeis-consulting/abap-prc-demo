@@ -24,7 +24,7 @@
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
      <MSGNR>003</MSGNR>
-     <TEXT>Item &amp;1 billed: &amp;2 &amp;3</TEXT>
+     <TEXT>Item &amp;1 calculated: &amp;2 &amp;3</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
