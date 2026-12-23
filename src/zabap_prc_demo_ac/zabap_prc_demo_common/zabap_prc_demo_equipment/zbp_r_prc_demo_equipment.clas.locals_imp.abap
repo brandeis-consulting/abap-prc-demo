@@ -89,7 +89,7 @@ CLASS lhc_equipment IMPLEMENTATION.
       ENDIF.
 
       " Identifier stays empty on purpose - early numbering assigns it.
-      " The copy is created as a draft so the user can review it before saving.
+      " The copy is created as an active instance, not as a draft.
       APPEND VALUE #( %cid              = key-%cid
                       EquipmentCategory = reference-EquipmentCategory )
              TO copies.
