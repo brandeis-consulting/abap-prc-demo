@@ -12,8 +12,9 @@ define root abstract entity ZA_PRC_DEMO_AdjustParamSelOpt
   @Consumption.valueHelpDefinition: [{ entity.name: 'ZC_PRC_DEMO_Material', entity.element: 'Identifier', useForValidation: true }] 
   Material: abap.char(10);
   
+  // Integer: for an empty decimal field some UI5 versions send null, which the service rejects
   @EndUserText.label: 'Discount (in %)'
-  DiscountInPercent: abap.dec( 10, 0 );
+  DiscountInPercent: abap.int4;
 
   // Simulation run: the contracts are processed, nothing is saved
   @EndUserText.label: 'Simulation'
