@@ -9,12 +9,17 @@ CLASS lhe_equipment IMPLEMENTATION.
   METHOD on_equipment_created.
     cl_abap_tx=>save( ).
 
+    " The equipment itself is not copied: the step gets its key
+    DATA(payload_json) = zcl_prc_demo_equi_assign_proc=>to_payload(
+                             zcl_prc_demo_equi_assign_proc=>get_initial_payload( ) ).
+
     TRY.
         zcl_prc_processing_api=>get_instance( )->create_and_schedule_bgpf(
           VALUE #( FOR k IN equipment_created
                    ( processedObject  = k-Identifier
                      processName      = zcl_prc_demo_equi_assign_proc=>co_process_name
-                     factoryClassName = zcl_prc_demo_equi_assign_proc=>co_class_name ) ) ).
+                     factoryClassName = zcl_prc_demo_equi_assign_proc=>co_class_name
+                     payloadJson      = payload_json ) ) ).
                      " No mailAddress: the demo sends no error notification. To try the job
                      " ZAJT_PRC_ERROR_NOTIFICATION, pass your own address as mailAddress.
       CATCH cx_bgmc ##NO_HANDLER.

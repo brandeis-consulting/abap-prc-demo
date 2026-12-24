@@ -12,6 +12,32 @@ CLASS zcl_prc_demo_equi_assign_proc DEFINITION
     CONSTANTS co_class_name    TYPE zprc_process_impl_class VALUE 'ZCL_PRC_DEMO_EQUI_ASSIGN_PROC'.
     CONSTANTS co_process_name  TYPE zprc_process_name VALUE 'DEMO_EQUI_ASSIGN_CONTRACT'.
 
+    "! Payload: what the assignment needs besides the equipment, and what it found
+    TYPES: BEGIN OF ty_payload,
+             BEGIN OF criteria,
+               "! Lifecycle statuses of the contracts that may get the equipment
+               contract_statuses TYPE string_table,
+             END OF criteria,
+             "! Filled by the step
+             BEGIN OF assigned_to,
+               contract_id TYPE string,
+               item_number TYPE string,
+             END OF assigned_to,
+           END OF ty_payload.
+
+    "! @parameter r_payload | Payload of a new equipment: contracts that are open (A) or in process (B)
+    CLASS-METHODS get_initial_payload RETURNING VALUE(r_payload) TYPE ty_payload.
+
+    "! @parameter i_payload | Payload of the object
+    "! @parameter r_json    | The payload as JSON
+    CLASS-METHODS to_payload IMPORTING i_payload     TYPE ty_payload
+                             RETURNING VALUE(r_json) TYPE zprc_payload_json.
+
+    "! @parameter i_json    | The payload as JSON
+    "! @parameter r_payload | Payload of the object; the initial payload if the object has none
+    CLASS-METHODS from_payload IMPORTING i_json           TYPE zprc_payload_json
+                               RETURNING VALUE(r_payload) TYPE ty_payload.
+
   PROTECTED SECTION.
 
   PRIVATE SECTION.
@@ -21,6 +47,26 @@ ENDCLASS.
 
 
 CLASS zcl_prc_demo_equi_assign_proc IMPLEMENTATION.
+
+
+  METHOD get_initial_payload.
+    r_payload-criteria-contract_statuses = VALUE #( ( `A` ) ( `B` ) ).
+  ENDMETHOD.
+
+
+  METHOD to_payload.
+    r_json = xco_cp_json=>data->from_abap( i_payload )->to_string( ).
+  ENDMETHOD.
+
+
+  METHOD from_payload.
+    IF i_json IS INITIAL.
+      r_payload = get_initial_payload( ).
+      RETURN.
+    ENDIF.
+    " Not caught: an invalid payload must not assign the equipment to a wrong contract
+    xco_cp_json=>data->from_string( i_json )->write_to( REF #( r_payload ) ).
+  ENDMETHOD.
 
 
   METHOD zif_prc_process~get_process_name.

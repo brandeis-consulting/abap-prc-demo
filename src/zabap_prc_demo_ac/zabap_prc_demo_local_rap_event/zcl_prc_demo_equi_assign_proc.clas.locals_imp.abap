@@ -16,7 +16,8 @@ ENDCLASS.
 
 
 "! Assigns the new equipment to the next free item: the first item without equipment
-"! of a service contract that is open (A) or in process (B), by contract and item number.
+"! of a service contract in one of the statuses of the payload, by contract and item number.
+"! Adds the contract and the item to the payload.
 "! The update goes through the service contract BO, so its lock applies: if the contract
 "! is locked, the step fails and the retry job assigns the equipment later.
 CLASS lcl_assign_to_srv_ctr DEFINITION INHERITING FROM lcl_root.
@@ -26,11 +27,6 @@ CLASS lcl_assign_to_srv_ctr DEFINITION INHERITING FROM lcl_root.
     METHODS perform_transition REDEFINITION.
 
   PRIVATE SECTION.
-    CONSTANTS: BEGIN OF co_lifecycle_status,
-                 open       TYPE zprc_demo_lifecycle_status VALUE 'A',
-                 in_process TYPE zprc_demo_lifecycle_status VALUE 'B',
-               END OF co_lifecycle_status.
-
     DATA mv_equipment_id TYPE string.
     DATA mv_contract_id  TYPE string.
     DATA mv_item_number  TYPE string.
@@ -41,11 +37,19 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
   METHOD perform_transition.
     mv_equipment_id = i_processed_object_ext_id.
 
+    " Remembered by the event handler when the equipment was created
+    DATA(payload) = zcl_prc_demo_equi_assign_proc=>from_payload( c_payload_json ).
+    DATA statuses TYPE RANGE OF zprc_demo_lifecycle_status.
+    statuses = VALUE #( FOR status IN payload-criteria-contract_statuses
+                        ( sign = 'I' option = 'EQ' low = status ) ).
+    " An empty range would select every contract, also the released ones
+    ASSERT statuses IS NOT INITIAL.
+
     SELECT FROM zr_prc_demo_servicecontractitm AS item
              INNER JOIN zr_prc_demo_servicecontract AS contract ON contract~UUID = item~ParentUUID
            FIELDS item~UUID, item~ItemNumber, contract~ServiceContractID
            WHERE item~EquipmentId         = @space
-             AND contract~LifecycleStatus IN ( @co_lifecycle_status-open, @co_lifecycle_status-in_process )
+             AND contract~LifecycleStatus IN @statuses
            ORDER BY contract~ServiceContractID, item~ItemNumber
            INTO TABLE @DATA(lt_free_items)
            UP TO 1 ROWS.
@@ -76,6 +80,11 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
     " FAILED or an error in REPORTED fails the step
     get_message_handler( )->add_eml_modify_result( i_failed   = ls_failed
                                                    i_reported = ls_reported ).
+
+    " Shown in the app Processed Object. If the step fails, the payload stays as it was.
+    payload-assigned_to = VALUE #( contract_id = mv_contract_id
+                                   item_number = mv_item_number ).
+    c_payload_json = zcl_prc_demo_equi_assign_proc=>to_payload( payload ).
   ENDMETHOD.
 
   METHOD get_failure_message.

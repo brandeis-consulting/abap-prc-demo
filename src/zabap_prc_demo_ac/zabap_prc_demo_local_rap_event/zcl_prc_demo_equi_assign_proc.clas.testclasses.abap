@@ -15,7 +15,8 @@ CLASS ltc_assign DEFINITION INHERITING FROM zcl_prc_transition_handlr_test ABSTR
     CLASS-METHODS create_sql_double.
 
     METHODS given_contracts.
-    METHODS given_assignment IMPORTING i_simulate_save TYPE abap_bool DEFAULT abap_true.
+    METHODS given_assignment IMPORTING i_simulate_save TYPE abap_bool DEFAULT abap_true
+                                       i_payload_json  TYPE zprc_payload_json OPTIONAL.
     "! Expects a failed step: the reason as message, "not assigned" as header
     METHODS assert_fails_with IMPORTING i_msgno TYPE symsgno.
 ENDCLASS.
@@ -71,6 +72,7 @@ CLASS ltc_assign IMPLEMENTATION.
     initialize( i_process_class           = zcl_prc_demo_equi_assign_proc=>co_class_name
                 i_process_name            = zcl_prc_demo_equi_assign_proc=>co_process_name
                 i_processed_object_ext_id = CONV #( co_equipment )
+                i_payload_json            = i_payload_json
                 i_simulate_save           = i_simulate_save ).
   ENDMETHOD.
 
@@ -100,6 +102,9 @@ CLASS ltc_assign_to_contract DEFINITION INHERITING FROM ltc_assign FINAL
 
     METHODS first_free_item_is_assigned FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS no_free_item_fails          FOR TESTING.
+    METHODS result_is_added_to_payload  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS statuses_of_payload_decide  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS resume_uses_kept_criteria   FOR TESTING RAISING zcx_prc_unit_of_work_failed.
 ENDCLASS.
 
 
@@ -147,6 +152,50 @@ CLASS ltc_assign_to_contract IMPLEMENTATION.
     assert_fails_with( '003' ).
   ENDMETHOD.
 
+
+  METHOD result_is_added_to_payload.
+    given_contracts( ).
+    given_assignment( i_payload_json = zcl_prc_demo_equi_assign_proc=>to_payload(
+                                           zcl_prc_demo_equi_assign_proc=>get_initial_payload( ) ) ).
+
+    perform_transition( zif_prc_process=>co_start ).
+
+    cl_abap_unit_assert=>assert_equals(
+        exp = VALUE zcl_prc_demo_equi_assign_proc=>ty_payload(
+                        criteria-contract_statuses = VALUE #( ( `A` ) ( `B` ) )
+                        assigned_to                = VALUE #( contract_id = `SC-A` item_number = `20` ) )
+        act = zcl_prc_demo_equi_assign_proc=>from_payload( payload_json ) ).
+  ENDMETHOD.
+
+
+  METHOD statuses_of_payload_decide.
+    given_contracts( ).
+    given_assignment( i_payload_json = zcl_prc_demo_equi_assign_proc=>to_payload(
+                                           VALUE #( criteria-contract_statuses = VALUE #( ( `B` ) ) ) ) ).
+
+    perform_transition( zif_prc_process=>co_start ).
+
+    cl_abap_unit_assert=>assert_equals(
+        exp = `SC-B`
+        act = zcl_prc_demo_equi_assign_proc=>from_payload( payload_json )-assigned_to-contract_id ).
+  ENDMETHOD.
+
+
+  METHOD resume_uses_kept_criteria.
+    DATA(created_with) = zcl_prc_demo_equi_assign_proc=>to_payload(
+                             VALUE #( criteria-contract_statuses = VALUE #( ( `B` ) ) ) ).
+    given_assignment( i_payload_json = created_with ).
+    assert_fails_with( '003' ).
+    cl_abap_unit_assert=>assert_equals( exp = created_with act = payload_json ).
+
+    given_contracts( ).
+    perform_transition( zif_prc_process=>co_start ).
+
+    cl_abap_unit_assert=>assert_equals(
+        exp = `SC-B`
+        act = zcl_prc_demo_equi_assign_proc=>from_payload( payload_json )-assigned_to-contract_id ).
+  ENDMETHOD.
+
 ENDCLASS.
 
 
@@ -186,7 +235,9 @@ CLASS ltc_locked_contract IMPLEMENTATION.
     sql_double->clear_doubles( ).
     bo_double->clear_doubles( ).
     " The BO double has no save to simulate
-    given_assignment( i_simulate_save = abap_false ).
+    given_assignment( i_payload_json  = zcl_prc_demo_equi_assign_proc=>to_payload(
+                                            zcl_prc_demo_equi_assign_proc=>get_initial_payload( ) )
+                      i_simulate_save = abap_false ).
   ENDMETHOD.
 
 
@@ -205,7 +256,10 @@ CLASS ltc_locked_contract IMPLEMENTATION.
         )->ignore_input(
         )->then_set_output( output ).
 
+    DATA(payload_before) = payload_json.
     assert_fails_with( '004' ).
+    " No contract in the payload that the equipment was not assigned to
+    cl_abap_unit_assert=>assert_equals( exp = payload_before act = payload_json ).
   ENDMETHOD.
 
 ENDCLASS.
