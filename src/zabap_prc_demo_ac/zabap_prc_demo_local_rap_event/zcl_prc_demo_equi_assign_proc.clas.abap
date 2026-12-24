@@ -18,7 +18,8 @@ CLASS zcl_prc_demo_equi_assign_proc DEFINITION
                "! Lifecycle statuses of the contracts that may get the equipment
                contract_statuses TYPE string_table,
              END OF criteria,
-             "! Filled by the step
+             "! Filled by the step: keys as they are stored, with leading zeros. Whoever
+             "! reads the payload finds the contract item with them.
              BEGIN OF assigned_to,
                contract_id TYPE string,
                item_number TYPE string,

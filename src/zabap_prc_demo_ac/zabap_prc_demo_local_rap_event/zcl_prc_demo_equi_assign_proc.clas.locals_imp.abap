@@ -28,8 +28,9 @@ CLASS lcl_assign_to_srv_ctr DEFINITION INHERITING FROM lcl_root.
 
   PRIVATE SECTION.
     DATA mv_equipment_id TYPE string.
-    DATA mv_contract_id  TYPE string.
-    DATA mv_item_number  TYPE string.
+    " For the messages, without leading zeros
+    DATA mv_contract_id  TYPE c LENGTH 10.
+    DATA mv_item_number  TYPE c LENGTH 6.
 ENDCLASS.
 
 
@@ -61,9 +62,8 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
     ENDIF.
 
     DATA(ls_free_item) = lt_free_items[ 1 ].
-    " ALPHA = OUT keeps the length of the field: without trailing blanks for the payload
-    mv_contract_id = condense( |{ ls_free_item-ServiceContractID ALPHA = OUT }| ).
-    mv_item_number = condense( |{ ls_free_item-ItemNumber ALPHA = OUT }| ).
+    mv_contract_id = |{ ls_free_item-ServiceContractID ALPHA = OUT }|.
+    mv_item_number = |{ ls_free_item-ItemNumber ALPHA = OUT }|.
 
     MODIFY ENTITIES OF zr_prc_demo_servicecontract
            ENTITY ServiceContractItem
@@ -83,8 +83,8 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
                                                    i_reported = ls_reported ).
 
     " Shown in the app Processed Object. If the step fails, the payload stays as it was.
-    payload-assigned_to = VALUE #( contract_id = mv_contract_id
-                                   item_number = mv_item_number ).
+    payload-assigned_to = VALUE #( contract_id = ls_free_item-ServiceContractID
+                                   item_number = ls_free_item-ItemNumber ).
     c_payload_json = zcl_prc_demo_equi_assign_proc=>to_payload( payload ).
   ENDMETHOD.
 

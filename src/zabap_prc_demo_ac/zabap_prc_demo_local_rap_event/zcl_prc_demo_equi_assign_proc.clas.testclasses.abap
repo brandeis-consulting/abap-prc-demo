@@ -163,7 +163,7 @@ CLASS ltc_assign_to_contract IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
         exp = VALUE zcl_prc_demo_equi_assign_proc=>ty_payload(
                         criteria-contract_statuses = VALUE #( ( `A` ) ( `B` ) )
-                        assigned_to                = VALUE #( contract_id = `SC-A` item_number = `20` ) )
+                        assigned_to                = VALUE #( contract_id = `SC-A` item_number = `000020` ) )
         act = zcl_prc_demo_equi_assign_proc=>from_payload( payload_json ) ).
   ENDMETHOD.
 
@@ -260,6 +260,164 @@ CLASS ltc_locked_contract IMPLEMENTATION.
     assert_fails_with( '004' ).
     " No contract in the payload that the equipment was not assigned to
     cl_abap_unit_assert=>assert_equals( exp = payload_before act = payload_json ).
+  ENDMETHOD.
+
+ENDCLASS.
+
+
+"! Contract and item number in the payload and in the message: the payload holds
+"! the stored key and leads back to exactly this contract, the message the
+"! readable number. No blanks are added and no characters are lost.
+CLASS ltc_number_formats DEFINITION INHERITING FROM ltc_assign FINAL
+  FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+
+  PRIVATE SECTION.
+    CONSTANTS co_released_neighbour TYPE sysuuid_x16 VALUE '000000000000000000000000000000B0'.
+
+    CLASS-METHODS class_setup.
+    CLASS-METHODS class_teardown.
+    METHODS setup.
+    METHODS teardown.
+
+    METHODS leading_zeros            FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS shorter_than_the_field   FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS full_length              FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS alphanumeric             FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS alphanumeric_with_zeros  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS alphanumeric_with_blanks FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS zeros_at_the_end         FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS initial_contract_number  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+    METHODS item_with_full_length    FOR TESTING RAISING zcx_prc_unit_of_work_failed.
+
+    "! @parameter i_neighbour | A released contract whose number looks almost the same
+    METHODS assert_formats IMPORTING i_contract          TYPE zprc_demo_srvctr-service_contract_id
+                                     i_item              TYPE zprc_demo_sc_itm-item_number DEFAULT '000900'
+                                     i_neighbour         TYPE zprc_demo_srvctr-service_contract_id OPTIONAL
+                                     i_readable_contract TYPE string
+                                     i_readable_item     TYPE string DEFAULT `900`
+                           RAISING   zcx_prc_unit_of_work_failed.
+ENDCLASS.
+
+
+CLASS ltc_number_formats IMPLEMENTATION.
+
+  METHOD class_setup.
+    create_sql_double( ).
+  ENDMETHOD.
+
+
+  METHOD class_teardown.
+    sql_double->destroy( ).
+  ENDMETHOD.
+
+
+  METHOD setup.
+    sql_double->clear_doubles( ).
+    given_assignment( ).
+  ENDMETHOD.
+
+
+  METHOD teardown.
+    ROLLBACK ENTITIES.
+  ENDMETHOD.
+
+
+  METHOD leading_zeros.
+    assert_formats( i_contract = '0000000042' i_neighbour = '42' i_readable_contract = `42` ).
+  ENDMETHOD.
+
+
+  METHOD shorter_than_the_field.
+    " Stored without leading zeros: not the same contract as 0000000042
+    assert_formats( i_contract = '42' i_neighbour = '0000000042' i_readable_contract = `42` ).
+  ENDMETHOD.
+
+
+  METHOD full_length.
+    assert_formats( i_contract = '3000000001' i_readable_contract = `3000000001` ).
+  ENDMETHOD.
+
+
+  METHOD alphanumeric.
+    assert_formats( i_contract = 'SC-0000042' i_readable_contract = `SC-0000042` ).
+  ENDMETHOD.
+
+
+  METHOD alphanumeric_with_zeros.
+    " Leading zeros of an alphanumeric number are part of the number
+    assert_formats( i_contract = '00SC42' i_neighbour = 'SC42' i_readable_contract = `00SC42` ).
+  ENDMETHOD.
+
+
+  METHOD alphanumeric_with_blanks.
+    assert_formats( i_contract = 'SC  42' i_neighbour = 'SC 42' i_readable_contract = `SC  42` ).
+  ENDMETHOD.
+
+
+  METHOD zeros_at_the_end.
+    assert_formats( i_contract = '0000004200' i_neighbour = '0000000042' i_readable_contract = `4200` ).
+  ENDMETHOD.
+
+
+  METHOD initial_contract_number.
+    assert_formats( i_contract = '' i_readable_contract = `` ).
+  ENDMETHOD.
+
+
+  METHOD item_with_full_length.
+    assert_formats( i_contract          = '3000000001'
+                    i_item              = '123456'
+                    i_readable_contract = `3000000001`
+                    i_readable_item     = `123456` ).
+  ENDMETHOD.
+
+
+  METHOD assert_formats.
+    DATA contracts      TYPE STANDARD TABLE OF zprc_demo_srvctr WITH EMPTY KEY.
+    DATA items          TYPE STANDARD TABLE OF zprc_demo_sc_itm WITH EMPTY KEY.
+    DATA contract_views TYPE STANDARD TABLE OF ZR_PRC_DEMO_ServiceContract WITH EMPTY KEY.
+    DATA item_views     TYPE STANDARD TABLE OF ZR_PRC_DEMO_ServiceContractItm WITH EMPTY KEY.
+
+    contracts = VALUE #( ( uuid = co_contract service_contract_id = i_contract lifecycle_status = 'A' ) ).
+    IF i_neighbour IS NOT INITIAL.
+      INSERT VALUE #( uuid                = co_released_neighbour
+                      service_contract_id = i_neighbour
+                      lifecycle_status    = zcl_prc_demo_cons_checker=>co_released ) INTO TABLE contracts.
+    ENDIF.
+    items = VALUE #( ( uuid = co_free_item parent_uuid = co_contract item_number = i_item ) ).
+    contract_views = VALUE #( FOR c IN contracts ( UUID              = c-uuid
+                                                   ServiceContractID = c-service_contract_id
+                                                   LifecycleStatus   = c-lifecycle_status ) ).
+    item_views = VALUE #( FOR i IN items ( UUID       = i-uuid
+                                           ParentUUID = i-parent_uuid
+                                           ItemNumber = i-item_number ) ).
+    sql_double->insert_test_data( contracts ).
+    sql_double->insert_test_data( items ).
+    sql_double->insert_test_data( contract_views ).
+    sql_double->insert_test_data( item_views ).
+
+    perform_transition( zif_prc_process=>co_start ).
+
+    " Payload: the stored keys, nothing added and nothing lost
+    DATA(assigned_to) = zcl_prc_demo_equi_assign_proc=>from_payload( payload_json )-assigned_to.
+    cl_abap_unit_assert=>assert_equals( exp = CONV string( i_contract ) act = assigned_to-contract_id ).
+    cl_abap_unit_assert=>assert_equals( exp = CONV string( i_item ) act = assigned_to-item_number ).
+
+    " The way back: exactly this contract, not its neighbour
+    DATA(contract_key) = CONV zprc_demo_srvctr-service_contract_id( assigned_to-contract_id ).
+    DATA(item_key)     = CONV zprc_demo_sc_itm-item_number( assigned_to-item_number ).
+    SELECT FROM zr_prc_demo_servicecontractitm AS item
+             INNER JOIN zr_prc_demo_servicecontract AS contract ON contract~UUID = item~ParentUUID
+           FIELDS item~UUID
+           WHERE contract~ServiceContractID = @contract_key
+             AND item~ItemNumber            = @item_key
+           INTO TABLE @DATA(found).
+    cl_abap_unit_assert=>assert_equals( exp = 1 act = lines( found ) ).
+    cl_abap_unit_assert=>assert_equals( exp = co_free_item act = found[ 1 ]-UUID ).
+
+    " Message: readable
+    MESSAGE s001(zprc_demo_event_equi) WITH co_equipment i_readable_contract i_readable_item INTO DATA(expected).
+    cl_abap_unit_assert=>assert_equals( exp = expected act = CONV string( header-message_text ) ).
   ENDMETHOD.
 
 ENDCLASS.
