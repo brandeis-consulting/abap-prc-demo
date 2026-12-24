@@ -13,21 +13,21 @@ msgstr "Equipment anlegen"
 msgid "Equipment &1:"
 msgstr "Equipment &1:"
 
+#: MESS/ZPRC_DEMO_API_EQUI 014/TEXT, maxlen=73
+msgid "Equipment category &1 does not exist."
+msgstr "Equipmentkategorie &1 existiert nicht."
+
 #: MESS/ZPRC_DEMO_API_EQUI 004/TEXT, maxlen=73
-msgid "Equipment created."
-msgstr "Equipment angelegt."
+msgid "Equipment created (simulated)."
+msgstr "Equipment angelegt (simuliert)."
 
 #: MESS/ZPRC_DEMO_API_EQUI 011/TEXT, maxlen=73
 msgid "Equipment creation not successful."
 msgstr "Anlegen des Equipments nicht erfolgreich."
 
-#: MESS/ZPRC_DEMO_API_EQUI 003/TEXT, maxlen=73
-msgid "Equipment exists already."
-msgstr "Equipment existiert bereits."
-
 #: MESS/ZPRC_DEMO_API_EQUI 008/TEXT, maxlen=73
-msgid "Equipment installed on Truck 0815."
-msgstr "Equipment auf Lkw 0815 eingebaut."
+msgid "Equipment installed on superordinate equipment &1."
+msgstr "Equipment in übergeordnetes Equipment &1 eingebaut."
 
 #: MESS/ZPRC_DEMO_API_EQUI 013/TEXT, maxlen=73
 msgid "Equipment requires installation."
@@ -37,25 +37,37 @@ msgstr "Equipment erfordert Einbau."
 msgid "Equipment requires no installation."
 msgstr "Equipment erfordert keinen Einbau."
 
-#: MESS/ZPRC_DEMO_API_EQUI 005/TEXT, maxlen=73
-msgid "Error during assignment of serial number 4711 to Sales Order SO000 - 01."
-msgstr "Fehler beim Zuordnen der Serialnummer 4711 zu Kundenauftrag SO000 - 01."
-
-#: MESS/ZPRC_DEMO_API_EQUI 006/TEXT, maxlen=73
-msgid "Linked equipment to SalesOrder SO002-04."
-msgstr "Equipment mit Kundenauftrag SO002-04 verknüpft."
-
 #: MESS/ZPRC_DEMO_API_EQUI 001/TEXT, maxlen=73
 msgid "No serial number provided."
 msgstr "Keine Serialnummer angegeben."
+
+#: MESS/ZPRC_DEMO_API_EQUI 017/TEXT, maxlen=73
+msgid "Processing of equipment &1 could not be resumed."
+msgstr "Verarbeitung von Equipment &1 konnte nicht fortgesetzt werden."
+
+#: MESS/ZPRC_DEMO_API_EQUI 016/TEXT, maxlen=73
+msgid "Processing of equipment &1 has been resumed."
+msgstr "Verarbeitung von Equipment &1 wurde fortgesetzt."
+
+#: MESS/ZPRC_DEMO_API_EQUI 005/TEXT, maxlen=73
+msgid "Serial number &1 is already used by equipment &2."
+msgstr "Serialnummer &1 wird bereits von Equipment &2 verwendet."
+
+#: MESS/ZPRC_DEMO_API_EQUI 006/TEXT, maxlen=73
+msgid "Serial number &1 linked to the equipment."
+msgstr "Serialnummer &1 mit dem Equipment verknüpft."
 
 #: MESS/ZPRC_DEMO_API_EQUI 002/TEXT, maxlen=73
 msgid "Successfully validated."
 msgstr "Erfolgreich geprüft."
 
 #: MESS/ZPRC_DEMO_API_EQUI 007/TEXT, maxlen=73
-msgid "Superordinate equipment 0815 has errors."
-msgstr "Übergeordnetes Equipment 0815 hat Fehler."
+msgid "Superordinate equipment &1 does not exist."
+msgstr "Übergeordnetes Equipment &1 existiert nicht."
+
+#: MESS/ZPRC_DEMO_API_EQUI 015/TEXT, maxlen=73
+msgid "The received record no longer exists."
+msgstr "Der empfangene Datensatz existiert nicht mehr."
 
 #: MESS/ZPRC_DEMO_API_EQUI 010/TEXT, maxlen=73
 msgid "Validation not successful."

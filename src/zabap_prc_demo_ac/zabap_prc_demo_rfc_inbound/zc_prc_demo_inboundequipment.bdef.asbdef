@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use draft;
+
+// Records are created by ZCL_PRC_DEMO_INBOUNDEQUI only: no create and no delete in the app
+define behavior for ZC_PRC_DEMO_InboundEquipment alias InboundEquipment
+{
+  use update;
+
+  use action resumeProcess;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  // After resume: re-read state, message and processed object of the record.
+  // Later steps refresh on the event of ABAP-PRC.
+  side effects
+  {
+    field EquipmentCategory affects field EquipmentCategoryText;
+    action resumeProcess affects field ProcessState, field ProcessMessage, field ProcessCriticality,
+                                 entity _ProcessedObject, permissions ( action resumeProcess, action Edit );
+  }
+}

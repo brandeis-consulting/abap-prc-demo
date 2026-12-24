@@ -1,3 +1,9 @@
+"! <p class="shorttext synchronized">ABAP-PRC Demo: Process to create an equipment</p>
+"!
+"! Processes a record that another system sent (ZCL_PRC_DEMO_INBOUNDEQUI). The
+"! steps read the record, there is no payload: who corrects the record in the app
+"! and resumes the object continues at the failed step with the corrected data.
+"! The checks are real, the creation of the equipment is only simulated.
 CLASS zcl_prc_demo_create_equi_proc DEFINITION
   PUBLIC
   FINAL
@@ -59,7 +65,15 @@ CLASS zcl_prc_demo_create_equi_proc IMPLEMENTATION.
 
 
   METHOD zif_prc_process~get_url_for_processed_object.
-    " No link: the scenario only simulates the creation, the equipments EQUI001... do not exist
-    CLEAR r_relative_url.
+    " Back to the received record, to correct it there
+    CHECK i_processed_object_uuid IS NOT INITIAL.
+    TRY.
+        cl_system_uuid=>convert_uuid_x16_static( EXPORTING uuid     = i_processed_object_uuid
+                                                 IMPORTING uuid_c36 = DATA(inbound_uuid) ).
+      CATCH cx_uuid_error.
+        " No link rather than a runtime error in the app
+        RETURN.
+    ENDTRY.
+    r_relative_url = |#ABAP_PRC_Demo_InboundEquipment-show&/InboundEquipment(InboundUUID={ to_lower( inbound_uuid ) },IsActiveEntity=true)|.
   ENDMETHOD.
 ENDCLASS.

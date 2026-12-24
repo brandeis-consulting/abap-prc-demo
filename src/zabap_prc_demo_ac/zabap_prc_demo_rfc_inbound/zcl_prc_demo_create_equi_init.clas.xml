@@ -5,7 +5,7 @@
    <VSEOCLASS>
     <CLSNAME>ZCL_PRC_DEMO_CREATE_EQUI_INIT</CLSNAME>
     <LANGU>E</LANGU>
-    <DESCRIPT>ABAP-PRC Demo: Initialize data for Create Equipment</DESCRIPT>
+    <DESCRIPT>ABAP-PRC Demo: Initialize inbound equipment (F9)</DESCRIPT>
     <STATE>1</STATE>
     <CLSCCINCL>X</CLSCCINCL>
     <FIXPT>X</FIXPT>

@@ -1,0 +1,52 @@
+managed implementation in class zbp_r_prc_demo_inboundequi unique;
+strict ( 2 );
+with draft;
+
+// Everything another system sends is stored here first. The save of a new record
+// registers its processed object: both or none are committed.
+define behavior for ZR_PRC_DEMO_InboundEquipment alias InboundEquipment
+persistent table zprc_demo_eqin
+draft table zprc_demo_eqin_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+with additional save
+{
+  field ( numbering : managed, readonly ) InboundUUID;
+  // Identify the record at the sender: not to be corrected
+  field ( readonly : update ) EquipmentNumber, Sender;
+  field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+
+  create;
+  // Correct a record as long as its processing is not finished
+  update ( features : instance );
+  delete;
+
+  // One format for numbers, whoever writes them: 1 and 0000000001 are the same equipment
+  determination standardizeNumbers on modify
+    { field EquipmentNumber, SerialNumber, EquipmentCategory, SuperordinateEquipment; }
+
+  // Only if the processing is not finished. Delegates to ABAP-PRC.
+  action ( features : instance ) resumeProcess result [1] $self;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zprc_demo_eqin
+    {
+      InboundUUID            = inbound_uuid;
+      EquipmentNumber        = equipment_id;
+      SerialNumber           = serial_number;
+      EquipmentCategory      = equipment_category_id;
+      SuperordinateEquipment = superordinate_equi_id;
+      Sender                 = sender;
+      LocalCreatedBy         = local_created_by;
+      LocalCreatedAt         = local_created_at;
+      LocalLastChangedBy     = local_last_changed_by;
+      LocalLastChangedAt     = local_last_changed_at;
+      LastChangedAt          = last_changed_at;
+    }
+}

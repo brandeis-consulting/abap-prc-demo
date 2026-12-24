@@ -1,0 +1,7 @@
+@EndUserText.label: 'Inbound Equipment'
+define service ZUI_PRC_DEMO_INBOUNDEQUI_O4 {
+  expose ZC_PRC_DEMO_InboundEquipment as InboundEquipment;
+  expose ZC_PRC_ProcessedObject       as ProcessedObject;
+  expose ZC_PRC_ProcessedStep         as ProcessedStep;
+  expose ZC_PRC_ProcessedMessage      as ProcessedMessage;
+}

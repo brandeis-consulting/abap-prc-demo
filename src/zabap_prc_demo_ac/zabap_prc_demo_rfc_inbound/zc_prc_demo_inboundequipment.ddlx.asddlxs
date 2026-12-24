@@ -1,0 +1,66 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName: 'Inbound Equipment', typeNamePlural: 'Inbound Equipment', title: { value: 'EquipmentNumber' }, description: { value: 'Sender' } }
+@UI.presentationVariant: [ { sortOrder: [ { by: 'LocalCreatedAt', direction: #DESC }, { by: 'EquipmentNumber', direction: #ASC } ], visualizations: [ { type: #AS_LINEITEM } ] } ]
+annotate entity ZC_PRC_DEMO_InboundEquipment with
+{
+  // Object page: the received record and its processed object with the annotations of ABAP-PRC
+  @UI.facet: [ { id: 'Record',     purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+                 label: 'Received Data', position: 10 },
+               { id: 'Processing', purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+                 label: 'Processing (ABAP-PRC)', position: 20, targetElement: '_ProcessedObject' } ]
+  @UI.hidden: true
+  InboundUUID;
+
+  @EndUserText.label: 'Equipment Number'
+  @UI: { lineItem:       [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'resumeProcess', label: 'Resume Process', inline: true, position: 90 } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'resumeProcess', label: 'Resume Process' } ],
+         selectionField: [ { position: 10 } ] }
+  EquipmentNumber;
+
+  @EndUserText.label: 'Serial Number'
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ], selectionField: [ { position: 20 } ] }
+  SerialNumber;
+
+  @EndUserText.label: 'Category'
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ], selectionField: [ { position: 30 } ] }
+  EquipmentCategory;
+
+  @UI.hidden: true
+  EquipmentCategoryText;
+
+  @EndUserText.label: 'Superordinate Equipment'
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 40 } ] }
+  SuperordinateEquipment;
+
+  @EndUserText.label: 'Sender'
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ], selectionField: [ { position: 40 } ] }
+  Sender;
+
+  @EndUserText.label: 'Received At'
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ], selectionField: [ { position: 50 } ] }
+  LocalCreatedAt;
+
+  @EndUserText.label: 'Process State (PRC)'
+  @UI: { lineItem:       [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ],
+         identification: [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ] }
+  ProcessState;
+
+  @EndUserText.label: 'Latest Message (PRC)'
+  @UI: { lineItem:       [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ],
+         identification: [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ] }
+  ProcessMessage;
+
+  @UI.hidden: true
+  ProcessCriticality;
+
+  @UI.hidden: true
+  LocalCreatedBy;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+}

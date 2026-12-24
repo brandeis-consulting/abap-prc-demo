@@ -23,38 +23,32 @@
     <T100>
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
-     <MSGNR>003</MSGNR>
-     <TEXT>Equipment exists already.</TEXT>
-    </T100>
-    <T100>
-     <SPRSL>E</SPRSL>
-     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>004</MSGNR>
-     <TEXT>Equipment created.</TEXT>
+     <TEXT>Equipment created (simulated).</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>005</MSGNR>
-     <TEXT>Error during assignment of serial number 4711 to Sales Order SO000 - 01.</TEXT>
+     <TEXT>Serial number &amp;1 is already used by equipment &amp;2.</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>006</MSGNR>
-     <TEXT>Linked equipment to SalesOrder SO002-04.</TEXT>
+     <TEXT>Serial number &amp;1 linked to the equipment.</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>007</MSGNR>
-     <TEXT>Superordinate equipment 0815 has errors.</TEXT>
+     <TEXT>Superordinate equipment &amp;1 does not exist.</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>008</MSGNR>
-     <TEXT>Equipment installed on Truck 0815.</TEXT>
+     <TEXT>Equipment installed on superordinate equipment &amp;1.</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
@@ -85,6 +79,30 @@
      <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
      <MSGNR>013</MSGNR>
      <TEXT>Equipment requires installation.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Equipment category &amp;1 does not exist.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>The received record no longer exists.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Processing of equipment &amp;1 has been resumed.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Processing of equipment &amp;1 could not be resumed.</TEXT>
     </T100>
    </T100>
   </asx:values>
