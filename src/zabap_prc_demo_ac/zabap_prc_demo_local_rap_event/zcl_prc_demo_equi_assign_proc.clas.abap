@@ -12,7 +12,7 @@ CLASS zcl_prc_demo_equi_assign_proc DEFINITION
     CONSTANTS co_class_name    TYPE zprc_process_impl_class VALUE 'ZCL_PRC_DEMO_EQUI_ASSIGN_PROC'.
     CONSTANTS co_process_name  TYPE zprc_process_name VALUE 'DEMO_EQUI_ASSIGN_CONTRACT'.
 
-    "! Payload: what the assignment needs besides the equipment, and what it found
+    " Payload: what the assignment needs besides the equipment, and what it found
     TYPES: BEGIN OF ty_payload,
              BEGIN OF criteria,
                "! Lifecycle statuses of the contracts that may get the equipment

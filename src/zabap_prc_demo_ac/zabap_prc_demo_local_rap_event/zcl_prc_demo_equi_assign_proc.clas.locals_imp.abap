@@ -61,8 +61,9 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
     ENDIF.
 
     DATA(ls_free_item) = lt_free_items[ 1 ].
-    mv_contract_id = |{ ls_free_item-ServiceContractID ALPHA = OUT }|.
-    mv_item_number = |{ ls_free_item-ItemNumber ALPHA = OUT }|.
+    " ALPHA = OUT keeps the length of the field: without trailing blanks for the payload
+    mv_contract_id = condense( |{ ls_free_item-ServiceContractID ALPHA = OUT }| ).
+    mv_item_number = condense( |{ ls_free_item-ItemNumber ALPHA = OUT }| ).
 
     MODIFY ENTITIES OF zr_prc_demo_servicecontract
            ENTITY ServiceContractItem
