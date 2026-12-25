@@ -1,30 +1,54 @@
-"! The processed objects of the received records that are not finished
+"! The processed objects of the received records, and what ABAP-PRC allows for them
 CLASS lcl_process DEFINITION FINAL.
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_open,
+    TYPES: BEGIN OF ty_process,
              inbound_uuid TYPE sysuuid_x16,
              uuid         TYPE sysuuid_x16,
-           END OF ty_open,
-           tt_open  TYPE SORTED TABLE OF ty_open WITH NON-UNIQUE KEY inbound_uuid.
+             finished     TYPE abap_bool,
+             "! Can be resumed now by this user
+             resumable    TYPE abap_bool,
+             "! The user is authorized to resume it
+             authorized   TYPE abap_bool,
+           END OF ty_process,
+           tt_processes TYPE STANDARD TABLE OF ty_process WITH EMPTY KEY.
     TYPES tt_uuids TYPE STANDARD TABLE OF sysuuid_x16 WITH EMPTY KEY.
 
-    CLASS-METHODS get_open IMPORTING i_inbound_uuids TYPE tt_uuids
-                           RETURNING VALUE(r_open)   TYPE tt_open.
+    CLASS-METHODS get IMPORTING i_inbound_uuids    TYPE tt_uuids
+                      RETURNING VALUE(r_processes) TYPE tt_processes.
 ENDCLASS.
 
 
 CLASS lcl_process IMPLEMENTATION.
 
-  METHOD get_open.
+  METHOD get.
     CHECK i_inbound_uuids IS NOT INITIAL.
     SELECT FROM zr_prc_processedobjecttp
-      FIELDS ExternalProcessedObjectUUID, UUID
+      FIELDS ExternalProcessedObjectUUID, UUID, State
       FOR ALL ENTRIES IN @i_inbound_uuids
       WHERE ExternalProcessedObjectUUID = @i_inbound_uuids-table_line
         AND ProcessName                 = @zcl_prc_demo_create_equi_proc=>co_process_name
-        AND State                       <> @zif_prc_process=>co_finished
-      INTO TABLE @DATA(processes).
-    r_open = VALUE #( FOR p IN processes ( inbound_uuid = p-ExternalProcessedObjectUUID uuid = p-UUID ) ).
+      INTO TABLE @DATA(objects).
+    CHECK objects IS NOT INITIAL.
+
+    GET PERMISSIONS ENTITY zr_prc_processedobjecttp
+        FROM VALUE #( FOR o IN objects ( %key-uuid = o-UUID ) )
+        REQUEST VALUE #( %action-resumeProcessing = if_abap_behv=>mk-on )
+        RESULT DATA(permissions)
+        FAILED DATA(failed)
+        REPORTED DATA(reported) ##NEEDED.
+
+    " Only restrictions come back. No entry means allowed - except for an object
+    " that could not be checked: it has no entry either, but is in FAILED.
+    LOOP AT objects INTO DATA(object).
+      DATA(checked)    = xsdbool( NOT line_exists( failed-processedobject[ uuid = object-UUID ] ) ).
+      DATA(permission) = VALUE #( permissions-instances[ uuid = object-UUID ]-%action-resumeProcessing OPTIONAL ).
+      APPEND VALUE #( inbound_uuid = object-ExternalProcessedObjectUUID
+                      uuid         = object-UUID
+                      finished     = xsdbool( object-State = zif_prc_process=>co_finished )
+                      resumable    = xsdbool( checked = abap_true AND permission = if_abap_behv=>perm-o-enabled )
+                      authorized   = xsdbool( checked = abap_true AND NOT permission O if_abap_behv=>perm-o-unauthorized )
+                    ) TO r_processes.
+    ENDLOOP.
   ENDMETHOD.
 
 ENDCLASS.
@@ -34,6 +58,9 @@ CLASS lhc_inboundequipment DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
     METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
       IMPORTING REQUEST requested_authorizations FOR InboundEquipment RESULT result.
+
+    METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
+      IMPORTING keys REQUEST requested_authorizations FOR InboundEquipment RESULT result.
 
     METHODS get_instance_features FOR INSTANCE FEATURES
       IMPORTING keys REQUEST requested_features FOR InboundEquipment RESULT result.
@@ -49,7 +76,8 @@ ENDCLASS.
 CLASS lhc_inboundequipment IMPLEMENTATION.
 
   METHOD get_global_authorizations.
-    " Demo data: everybody who may start the app may correct and resume
+    " Demo data: everybody who may start the app may correct. Who may resume is
+    " decided per record, by ABAP-PRC.
     result = VALUE #( %create               = if_abap_behv=>auth-allowed
                       %update               = if_abap_behv=>auth-allowed
                       %delete               = if_abap_behv=>auth-allowed
@@ -58,35 +86,55 @@ CLASS lhc_inboundequipment IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD get_instance_authorizations.
+    " The other operations stay initial: allowed
+    CHECK requested_authorizations-%action-resumeProcess = if_abap_behv=>mk-on.
+    DATA(processes) = lcl_process=>get( VALUE #( FOR k IN keys ( k-InboundUUID ) ) ).
+
+    " Authorized for one processed object is enough. None at all: not authorized.
+    result = VALUE #( FOR key IN keys
+                      ( %tky                  = key-%tky
+                        %action-resumeProcess = COND #( WHEN line_exists( processes[ inbound_uuid = key-InboundUUID
+                                                                                     authorized   = abap_true ] )
+                                                        THEN if_abap_behv=>auth-allowed
+                                                        ELSE if_abap_behv=>auth-unauthorized ) ) ).
+  ENDMETHOD.
+
+
   METHOD get_instance_features.
-    DATA(open) = lcl_process=>get_open( VALUE #( FOR k IN keys ( k-InboundUUID ) ) ).
+    DATA(processes) = lcl_process=>get( VALUE #( FOR k IN keys ( k-InboundUUID ) ) ).
 
     LOOP AT keys INTO DATA(key).
       " A finished record is history: a change would no longer reach the process
-      DATA(unfinished) = COND #( WHEN line_exists( open[ inbound_uuid = key-InboundUUID ] )
+      DATA(unfinished) = COND #( WHEN line_exists( processes[ inbound_uuid = key-InboundUUID
+                                                              finished     = abap_false ] )
                                  THEN if_abap_behv=>fc-o-enabled
                                  ELSE if_abap_behv=>fc-o-disabled ).
       APPEND VALUE #( %tky                  = key-%tky
                       %update               = unfinished
                       %action-Edit          = unfinished
-                      " The steps read the active record: save the correction first
-                      %action-resumeProcess = COND #( WHEN key-%is_draft = if_abap_behv=>mk-on
-                                                      THEN if_abap_behv=>fc-o-disabled
-                                                      ELSE unfinished ) ) TO result.
+                      " ABAP-PRC decides. Own rule on top: the steps read the active
+                      " record, so save the correction first.
+                      %action-resumeProcess = COND #( WHEN key-%is_draft = if_abap_behv=>mk-off
+                                                       AND line_exists( processes[ inbound_uuid = key-InboundUUID
+                                                                                   resumable    = abap_true ] )
+                                                      THEN if_abap_behv=>fc-o-enabled
+                                                      ELSE if_abap_behv=>fc-o-disabled ) ) TO result.
     ENDLOOP.
   ENDMETHOD.
 
 
   METHOD resumeprocess.
-    " PRIVILEGED: the authorization was checked at the entry point, by the
-    " authorization handler of this BO; ABAP-PRC is secondary logic here
-    MODIFY ENTITIES OF zr_prc_processedobjecttp PRIVILEGED
+    DATA(processes) = lcl_process=>get( VALUE #( FOR k IN keys ( k-InboundUUID ) ) ).
+    DELETE processes WHERE resumable = abap_false.
+
+    " Not PRIVILEGED: ABAP-PRC checks the authorization and the state itself
+    MODIFY ENTITIES OF zr_prc_processedobjecttp
            ENTITY ProcessedObject
            EXECUTE resumeProcessing
-           FROM VALUE #( FOR o IN lcl_process=>get_open( VALUE #( FOR k IN keys ( k-InboundUUID ) ) )
-                         ( %key-uuid = o-uuid ) )
-           FAILED DATA(resume_failed)
-           REPORTED DATA(resume_reported) ##NEEDED.
+           FROM VALUE #( FOR p IN processes ( %key-uuid = p-uuid ) )
+           FAILED DATA(prc_failed)
+           REPORTED DATA(prc_reported).
 
     READ ENTITIES OF zr_prc_demo_inboundequipment IN LOCAL MODE
          ENTITY InboundEquipment ALL FIELDS WITH CORRESPONDING #( keys )
@@ -95,19 +143,31 @@ CLASS lhc_inboundequipment IMPLEMENTATION.
 
     " The processing runs asynchronously: say that it was started, or that it was not
     LOOP AT records INTO DATA(resumed).
-      IF resume_failed IS INITIAL.
-        MESSAGE s016(zprc_demo_api_equi) WITH resumed-EquipmentNumber INTO DATA(text) ##NEEDED.
-        DATA(severity) = if_abap_behv_message=>severity-success.
+      DATA(started) = abap_false.
+      LOOP AT processes INTO DATA(process) WHERE inbound_uuid = resumed-InboundUUID.
+        IF NOT line_exists( prc_failed-processedobject[ uuid = process-uuid ] ).
+          started = abap_true.
+        ENDIF.
+        " The reason of ABAP-PRC, for example that the object is locked
+        LOOP AT prc_reported-processedobject INTO DATA(reason) WHERE uuid = process-uuid AND %msg IS BOUND.
+          APPEND VALUE #( %tky = resumed-%tky %msg = reason-%msg ) TO reported-inboundequipment.
+        ENDLOOP.
+      ENDLOOP.
+
+      IF started = abap_true.
+        APPEND VALUE #( %tky = resumed-%tky
+                        %msg = new_message( id       = 'ZPRC_DEMO_API_EQUI'
+                                            number   = '016'
+                                            severity = if_abap_behv_message=>severity-success
+                                            v1       = resumed-EquipmentNumber ) ) TO reported-inboundequipment.
       ELSE.
-        MESSAGE e017(zprc_demo_api_equi) WITH resumed-EquipmentNumber INTO text ##NEEDED.
-        severity = if_abap_behv_message=>severity-error.
         APPEND VALUE #( %tky = resumed-%tky ) TO failed-inboundequipment.
+        APPEND VALUE #( %tky = resumed-%tky
+                        %msg = new_message( id       = 'ZPRC_DEMO_API_EQUI'
+                                            number   = '017'
+                                            severity = if_abap_behv_message=>severity-error
+                                            v1       = resumed-EquipmentNumber ) ) TO reported-inboundequipment.
       ENDIF.
-      APPEND VALUE #( %tky = resumed-%tky
-                      %msg = new_message( id       = sy-msgid
-                                          number   = sy-msgno
-                                          severity = severity
-                                          v1       = sy-msgv1 ) ) TO reported-inboundequipment.
     ENDLOOP.
   ENDMETHOD.
 

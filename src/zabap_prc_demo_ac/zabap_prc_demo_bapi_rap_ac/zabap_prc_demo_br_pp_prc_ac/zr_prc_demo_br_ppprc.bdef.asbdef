@@ -9,7 +9,7 @@ persistent table zprc_demo_brc
 draft table zprc_demo_brc_d
 etag master LocalLastChangedAt
 lock master total etag LastChangedAt
-authorization master ( global )
+authorization master ( global, instance )
 // "and cleanup": the saver may redefine CLEANUP to clear its own buffer
 with additional save and cleanup
 {
@@ -22,7 +22,7 @@ with additional save and cleanup
 
   // Start: only if the order has no open process. Remembered, registered in the save.
   action ( features : instance ) startProcess result [1] $self;
-  // Resume: only if the latest process is not finished. Delegates to the PRC.
+  // Resume the latest process: ABAP-PRC decides if and by whom that can be done
   action ( features : instance ) resumeProcess result [1] $self;
 
   draft action Activate optimized;
