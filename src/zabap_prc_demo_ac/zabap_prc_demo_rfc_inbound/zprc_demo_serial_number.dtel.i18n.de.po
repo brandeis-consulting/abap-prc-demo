@@ -1,0 +1,17 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DTEL/ZPRC_DEMO_SERIAL_NUMBER/SCRTEXT_S, maxlen=10
+msgid "Serial No."
+msgstr "Serialnr."
+
+#: DTEL/ZPRC_DEMO_SERIAL_NUMBER/DDTEXT, maxlen=60
+#: DTEL/ZPRC_DEMO_SERIAL_NUMBER/REPTEXT, maxlen=55
+#: DTEL/ZPRC_DEMO_SERIAL_NUMBER/SCRTEXT_L, maxlen=40
+#: DTEL/ZPRC_DEMO_SERIAL_NUMBER/SCRTEXT_M, maxlen=20
+msgid "Serial Number"
+msgstr "Serialnummer"

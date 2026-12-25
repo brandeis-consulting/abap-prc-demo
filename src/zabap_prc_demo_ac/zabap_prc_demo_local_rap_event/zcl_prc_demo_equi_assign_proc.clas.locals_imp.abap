@@ -27,8 +27,8 @@ CLASS lcl_assign_to_srv_ctr DEFINITION INHERITING FROM lcl_root.
     METHODS perform_transition REDEFINITION.
 
   PRIVATE SECTION.
-    DATA mv_equipment_id TYPE string.
     " For the messages, without leading zeros
+    DATA mv_equipment_id TYPE string.
     DATA mv_contract_id  TYPE c LENGTH 10.
     DATA mv_item_number  TYPE c LENGTH 6.
 ENDCLASS.
@@ -36,7 +36,7 @@ ENDCLASS.
 
 CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
   METHOD perform_transition.
-    mv_equipment_id = i_processed_object_ext_id.
+    mv_equipment_id = |{ i_processed_object_ext_id ALPHA = OUT }|.
 
     " Remembered by the event handler when the equipment was created
     DATA(payload) = zcl_prc_demo_equi_assign_proc=>from_payload( c_payload_json ).
