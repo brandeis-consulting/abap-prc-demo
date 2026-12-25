@@ -34,8 +34,24 @@ CLASS lhc_equipment IMPLEMENTATION.
              TO mapped-equipment.
     ENDLOOP.
 
+    " A key element supplied by the caller must not be changed, not even an empty one.
+    LOOP AT entities INTO entity USING KEY entity
+         WHERE Identifier IS INITIAL AND %control-Identifier = if_abap_behv=>mk-on.
+      APPEND VALUE #( %cid      = entity-%cid
+                      %is_draft = entity-%is_draft )
+             TO failed-equipment.
+      APPEND VALUE #( %cid                = entity-%cid
+                      %is_draft           = entity-%is_draft
+                      %element-Identifier = if_abap_behv=>mk-on
+                      %msg                = new_message( id       = '00'
+                                                         number   = '055'
+                                                         severity = if_abap_behv_message=>severity-error ) )
+             TO reported-equipment.
+    ENDLOOP.
+
     DATA(entities_to_number) = entities.
-    DELETE entities_to_number WHERE Identifier IS NOT INITIAL.
+    DELETE entities_to_number WHERE    Identifier          IS NOT INITIAL
+                                    OR %control-Identifier  = if_abap_behv=>mk-on.
 
     IF entities_to_number IS INITIAL.
       RETURN.
