@@ -10,9 +10,6 @@ msgid "Check Installation"
 msgstr "Einbau prüfen"
 
 #: MESS/ZPRC_DEMO_API_EQUI 019/TEXT, maxlen=73
-msgid "Create Equipment"
-msgstr "Equipment anlegen"
-
 #: MSAG/ZPRC_DEMO_API_EQUI/STEXT, maxlen=60
 msgid "Create Equipment"
 msgstr "Equipment anlegen"
