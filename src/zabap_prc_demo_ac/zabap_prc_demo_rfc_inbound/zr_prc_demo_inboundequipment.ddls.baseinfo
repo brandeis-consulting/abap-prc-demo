@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZPRC_DEMO_EQIN"
+    ],
+    "ASSOCIATED": [
+      "ZC_PRC_DEMO_EQUIPMENTCATEGORY",
+      "ZR_PRC_PROCESSEDOBJECTTP"
+    ]
+  }
+}
