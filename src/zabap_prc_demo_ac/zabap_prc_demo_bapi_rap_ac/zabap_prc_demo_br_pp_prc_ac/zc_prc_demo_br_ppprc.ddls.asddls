@@ -14,7 +14,11 @@ define root view entity ZC_PRC_DEMO_BR_PpPrc
 
       // Latest PRC process of this order (list): state, message and its criticality
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_BR_PP_STATE'
+      @ObjectModel.text.element: [ 'ProcessStateText' ]
+      @UI.textArrangement: #TEXT_FIRST
       virtual ProcessState       : zprc_state,
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_BR_PP_STATE'
+      virtual ProcessStateText   : abap.char(60),
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_BR_PP_STATE'
       virtual ProcessMessage     : zprc_message_text,
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_BR_PP_STATE'

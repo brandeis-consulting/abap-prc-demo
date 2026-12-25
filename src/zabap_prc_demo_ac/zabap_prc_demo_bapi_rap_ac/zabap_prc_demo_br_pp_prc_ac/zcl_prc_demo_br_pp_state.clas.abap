@@ -1,6 +1,6 @@
 "! <p class="shorttext synchronized">BAPI &amp; RAP 4: Process state (virtual element)</p>
 "!
-"! Calculates ProcessState, ProcessMessage and ProcessCriticality of
+"! Calculates ProcessState with its text, ProcessMessage and ProcessCriticality of
 "! ZC_PRC_DEMO_BR_PpPrc from the latest PRC process started for the order.
 "! The object page shows all processes via the association _ProcessedObject.
 CLASS zcl_prc_demo_br_pp_state DEFINITION
@@ -38,12 +38,25 @@ CLASS zcl_prc_demo_br_pp_state IMPLEMENTATION.
 
     " Latest process first
     SELECT FROM zr_prc_processedobjecttp
-      FIELDS ExternalProcessedObjectUUID, State, MessageText, MessageSeverityCode, CreatedAt
+      FIELDS ExternalProcessedObjectUUID, FactoryClassName, State, MessageText, MessageSeverityCode, CreatedAt
       FOR ALL ENTRIES IN @uuids
       WHERE ExternalProcessedObjectUUID = @uuids-table_line
         AND ProcessName                 = 'DEMO_BAPI_RAP'
       INTO TABLE @DATA(processes).
     SORT processes BY ExternalProcessedObjectUUID ASCENDING CreatedAt DESCENDING.
+
+    " The text comes from ABAP-PRC, like in its own apps
+    TYPES: BEGIN OF ty_state_text,
+             StateText TYPE c LENGTH 60,
+           END OF ty_state_text.
+    DATA state_texts TYPE STANDARD TABLE OF ty_state_text WITH EMPTY KEY.
+    DO lines( processes ) TIMES.
+      APPEND INITIAL LINE TO state_texts.
+    ENDDO.
+    NEW zcl_prc_name_text( )->if_sadl_exit_calc_element_read~calculate(
+      EXPORTING it_original_data           = processes
+                it_requested_calc_elements = VALUE #( ( `STATETEXT` ) )
+      CHANGING  ct_calculated_data         = state_texts ).
 
     LOOP AT ct_calculated_data ASSIGNING FIELD-SYMBOL(<calculated>).
       DATA(index) = sy-tabix.
@@ -54,11 +67,16 @@ CLASS zcl_prc_demo_br_pp_state IMPLEMENTATION.
       READ TABLE processes INTO DATA(process)
            WITH KEY ExternalProcessedObjectUUID = <uuid> BINARY SEARCH.
       IF sy-subrc = 0.
+        DATA(state_text) = state_texts[ sy-tabix ]-StateText.
+        ASSIGN COMPONENT 'PROCESSSTATETEXT'   OF STRUCTURE <calculated> TO FIELD-SYMBOL(<state_text>).
         ASSIGN COMPONENT 'PROCESSSTATE'       OF STRUCTURE <calculated> TO FIELD-SYMBOL(<state>).
         ASSIGN COMPONENT 'PROCESSMESSAGE'     OF STRUCTURE <calculated> TO FIELD-SYMBOL(<message>).
         ASSIGN COMPONENT 'PROCESSCRITICALITY' OF STRUCTURE <calculated> TO FIELD-SYMBOL(<criticality>).
         IF <state> IS ASSIGNED.
           <state> = process-State.
+        ENDIF.
+        IF <state_text> IS ASSIGNED.
+          <state_text> = state_text.
         ENDIF.
         IF <message> IS ASSIGNED.
           <message> = process-MessageText.
@@ -66,7 +84,7 @@ CLASS zcl_prc_demo_br_pp_state IMPLEMENTATION.
         IF <criticality> IS ASSIGNED.
           <criticality> = process-MessageSeverityCode.
         ENDIF.
-        UNASSIGN: <state>, <message>, <criticality>.
+        UNASSIGN: <state>, <state_text>, <message>, <criticality>.
       ENDIF.
       UNASSIGN <uuid>.
     ENDLOOP.

@@ -12,9 +12,11 @@ define behavior for ZC_PRC_DEMO_BR_PpPrc alias DemoOrder
   // The processes themselves refresh on the PRC's event zz_objectProcessedTransition.
   side effects
   {
-    action startProcess  affects field ProcessState, field ProcessMessage, field ProcessCriticality,
+    action startProcess  affects field ProcessState, field ProcessStateText,
+                                 field ProcessMessage, field ProcessCriticality,
                                  entity _ProcessedObject, permissions ( action startProcess, action resumeProcess );
-    action resumeProcess affects field ProcessState, field ProcessMessage, field ProcessCriticality,
+    action resumeProcess affects field ProcessState, field ProcessStateText,
+                                 field ProcessMessage, field ProcessCriticality,
                                  entity _ProcessedObject, permissions ( action startProcess, action resumeProcess );
   }
 }
