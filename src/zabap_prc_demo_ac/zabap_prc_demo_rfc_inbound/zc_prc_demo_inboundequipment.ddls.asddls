@@ -27,7 +27,11 @@ define root view entity ZC_PRC_DEMO_InboundEquipment
 
       // State and latest message of the processed object (list), read with the authorization of the user
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
+      @ObjectModel.text.element: [ 'ProcessStateText' ]
+      @UI.textArrangement: #TEXT_FIRST
       virtual ProcessState       : zprc_state,
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
+      virtual ProcessStateText   : abap.char(60),
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
       virtual ProcessMessage     : zprc_message_text,
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'

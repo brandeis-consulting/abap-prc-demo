@@ -47,6 +47,9 @@ annotate entity ZC_PRC_DEMO_InboundEquipment with
          identification: [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ] }
   ProcessState;
 
+  @UI.hidden: true
+  ProcessStateText;
+
   @EndUserText.label: 'Latest Message (PRC)'
   @UI: { lineItem:       [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ],
          identification: [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ] }
