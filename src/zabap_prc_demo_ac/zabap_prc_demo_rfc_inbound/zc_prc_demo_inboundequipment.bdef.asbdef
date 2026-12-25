@@ -20,7 +20,8 @@ define behavior for ZC_PRC_DEMO_InboundEquipment alias InboundEquipment
   side effects
   {
     field EquipmentCategory affects field EquipmentCategoryText;
-    action resumeProcess affects field ProcessState, field ProcessStateText,
+    action resumeProcess affects field ProcessName, field ProcessNameText,
+                                 field ProcessState, field ProcessStateText,
                                  field ProcessMessage, field ProcessCriticality,
                                  entity _ProcessedObject, permissions ( action resumeProcess, action Edit );
   }

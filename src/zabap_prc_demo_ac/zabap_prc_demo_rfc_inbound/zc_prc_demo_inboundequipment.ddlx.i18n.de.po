@@ -27,6 +27,10 @@ msgid "Latest Message (PRC)"
 msgstr "Letzte Meldung (PRC)"
 
 #: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000110005TEXT, maxlen=255
+msgid "Process (PRC)"
+msgstr "Prozess (PRC)"
+
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000120005TEXT, maxlen=255
 msgid "Process State (PRC)"
 msgstr "Prozessstatus (PRC)"
 
@@ -47,14 +51,14 @@ msgstr "Empfangene Daten"
 msgid "Resume Process"
 msgstr "Prozess fortsetzen"
 
-#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000120005TEXT, maxlen=255
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000130005TEXT, maxlen=255
 msgid "Sender"
 msgstr "Sender"
 
-#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000130005TEXT, maxlen=255
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000140005TEXT, maxlen=255
 msgid "Serial Number"
 msgstr "Serialnummer"
 
-#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000140005TEXT, maxlen=255
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000150005TEXT, maxlen=255
 msgid "Superordinate Equipment"
 msgstr "Übergeordnetes Equipment"

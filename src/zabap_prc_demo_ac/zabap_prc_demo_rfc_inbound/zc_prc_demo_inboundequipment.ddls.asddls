@@ -25,7 +25,13 @@ define root view entity ZC_PRC_DEMO_InboundEquipment
       @Search.defaultSearchElement: true
       Sender,
 
-      // State and latest message of the processed object (list), read with the authorization of the user
+      // Process, state and latest message of the processed object, read with the authorization of the user
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
+      @ObjectModel.text.element: [ 'ProcessNameText' ]
+      @UI.textArrangement: #TEXT_FIRST
+      virtual ProcessName        : zprc_process_name,
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
+      virtual ProcessNameText    : abap.char(60),
       @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_PRC_DEMO_INBOUNDEQUI_STATE'
       @ObjectModel.text.element: [ 'ProcessStateText' ]
       @UI.textArrangement: #TEXT_FIRST

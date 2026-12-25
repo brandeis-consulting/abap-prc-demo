@@ -42,6 +42,13 @@ annotate entity ZC_PRC_DEMO_InboundEquipment with
   @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ], selectionField: [ { position: 50 } ] }
   LocalCreatedAt;
 
+  @EndUserText.label: 'Process (PRC)'
+  @UI.identification: [ { position: 65 } ]
+  ProcessName;
+
+  @UI.hidden: true
+  ProcessNameText;
+
   @EndUserText.label: 'Process State (PRC)'
   @UI: { lineItem:       [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ],
          identification: [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ] }
