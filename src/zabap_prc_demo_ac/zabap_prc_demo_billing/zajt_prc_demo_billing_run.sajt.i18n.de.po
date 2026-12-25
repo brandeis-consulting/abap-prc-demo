@@ -7,4 +7,4 @@ msgstr ""
 
 #: TLGS/SAJTZAJT_PRC_DEMO_BILLING_RUN 02/0000010004TEXT, maxlen=120
 msgid "ABAP-PRC Demo: Billing Run"
-msgstr "ABAP-PRC Demo: Fakturalauf"
+msgstr "ABAP-PRC Demo: Abrechnungslauf"

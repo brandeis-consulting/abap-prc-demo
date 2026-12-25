@@ -32,7 +32,7 @@ msgstr "Prozess (PRC)"
 
 #: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000120005TEXT, maxlen=255
 msgid "Process State (PRC)"
-msgstr "Prozessstatus (PRC)"
+msgstr "Prozesszustand (PRC)"
 
 #: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000080005TEXT, maxlen=255
 msgid "Processing (ABAP-PRC)"

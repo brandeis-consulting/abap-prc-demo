@@ -24,7 +24,7 @@ msgstr "Equipment &1:"
 
 #: MESS/ZPRC_DEMO_API_EQUI 014/TEXT, maxlen=73
 msgid "Equipment category &1 does not exist."
-msgstr "Equipmentkategorie &1 existiert nicht."
+msgstr "Equipment-Kategorie &1 existiert nicht."
 
 #: MESS/ZPRC_DEMO_API_EQUI 004/TEXT, maxlen=73
 msgid "Equipment created (simulated)."
@@ -52,7 +52,7 @@ msgstr "Equipment einbauen"
 
 #: MESS/ZPRC_DEMO_API_EQUI 020/TEXT, maxlen=73
 msgid "Link Serial Number"
-msgstr "Seriennummer verknüpfen"
+msgstr "Serialnummer verknüpfen"
 
 #: MESS/ZPRC_DEMO_API_EQUI 001/TEXT, maxlen=73
 msgid "No serial number provided."

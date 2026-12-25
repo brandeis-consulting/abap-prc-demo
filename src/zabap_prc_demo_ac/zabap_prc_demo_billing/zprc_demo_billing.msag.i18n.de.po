@@ -7,7 +7,7 @@ msgstr ""
 
 #: MSAG/ZPRC_DEMO_BILLING/STEXT, maxlen=60
 msgid "ABAP-PRC Demo: Billing run"
-msgstr "ABAP-PRC Demo: Fakturalauf"
+msgstr "ABAP-PRC Demo: Abrechnungslauf"
 
 #: MESS/ZPRC_DEMO_BILLING 009/TEXT, maxlen=73
 msgid "Billing of Service Contracts"
@@ -19,15 +19,15 @@ msgstr "Abrechnung eines Servicevertrags"
 
 #: MESS/ZPRC_DEMO_BILLING 005/TEXT, maxlen=73
 msgid "Contract &1 billed: &2 &3"
-msgstr "Vertrag &1 fakturiert: &2 &3"
+msgstr "Vertrag &1 abgerechnet: &2 &3"
 
 #: MESS/ZPRC_DEMO_BILLING 007/TEXT, maxlen=73
 msgid "Contract &1 not billed: check its error status first"
-msgstr "Vertrag &1 nicht fakturiert: zuerst Fehlerstatus prüfen"
+msgstr "Vertrag &1 nicht abgerechnet: zuerst Fehlerstatus prüfen"
 
 #: MESS/ZPRC_DEMO_BILLING 004/TEXT, maxlen=73
 msgid "Contract &1 not billed: total &2 above approval limit &3 &4"
-msgstr "Vertrag &1 nicht fakturiert: Summe &2 über Freigabegrenze &3 &4"
+msgstr "Vertrag &1 nicht abgerechnet: Summe &2 über Freigabegrenze &3 &4"
 
 #: MESS/ZPRC_DEMO_BILLING 006/TEXT, maxlen=73
 msgid "Contract &1:"
@@ -35,11 +35,11 @@ msgstr "Vertrag &1:"
 
 #: MESS/ZPRC_DEMO_BILLING 002/TEXT, maxlen=73
 msgid "Contract &1: item &2 is billed already"
-msgstr "Vertrag &1: Position &2 ist bereits fakturiert"
+msgstr "Vertrag &1: Position &2 ist bereits abgerechnet"
 
 #: MESS/ZPRC_DEMO_BILLING 001/TEXT, maxlen=73
 msgid "Contract &1: no items to bill"
-msgstr "Vertrag &1: keine Positionen zu fakturieren"
+msgstr "Vertrag &1: keine abzurechnenden Positionen"
 
 #: MESS/ZPRC_DEMO_BILLING 003/TEXT, maxlen=73
 msgid "Item &1 calculated: &2 &3"
