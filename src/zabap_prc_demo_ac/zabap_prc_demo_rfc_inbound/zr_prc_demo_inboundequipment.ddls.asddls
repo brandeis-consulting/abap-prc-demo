@@ -8,10 +8,11 @@ define root view entity ZR_PRC_DEMO_InboundEquipment
                                                                             and _ProcessedObject.ProcessName = 'DEMO_EQUI_TRANSITION'
 {
   key inbound_uuid            as InboundUUID,
-      equipment_id            as EquipmentNumber,
-      serial_number           as SerialNumber,
+      // Conversion exit ALPHA: services show the numbers without leading zeros and accept both forms
+      cast( equipment_id as zprc_demo_equipment_number preserving type ) as EquipmentNumber,
+      cast( serial_number as zprc_demo_serial_number preserving type ) as SerialNumber,
       equipment_category_id   as EquipmentCategory,
-      superordinate_equi_id   as SuperordinateEquipment,
+      cast( superordinate_equi_id as zprc_demo_equipment_number preserving type ) as SuperordinateEquipment,
       sender                  as Sender,
       @Semantics.user.createdBy: true
       local_created_by        as LocalCreatedBy,

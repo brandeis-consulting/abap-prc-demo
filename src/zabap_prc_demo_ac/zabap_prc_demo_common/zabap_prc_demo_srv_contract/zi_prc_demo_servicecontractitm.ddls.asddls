@@ -25,8 +25,9 @@ define root view entity ZI_PRC_DEMO_ServiceContractItm
       net_price        as NetPrice,
       discount_percent as DiscountPercent,
 
+      // Conversion exit ALPHA: services show the number without leading zeros and accept both forms
       @ObjectModel.foreignKey.association: '_Equipment'
-      equipment_id     as EquipmentId,
+      cast( equipment_id as zprc_demo_equipment_number preserving type ) as EquipmentId,
 
       _Equipment,
       _Material
