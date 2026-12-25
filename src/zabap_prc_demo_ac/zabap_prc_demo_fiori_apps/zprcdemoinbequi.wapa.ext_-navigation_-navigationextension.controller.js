@@ -1,3 +1,0 @@
-sap.ui.define(["sap/ui/core/mvc/ControllerExtension"],function(e){"use strict";var t="UUID";return e.extend("abap.demo.processingcenter.demoinbequi.ext.navigation.NavigationExtension",{override:{intentBasedNavigation:{adaptNavigationContext:function(e,n)+
-{if(n.semanticObject!=="ABAP_PRC_ProcessedObject"){return}e.getSelectOptionsPropertyNames().forEach(function(n){if(n!==t){e.removeSelectOption(n)}})}}}})});                                                                                                   
-//# sourceMappingURL=NavigationExtension.controller.js.map                                                                                                                                                                                                     

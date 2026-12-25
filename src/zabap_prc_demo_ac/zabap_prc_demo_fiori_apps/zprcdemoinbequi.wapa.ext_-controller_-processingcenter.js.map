@@ -1,0 +1,2 @@
+{"version":3,"file":"ProcessingCenter.js","names":["sap","ui","define","openProcessedObject","async","oContext","sUUID","requestProperty","this","intentBasedNavigation","navigateOutbound","UUID"],"sources":["ProcessingCenter-dbg.js"],"mappings":"AAAAA,IA+
+AIC,GAAGC,OAAO,GAAI,WACd,aAEA,MAAO,CAOHC,oBAAqBC,eAAgBC,GACjC,IAAIC,QAAcD,EAASE,gBAAgB,QAC3CC,KAAKC,sBAAsBC,iBAAiB,kBAAmB,CAAEC,KAAML,GAC3E,EAER","ignoreList":[]}                                                                                             

@@ -1,0 +1,2 @@
+sap.ui.define([],function(){"use strict";return{openProcessedObject:async function(e){var t=await e.requestProperty("UUID");this.intentBasedNavigation.navigateOutbound("processedObject",{UUID:t})}}});                                                       
+//# sourceMappingURL=ProcessingCenter.js.map                                                                                                                                                                                                                   

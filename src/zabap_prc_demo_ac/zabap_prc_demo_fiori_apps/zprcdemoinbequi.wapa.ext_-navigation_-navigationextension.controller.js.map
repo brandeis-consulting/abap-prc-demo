@@ -1,3 +1,0 @@
-{"version":3,"file":"NavigationExtension.controller.js","names":["sap","ui","define","ControllerExtension","KEY","extend","override","intentBasedNavigation","adaptNavigationContext","oSelectionVariant","oTarget","semanticObject","getSelectOptionsProperty+
-Names","forEach","sName","removeSelectOption"],"sources":["NavigationExtension-dbg.controller.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CAAC,uCAAwC,SAAUC,GAC7D,aAEA,IAAIC,EAAM,OAEV,OAAOD,EAAoBE,OAAO,4EAA6E,CAC3GC,SAAU,CACNC,sBAAuB,CAGnBC,uBAAwB,SAAUC,EAAmB+
-C,GACjD,GAAIA,EAAQC,iBAAmB,2BAA4B,CACvD,MACJ,CACAF,EAAkBG,gCAAgCC,QAAQ,SAAUC,GAChE,GAAIA,IAAUV,EAAK,CACfK,EAAkBM,mBAAmBD,EACzC,CACJ,EACJ,KAIhB","ignoreList":[]}                                                                                               
