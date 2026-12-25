@@ -81,10 +81,10 @@ msgstr "Demo-Meldung - PRC: Legacy-Beleg &1 angelegt"
 msgid "Demo Message - PRC: No legacy document found for order &1"
 msgstr "Demo-Meldung - PRC: Kein Legacy-Beleg zu Auftrag &1 gefunden"
 
-#: MESS/ZPRC_DEMO_BAPI_RAP  035/TEXT, maxlen=73
+#: MESS/ZPRC_DEMO_BAPI_RAP 035/TEXT, maxlen=73
 msgid "Legacy Document Created"
 msgstr "Legacy-Beleg angelegt"
 
-#: MESS/ZPRC_DEMO_BAPI_RAP  034/TEXT, maxlen=73
+#: MESS/ZPRC_DEMO_BAPI_RAP 034/TEXT, maxlen=73
 msgid "Legacy Posting after the RAP Save"
 msgstr "Legacy-Buchung nach dem RAP-Sichern"
