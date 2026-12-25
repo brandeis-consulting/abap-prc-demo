@@ -2,8 +2,7 @@
 
 @UI.headerInfo: { typeName: 'Service Contract',
                   typeNamePlural: 'Service Contracts',
-                  title: { type: #STANDARD, value: 'Description' },
-                  description.value: 'description' }
+                  title: { type: #STANDARD, value: 'S_CTR' } }
 
 @UI.lineItem: [ { criticality: 'ErrorStatusCriticality' } ]
 
