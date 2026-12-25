@@ -282,7 +282,8 @@ CLASS ltc_process IMPLEMENTATION.
     DATA process TYPE REF TO zif_prc_process.
     process = NEW zcl_prc_demo_create_equi_proc( ).
     cl_abap_unit_assert=>assert_equals(
-        exp = `#ABAP_PRC_Demo_InboundEquipment-show&/InboundEquipment(InboundUUID=00000000-0000-0000-0000-0000000000a1,IsActiveEntity=true)`
+        exp = |#ABAP_PRC_Demo_InboundEquipment-show?EquipmentNumber={ co_number }| &&
+              `&InboundUUID=00000000-0000-0000-0000-0000000000a1&IsActiveEntity=true`
         act = process->get_url_for_processed_object( i_processed_object      = CONV #( co_number )
                                                      i_processed_object_uuid = co_record ) ).
   ENDMETHOD.
@@ -301,8 +302,10 @@ CLASS ltc_link DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
     METHODS link_has_the_key_of_the_record FOR TESTING.
     METHODS same_number_different_link     FOR TESTING.
     METHODS no_link_without_a_key          FOR TESTING.
+    METHODS special_characters_are_escaped FOR TESTING.
 
     METHODS get_link IMPORTING i_uuid        TYPE sysuuid_x16
+                               i_number      TYPE string DEFAULT `0000000042`
                      RETURNING VALUE(r_link) TYPE string.
 ENDCLASS.
 
@@ -311,8 +314,8 @@ CLASS ltc_link IMPLEMENTATION.
 
   METHOD link_has_the_key_of_the_record.
     cl_abap_unit_assert=>assert_equals(
-        exp = `#ABAP_PRC_Demo_InboundEquipment-show&/InboundEquipment(` &&
-              `InboundUUID=01234567-89ab-cdef-0123-456789abcdef,IsActiveEntity=true)`
+        exp = `#ABAP_PRC_Demo_InboundEquipment-show?EquipmentNumber=0000000042` &&
+              `&InboundUUID=01234567-89ab-cdef-0123-456789abcdef&IsActiveEntity=true`
         act = get_link( co_first ) ).
   ENDMETHOD.
 
@@ -325,9 +328,18 @@ CLASS ltc_link IMPLEMENTATION.
     cl_abap_unit_assert=>assert_initial( get_link( VALUE #( ) ) ).
   ENDMETHOD.
 
+  METHOD special_characters_are_escaped.
+    " Without the second escape, the launchpad reads A%26B as A and a parameter B
+    cl_abap_unit_assert=>assert_equals(
+        exp = `#ABAP_PRC_Demo_InboundEquipment-show?EquipmentNumber=A%2526B` &&
+              `&InboundUUID=01234567-89ab-cdef-0123-456789abcdef&IsActiveEntity=true`
+        act = get_link( i_uuid   = co_first
+                        i_number = `A&B` ) ).
+  ENDMETHOD.
+
   METHOD get_link.
     DATA(process) = CAST zif_prc_process( NEW zcl_prc_demo_create_equi_proc( ) ).
-    r_link = process->get_url_for_processed_object( i_processed_object      = '0000000042'
+    r_link = process->get_url_for_processed_object( i_processed_object      = CONV #( i_number )
                                                     i_processed_object_uuid = i_uuid ).
   ENDMETHOD.
 

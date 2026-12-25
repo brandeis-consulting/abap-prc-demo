@@ -74,6 +74,12 @@ CLASS zcl_prc_demo_create_equi_proc IMPLEMENTATION.
         " No link rather than a runtime error in the app
         RETURN.
     ENDTRY.
-    r_relative_url = |#ABAP_PRC_Demo_InboundEquipment-show&/InboundEquipment(InboundUUID={ to_lower( inbound_uuid ) },IsActiveEntity=true)|.
+    " The number filters the list, the complete key opens the page. Escaped twice: as a
+    " parameter of the intent, and the intent as a part of the URL.
+    DATA(number) = escape( val    = escape( val    = |{ i_processed_object }|
+                                            format = cl_abap_format=>e_url_full )
+                           format = cl_abap_format=>e_url_full ).
+    r_relative_url = |#ABAP_PRC_Demo_InboundEquipment-show?EquipmentNumber={ number }| &&
+                     |&InboundUUID={ to_lower( inbound_uuid ) }&IsActiveEntity=true|.
   ENDMETHOD.
 ENDCLASS.

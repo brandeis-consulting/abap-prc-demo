@@ -3,7 +3,6 @@
 @Metadata.allowExtensions: true
 @Search.searchable: true
 
-@ObjectModel.resultSet.sizeCategory: #XS
 @ObjectModel.dataCategory: #VALUE_HELP
 
 // Read-only view on the equipment root entity.

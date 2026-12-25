@@ -49,8 +49,9 @@ CLASS zcl_prc_demo_adj_run_proc IMPLEMENTATION.
         " No link rather than a runtime error in the app
         RETURN.
     ENDTRY.
-    " Intent of the deployed contract app (no draft, key UUID)
-    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show&/ServiceContract({ to_lower( lv_contract_uuid ) })|.
+    " Contract app: S_CTR (contract ID, digits only) filters the list, the key UUID opens the page
+    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show?S_CTR={ i_processed_object }| &&
+                     |&UUID={ to_lower( lv_contract_uuid ) }|.
   ENDMETHOD.
 
   METHOD zif_prc_process~supports_simulation.

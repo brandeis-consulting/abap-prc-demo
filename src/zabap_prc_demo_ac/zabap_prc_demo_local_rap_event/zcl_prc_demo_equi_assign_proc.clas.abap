@@ -91,6 +91,11 @@ CLASS zcl_prc_demo_equi_assign_proc IMPLEMENTATION.
 
 
   METHOD zif_prc_process~get_url_for_processed_object.
-    RETURN |#ABAP_PRC_Demo_Equipment-show&/Equipment(Identifier='{ i_processed_object }',IsActiveEntity=true)|.
+    " The identifier filters the list, the complete key opens the page. Escaped twice: as
+    " a parameter of the intent, and the intent as a part of the URL.
+    DATA(identifier) = escape( val    = escape( val    = |{ i_processed_object }|
+                                                format = cl_abap_format=>e_url_full )
+                               format = cl_abap_format=>e_url_full ).
+    r_relative_url = |#ABAP_PRC_Demo_Equipment-show?Identifier={ identifier }&IsActiveEntity=true|.
   ENDMETHOD.
 ENDCLASS.
