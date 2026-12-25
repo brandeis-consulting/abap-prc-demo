@@ -26,6 +26,8 @@ CLASS zcl_prc_demo_billing_job DEFINITION
                  approval_limit TYPE zif_prc_run=>ty_run_parameter VALUE 'P_LIMIT',
                END OF co_parameter.
 
+    METHODS get_application_name_text REDEFINITION.
+
   PROTECTED SECTION.
     METHODS get_application_name REDEFINITION.
     METHODS get_process          REDEFINITION.
@@ -110,6 +112,11 @@ CLASS zcl_prc_demo_billing_job IMPLEMENTATION.
 
   METHOD get_application_name.
     r_application_name = co_application_name.
+  ENDMETHOD.
+
+  METHOD get_application_name_text.
+    " Billing of Service Contracts
+    MESSAGE s009(zprc_demo_billing) INTO r_text.
   ENDMETHOD.
 
 ENDCLASS.

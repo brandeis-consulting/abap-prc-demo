@@ -116,6 +116,18 @@
      <MSGNR>033</MSGNR>
      <TEXT>Demo Message - PRC: Follow-up created for legacy document &amp;1</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BAPI_RAP</ARBGB>
+     <MSGNR>034</MSGNR>
+     <TEXT>Legacy Posting after the RAP Save</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BAPI_RAP</ARBGB>
+     <MSGNR>035</MSGNR>
+     <TEXT>Legacy Document Created</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

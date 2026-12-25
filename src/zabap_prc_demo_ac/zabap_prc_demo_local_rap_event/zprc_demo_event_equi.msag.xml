@@ -38,6 +38,12 @@
      <MSGNR>005</MSGNR>
      <TEXT>Equipment &amp;1:</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_EVENT_EQUI</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Assign Equipment to a Service Contract</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

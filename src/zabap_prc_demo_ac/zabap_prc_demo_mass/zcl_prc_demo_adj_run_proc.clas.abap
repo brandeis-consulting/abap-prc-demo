@@ -26,6 +26,11 @@ CLASS zcl_prc_demo_adj_run_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Rate Adjustment of a Service Contract
+    MESSAGE s010(zprc_demo_adjust_run) INTO r_text.
+  ENDMETHOD.
+
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition( ( start_state = zif_prc_process~co_start  end_state = zif_prc_process~co_finished ) ).
   ENDMETHOD.

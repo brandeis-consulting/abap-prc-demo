@@ -74,6 +74,11 @@ CLASS zcl_prc_demo_equi_assign_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Assign Equipment to a Service Contract
+    MESSAGE s006(zprc_demo_event_equi) INTO r_text.
+  ENDMETHOD.
+
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition( ( start_state = zif_prc_process~co_start  end_state   = zif_prc_process~co_finished ) ).
   ENDMETHOD.

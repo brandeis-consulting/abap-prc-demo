@@ -38,6 +38,28 @@ CLASS zcl_prc_demo_create_equi_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Create Equipment from Inbound Data
+    MESSAGE s018(zprc_demo_api_equi) INTO r_text.
+  ENDMETHOD.
+
+  METHOD zif_prc_process~get_state_text.
+    CASE i_state.
+      WHEN co_create_equi.
+        " Create Equipment
+        MESSAGE s019(zprc_demo_api_equi) INTO r_text.
+      WHEN co_link_serial.
+        " Link Serial Number
+        MESSAGE s020(zprc_demo_api_equi) INTO r_text.
+      WHEN co_check_install.
+        " Check Installation
+        MESSAGE s021(zprc_demo_api_equi) INTO r_text.
+      WHEN co_install_equi.
+        " Install Equipment
+        MESSAGE s022(zprc_demo_api_equi) INTO r_text.
+    ENDCASE.
+  ENDMETHOD.
+
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition( ( start_state = zif_prc_process~co_start  end_state   = co_create_equi )
                                          ( start_state = co_create_equi            end_state   = co_link_serial )

@@ -33,6 +33,8 @@ CLASS zcl_prc_demo_cons_check_job DEFINITION
                  error_status     TYPE zif_prc_run=>ty_run_parameter VALUE 'S_ERR',
                END OF co_parameter.
 
+    METHODS get_application_name_text REDEFINITION.
+
   PROTECTED SECTION.
     METHODS get_application_name REDEFINITION.
     METHODS get_process          REDEFINITION.
@@ -129,6 +131,11 @@ CLASS zcl_prc_demo_cons_check_job IMPLEMENTATION.
 
   METHOD get_application_name.
     r_application_name = co_application_name.
+  ENDMETHOD.
+
+  METHOD get_application_name_text.
+    " Consistency Check of Service Contracts
+    MESSAGE s012(zprc_demo_cons_check) INTO r_text.
   ENDMETHOD.
 
 ENDCLASS.

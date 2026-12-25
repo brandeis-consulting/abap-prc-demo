@@ -50,6 +50,19 @@ CLASS zcl_prc_demo_bj_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Legacy Posting of an Order
+    MESSAGE s032(zprc_demo_bapi_job) INTO r_text.
+  ENDMETHOD.
+
+  METHOD zif_prc_process~get_state_text.
+    CASE i_state.
+      WHEN co_legacy_created.
+        " Legacy Document Created
+        MESSAGE s033(zprc_demo_bapi_job) INTO r_text.
+    ENDCASE.
+  ENDMETHOD.
+
 
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition( ( start_state = zif_prc_process~co_start end_state = co_legacy_created )

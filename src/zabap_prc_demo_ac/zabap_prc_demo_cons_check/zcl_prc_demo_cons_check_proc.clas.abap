@@ -58,6 +58,11 @@ CLASS zcl_prc_demo_cons_check_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Consistency Check of a Service Contract
+    MESSAGE s011(zprc_demo_cons_check) INTO r_text.
+  ENDMETHOD.
+
 
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE tt_transition(

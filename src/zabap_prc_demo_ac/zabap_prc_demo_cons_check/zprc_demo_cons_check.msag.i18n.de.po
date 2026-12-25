@@ -9,6 +9,14 @@ msgstr ""
 msgid "ABAP-PRC Demo: Consistency check"
 msgstr "ABAP-PRC Demo: Konsistenzprüfung"
 
+#: MESS/ZPRC_DEMO_CONS_CHECK012/TEXT, maxlen=73
+msgid "Consistency Check of Service Contracts"
+msgstr "Konsistenzprüfung von Serviceverträgen"
+
+#: MESS/ZPRC_DEMO_CONS_CHECK011/TEXT, maxlen=73
+msgid "Consistency Check of a Service Contract"
+msgstr "Konsistenzprüfung eines Servicevertrags"
+
 #: MESS/ZPRC_DEMO_CONS_CHECK004/TEXT, maxlen=73
 msgid "Consistency check of service contract &1 scheduled"
 msgstr "Konsistenzprüfung von Servicevertrag &1 eingeplant"

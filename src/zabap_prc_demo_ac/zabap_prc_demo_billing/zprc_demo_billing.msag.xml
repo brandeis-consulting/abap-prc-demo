@@ -50,6 +50,18 @@
      <MSGNR>007</MSGNR>
      <TEXT>Contract &amp;1 not billed: check its error status first</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Billing of a Service Contract</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BILLING</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Billing of Service Contracts</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

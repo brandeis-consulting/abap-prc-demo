@@ -5,6 +5,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: MESS/ZPRC_DEMO_EVENT_EQUI006/TEXT, maxlen=73
+msgid "Assign Equipment to a Service Contract"
+msgstr "Equipment einem Servicevertrag zuordnen"
+
 #: MESS/ZPRC_DEMO_EVENT_EQUI001/TEXT, maxlen=73
 msgid "Equipment &1 assigned to service contract &2, item &3"
 msgstr "Equipment &1 Servicevertrag &2, Position &3 zugeordnet"

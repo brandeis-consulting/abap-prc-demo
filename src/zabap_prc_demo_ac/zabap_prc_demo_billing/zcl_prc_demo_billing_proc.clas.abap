@@ -49,6 +49,11 @@ CLASS zcl_prc_demo_billing_proc IMPLEMENTATION.
     r_process_name = co_process_name.
   ENDMETHOD.
 
+  METHOD zif_prc_process~get_process_name_text.
+    " Billing of a Service Contract
+    MESSAGE s008(zprc_demo_billing) INTO r_text.
+  ENDMETHOD.
+
 
   METHOD zif_prc_process~get_transitions.
     r_transitions = VALUE #( ( start_state    = zif_prc_process~co_start

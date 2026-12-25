@@ -104,6 +104,36 @@
      <MSGNR>017</MSGNR>
      <TEXT>Processing of equipment &amp;1 could not be resumed.</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Create Equipment from Inbound Data</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Create Equipment</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>Link Serial Number</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Check Installation</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>Install Equipment</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

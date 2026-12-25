@@ -50,6 +50,18 @@
      <MSGNR>009</MSGNR>
      <TEXT>Contract &amp;1:</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_ADJUST_RUN</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Rate Adjustment of a Service Contract</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_ADJUST_RUN</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Rate Adjustment of Service Contracts</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

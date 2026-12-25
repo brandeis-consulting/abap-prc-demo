@@ -33,6 +33,8 @@ CLASS zcl_prc_demo_adjust_run_job DEFINITION
                  simulation         TYPE zif_prc_run=>ty_run_parameter VALUE 'P_SIM',
                END OF co_parameter.
 
+    METHODS get_application_name_text REDEFINITION.
+
   PROTECTED SECTION.
     METHODS get_application_name REDEFINITION.
     METHODS get_process          REDEFINITION.
@@ -157,6 +159,11 @@ CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
 
   METHOD get_application_name.
     r_application_name = co_application_name.
+  ENDMETHOD.
+
+  METHOD get_application_name_text.
+    " Rate Adjustment of Service Contracts
+    MESSAGE s011(zprc_demo_adjust_run) INTO r_text.
   ENDMETHOD.
 
 ENDCLASS.

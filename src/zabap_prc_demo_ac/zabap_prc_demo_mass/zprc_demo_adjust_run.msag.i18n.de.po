@@ -36,3 +36,11 @@ msgstr "Vertrag &1: Summe der Fakturaplanpositionen weicht vom Nettowert ab."
 #: MESS/ZPRC_DEMO_ADJUST_RUN001/TEXT, maxlen=73
 msgid "No rate components to process."
 msgstr "Keine Preiskomponenten zu verarbeiten."
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN011/TEXT, maxlen=73
+msgid "Rate Adjustment of Service Contracts"
+msgstr "Preisanpassung von Serviceverträgen"
+
+#: MESS/ZPRC_DEMO_ADJUST_RUN010/TEXT, maxlen=73
+msgid "Rate Adjustment of a Service Contract"
+msgstr "Preisanpassung eines Servicevertrags"

@@ -9,6 +9,14 @@ msgstr ""
 msgid "ABAP-PRC Demo: Billing run"
 msgstr "ABAP-PRC Demo: Fakturalauf"
 
+#: MESS/ZPRC_DEMO_BILLING   009/TEXT, maxlen=73
+msgid "Billing of Service Contracts"
+msgstr "Abrechnung von Serviceverträgen"
+
+#: MESS/ZPRC_DEMO_BILLING   008/TEXT, maxlen=73
+msgid "Billing of a Service Contract"
+msgstr "Abrechnung eines Servicevertrags"
+
 #: MESS/ZPRC_DEMO_BILLING 005/TEXT, maxlen=73
 msgid "Contract &1 billed: &2 &3"
 msgstr "Vertrag &1 fakturiert: &2 &3"

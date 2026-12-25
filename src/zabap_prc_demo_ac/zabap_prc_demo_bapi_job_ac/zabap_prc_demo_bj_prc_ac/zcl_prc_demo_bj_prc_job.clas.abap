@@ -19,6 +19,8 @@ CLASS zcl_prc_demo_bj_prc_job DEFINITION
                END OF co_parameter.
     CONSTANTS co_application_name TYPE zprc_run_app_name VALUE 'DEMO_BAPI_JOB'.
 
+    METHODS get_application_name_text REDEFINITION.
+
   PROTECTED SECTION.
     METHODS select               REDEFINITION.
     METHODS get_process          REDEFINITION.
@@ -91,6 +93,11 @@ CLASS zcl_prc_demo_bj_prc_job IMPLEMENTATION.
 
   METHOD get_application_name.
     r_application_name = co_application_name.
+  ENDMETHOD.
+
+  METHOD get_application_name_text.
+    " Legacy Posting of Orders
+    MESSAGE s034(zprc_demo_bapi_job) INTO r_text.
   ENDMETHOD.
 
 ENDCLASS.

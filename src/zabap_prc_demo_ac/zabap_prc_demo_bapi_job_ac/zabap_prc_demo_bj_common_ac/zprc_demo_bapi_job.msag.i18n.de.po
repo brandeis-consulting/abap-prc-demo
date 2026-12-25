@@ -88,3 +88,15 @@ msgstr "Demo-Meldung - PRC: Folgebeleg zu Legacy-Beleg &1 angelegt"
 #: MESS/ZPRC_DEMO_BAPI_JOB 030/TEXT, maxlen=73
 msgid "Demo Message - PRC: Legacy document &1 created"
 msgstr "Demo-Meldung - PRC: Legacy-Beleg &1 angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB  033/TEXT, maxlen=73
+msgid "Legacy Document Created"
+msgstr "Legacy-Beleg angelegt"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB  034/TEXT, maxlen=73
+msgid "Legacy Posting of Orders"
+msgstr "Legacy-Buchung von Aufträgen"
+
+#: MESS/ZPRC_DEMO_BAPI_JOB  032/TEXT, maxlen=73
+msgid "Legacy Posting of an Order"
+msgstr "Legacy-Buchung eines Auftrags"

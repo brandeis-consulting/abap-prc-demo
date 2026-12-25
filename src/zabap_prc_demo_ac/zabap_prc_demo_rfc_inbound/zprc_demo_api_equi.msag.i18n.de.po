@@ -5,9 +5,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: MESS/ZPRC_DEMO_API_EQUI  021/TEXT, maxlen=73
+msgid "Check Installation"
+msgstr "Einbau prüfen"
+
 #: MSAG/ZPRC_DEMO_API_EQUI/STEXT, maxlen=60
 msgid "Create Equipment"
 msgstr "Equipment anlegen"
+
+#: MESS/ZPRC_DEMO_API_EQUI  019/TEXT, maxlen=73
+msgid "Create Equipment"
+msgstr "Equipment anlegen"
+
+#: MESS/ZPRC_DEMO_API_EQUI  018/TEXT, maxlen=73
+msgid "Create Equipment from Inbound Data"
+msgstr "Equipment aus Eingangsdaten anlegen"
 
 #: MESS/ZPRC_DEMO_API_EQUI 009/TEXT, maxlen=73
 msgid "Equipment &1:"
@@ -36,6 +48,14 @@ msgstr "Equipment erfordert Einbau."
 #: MESS/ZPRC_DEMO_API_EQUI 012/TEXT, maxlen=73
 msgid "Equipment requires no installation."
 msgstr "Equipment erfordert keinen Einbau."
+
+#: MESS/ZPRC_DEMO_API_EQUI  022/TEXT, maxlen=73
+msgid "Install Equipment"
+msgstr "Equipment einbauen"
+
+#: MESS/ZPRC_DEMO_API_EQUI  020/TEXT, maxlen=73
+msgid "Link Serial Number"
+msgstr "Seriennummer verknüpfen"
 
 #: MESS/ZPRC_DEMO_API_EQUI 001/TEXT, maxlen=73
 msgid "No serial number provided."

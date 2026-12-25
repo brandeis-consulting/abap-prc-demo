@@ -128,6 +128,24 @@
      <MSGNR>031</MSGNR>
      <TEXT>Demo Message - PRC: Follow-up created for legacy document &amp;1</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BAPI_JOB</ARBGB>
+     <MSGNR>032</MSGNR>
+     <TEXT>Legacy Posting of an Order</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BAPI_JOB</ARBGB>
+     <MSGNR>033</MSGNR>
+     <TEXT>Legacy Document Created</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_BAPI_JOB</ARBGB>
+     <MSGNR>034</MSGNR>
+     <TEXT>Legacy Posting of Orders</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

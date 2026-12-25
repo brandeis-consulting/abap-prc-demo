@@ -68,6 +68,18 @@
      <MSGNR>010</MSGNR>
      <TEXT>Consistency check run for all unreleased service contracts started</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_CONS_CHECK</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Consistency Check of a Service Contract</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_CONS_CHECK</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Consistency Check of Service Contracts</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>
