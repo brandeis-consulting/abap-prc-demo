@@ -14,5 +14,6 @@ define root view entity ZR_PRC_DEMO_Material
 
       @EndUserText.label: 'Description'
       @Search.defaultSearchElement: true
+      @Search.fuzzinessThreshold: 0.8
       Material.description as Description
 }

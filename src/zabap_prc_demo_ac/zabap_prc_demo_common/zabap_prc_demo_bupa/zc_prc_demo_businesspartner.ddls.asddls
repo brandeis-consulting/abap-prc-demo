@@ -10,5 +10,6 @@ define root view entity ZC_PRC_DEMO_BusinessPartner
   key Identifier,
 
       @Search.defaultSearchElement: true
+      @Search.fuzzinessThreshold: 0.8
       Description as Description
 }

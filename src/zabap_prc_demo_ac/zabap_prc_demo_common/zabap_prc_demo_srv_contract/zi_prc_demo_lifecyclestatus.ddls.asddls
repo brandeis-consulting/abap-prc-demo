@@ -6,6 +6,7 @@
 define view entity ZI_PRC_DEMO_LifecycleStatus
   as select from ZI_PRC_DomainValues( p_domain_name: 'ZPRC_DEMO_LIFECYCLE_STATUS')
 {
+      @EndUserText.label: 'Lifecycle Status'
   key Value as Value,
       @EndUserText.label: 'Description'
       Text

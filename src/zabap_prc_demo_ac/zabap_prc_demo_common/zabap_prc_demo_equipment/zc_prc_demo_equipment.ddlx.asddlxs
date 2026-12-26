@@ -9,7 +9,7 @@
     },
     description: {
         type: #STANDARD,
-        value: 'EquipmentCategory'
+        value: '_EquipmentCategory.Description'
     }
 }
 

@@ -9,6 +9,10 @@ msgstr ""
 msgid "Description"
 msgstr "Beschreibung"
 
+#: DDLS/ZI_PRC_DEMO_ERRORSTATUS/00003 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Error Status"
+msgstr "Fehlerstatus"
+
 #: DDLS/ZI_PRC_DEMO_ERRORSTATUS/00001 DDDDLSRC02BT, maxlen=60
 #: DDLT/ZI_PRC_DEMO_ERRORSTATUS/00001 DDDDLSRCT, maxlen=60
 msgid "Error Status Value Help"

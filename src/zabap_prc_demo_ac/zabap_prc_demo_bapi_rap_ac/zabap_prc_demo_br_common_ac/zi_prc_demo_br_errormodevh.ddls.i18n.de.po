@@ -10,6 +10,10 @@ msgstr ""
 msgid "BAPI & RAP: Error mode value help"
 msgstr "BAPI & RAP: Wertehilfe Fehlermodus"
 
-#: DDLS/ZI_PRC_DEMO_BR_ERRORMODEVH/00002 DDDDLSRC03NT FIELDLABEL, maxlen=250
+#: DDLS/ZI_PRC_DEMO_BR_ERRORMODEVH/00003 DDDDLSRC03NT FIELDLABEL, maxlen=250
 msgid "Description"
 msgstr "Beschreibung"
+
+#: DDLS/ZI_PRC_DEMO_BR_ERRORMODEVH/00002 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Error Mode"
+msgstr "Fehlermodus"

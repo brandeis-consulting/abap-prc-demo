@@ -15,10 +15,12 @@ define root view entity ZI_PRC_DEMO_ServiceContract
   key uuid                                         as UUID,
 
       @EndUserText.label: 'Service Contract'
+      @Search.defaultSearchElement: true
       service_contract_id                          as ServiceContractID,
 
       @EndUserText.label: 'Description'
       @Search.defaultSearchElement: true
+      @Search.fuzzinessThreshold: 0.95
       description                                  as Description,
 
       @EndUserText.label: 'Sold-To Party'

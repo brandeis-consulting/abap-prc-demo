@@ -9,7 +9,7 @@
     },
     description: {
         type: #STANDARD,
-        value: 'Description'
+        value: 'Identifier'
     }
 }
 
@@ -17,13 +17,20 @@ annotate entity ZC_PRC_DEMO_BusinessPartner with
 {
   @EndUserText.label: 'Identifier'
   @Search.defaultSearchElement: true
+  @UI.facet: [ { id: 'Main',
+                 type: #IDENTIFICATION_REFERENCE,
+                 label: 'Business Partner',
+                 position: 10 } ]
   @UI.lineItem: [{ position: 10 }]
   @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  // Number and description are separate columns
+  @UI.textArrangement: #TEXT_SEPARATE
   Identifier;
   
   @EndUserText.label: 'Description'
   @Search.defaultSearchElement: true
   @UI.lineItem: [{ position: 20 }]
-  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
   Description;
 }

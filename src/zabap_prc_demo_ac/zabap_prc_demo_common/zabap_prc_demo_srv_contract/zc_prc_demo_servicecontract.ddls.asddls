@@ -14,8 +14,12 @@ define root view entity ZC_PRC_DEMO_ServiceContract
   key UUID,
 
       @ObjectModel.text.element: [ 'Description' ]
+      @Search.defaultSearchElement: true
       ServiceContractID       as S_CTR,
 
+      // High threshold: 'Test Contract 12' does not find 'Test Contract 1'
+      @Search.defaultSearchElement: true
+      @Search.fuzzinessThreshold: 0.95
       Description,
 
       @Search.defaultSearchElement: true
