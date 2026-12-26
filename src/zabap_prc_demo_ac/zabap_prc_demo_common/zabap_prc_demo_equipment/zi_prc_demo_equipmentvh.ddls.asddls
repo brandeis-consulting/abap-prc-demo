@@ -16,6 +16,7 @@ define view entity ZI_PRC_DEMO_EquipmentVH
       @Search.defaultSearchElement: true
   key Identifier,
 
+      @EndUserText.label: 'Category'
       @Search.defaultSearchElement: true
       @ObjectModel.foreignKey.association: '_EquipmentCategory'
       EquipmentCategory,

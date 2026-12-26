@@ -9,9 +9,11 @@
 define root view entity ZC_PRC_DEMO_EquipmentCategory
   as select from ZR_PRC_DEMO_EquipmentCategory as EquipmentCategory
 {
+      @EndUserText.label: 'Identifier'
       @Search.defaultSearchElement: true
   key Identifier,
 
+      @EndUserText.label: 'Description'
       @Search.defaultSearchElement: true
       Description as Description
 }

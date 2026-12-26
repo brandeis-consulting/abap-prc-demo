@@ -31,13 +31,28 @@ CLASS zcl_prc_demo_inboundequi_state IMPLEMENTATION.
     records = CORRESPONDING #( it_original_data ).
     CHECK records IS NOT INITIAL.
 
-    SELECT FROM zr_prc_processedobjecttp
-      FIELDS ExternalProcessedObjectUUID, ProcessName, FactoryClassName, State,
-             MessageText, MessageSeverityCode
+    SELECT FROM zr_prc_processedobjecttp AS object
+             LEFT OUTER JOIN zc_prc_processedstep AS step ON step~StepUUID = object~LatestStepUUID
+      FIELDS object~ExternalProcessedObjectUUID, object~ProcessName, object~FactoryClassName, object~State,
+             object~MessageText, object~MessageSeverityCode,
+             step~MessageClass, step~MessageNumber,
+             step~MessageVariable1, step~MessageVariable2, step~MessageVariable3, step~MessageVariable4
       FOR ALL ENTRIES IN @records
-      WHERE ExternalProcessedObjectUUID = @records-InboundUUID
-        AND ProcessName                 = @zcl_prc_demo_create_equi_proc=>co_process_name
+      WHERE object~ExternalProcessedObjectUUID = @records-InboundUUID
+        AND object~ProcessName                 = @zcl_prc_demo_create_equi_proc=>co_process_name
       INTO TABLE @DATA(processes).
+
+    " MessageText is stored in the language of the processing user: show the message in the logon
+    " language. A free text (SY/499, or no message class) is shown as stored.
+    LOOP AT processes ASSIGNING FIELD-SYMBOL(<process>).
+      IF     <process>-MessageClass IS NOT INITIAL
+         AND NOT ( <process>-MessageClass = 'SY' AND <process>-MessageNumber = '499' ).
+        MESSAGE ID <process>-MessageClass TYPE 'I' NUMBER <process>-MessageNumber
+                WITH <process>-MessageVariable1 <process>-MessageVariable2
+                     <process>-MessageVariable3 <process>-MessageVariable4
+                INTO <process>-MessageText.
+      ENDIF.
+    ENDLOOP.
 
     " The texts come from ABAP-PRC, like in its own apps
     TYPES: BEGIN OF ty_text,

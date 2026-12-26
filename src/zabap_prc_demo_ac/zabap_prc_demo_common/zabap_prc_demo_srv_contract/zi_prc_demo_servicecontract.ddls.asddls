@@ -14,14 +14,18 @@ define root view entity ZI_PRC_DEMO_ServiceContract
 {
   key uuid                                         as UUID,
 
+      @EndUserText.label: 'Service Contract'
       service_contract_id                          as ServiceContractID,
 
+      @EndUserText.label: 'Description'
       @Search.defaultSearchElement: true
       description                                  as Description,
 
+      @EndUserText.label: 'Sold-To Party'
       @ObjectModel.foreignKey.association: '_SoldToParty'
       sold_to_party_id                             as SoldToPartyID,
 
+      @EndUserText.label: 'Ship-To Party'
       @ObjectModel.foreignKey.association: '_ShipToParty'
       ship_to_party_id                             as ShipToPartyID,
 
@@ -31,6 +35,7 @@ define root view entity ZI_PRC_DEMO_ServiceContract
       @ObjectModel.foreignKey.association: '_ErrorStatus'
       error_status                                 as ErrorStatus,
 
+      @UI.hidden: true
       case error_status when 'E' then 1 else 3 end as ErrorStatusCriticality,
 
 

@@ -5,7 +5,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00002 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Description"
+msgstr "Beschreibung"
+
 #: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00001 DDDDLSRC02BT, maxlen=60
 #: DDLT/ZI_PRC_DEMO_SERVICECONTRACT/00001 DDDDLSRCT, maxlen=60
+#: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00003 DDDDLSRC03NT FIELDLABEL, maxlen=250
 msgid "Service Contract"
 msgstr "Servicevertrag"
+
+#: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00004 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Ship-To Party"
+msgstr "Warenempfänger"
+
+#: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00005 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Sold-To Party"
+msgstr "Auftraggeber"

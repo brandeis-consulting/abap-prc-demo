@@ -8,6 +8,7 @@ define view entity ZI_PRC_DEMO_BR_ErrorModeVH
 {
       @ObjectModel.text.element: [ 'Text' ]
   key Value as ErrorMode,
+      @EndUserText.label: 'Description'
       @Semantics.text: true
       Text
 }

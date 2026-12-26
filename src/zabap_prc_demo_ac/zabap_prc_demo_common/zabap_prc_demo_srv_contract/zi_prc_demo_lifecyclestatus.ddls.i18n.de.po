@@ -5,6 +5,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: DDLS/ZI_PRC_DEMO_LIFECYCLESTATUS/00002 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Description"
+msgstr "Beschreibung"
+
 #: DDLS/ZI_PRC_DEMO_LIFECYCLESTATUS/00001 DDDDLSRC02BT, maxlen=60
 #: DDLT/ZI_PRC_DEMO_LIFECYCLESTATUS/00001 DDDDLSRCT, maxlen=60
 msgid "Lifecycle Status Value Help"
