@@ -17,6 +17,8 @@ define root view entity ZC_PRC_DEMO_InboundEquipment
       @Consumption.valueHelpDefinition: [ { entity: { name: 'ZC_PRC_DEMO_EquipmentCategory', element: 'Identifier' } } ]
       @ObjectModel.text.element: [ 'EquipmentCategoryText' ]
       EquipmentCategory,
+      @Search.defaultSearchElement: true
+      @Search.fuzzinessThreshold: 0.8
       _EquipmentCategory.Description as EquipmentCategoryText,
 
       @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_PRC_DEMO_EquipmentVH', element: 'Identifier' } } ]
