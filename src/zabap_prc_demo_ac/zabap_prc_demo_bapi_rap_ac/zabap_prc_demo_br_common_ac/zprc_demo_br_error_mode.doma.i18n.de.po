@@ -11,7 +11,7 @@ msgstr "BAPI & RAP: Provozierter Fehlermodus"
 
 #: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00001, maxlen=60
 msgid "Check before save: Error message"
-msgstr "Prüfung vor dem Sichern: Fehlermeldung"
+msgstr "Prüfung vor dem Sichern: Fehlernachricht"
 
 #: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00005, maxlen=60
 msgid "Save: COMMIT WORK"
@@ -19,7 +19,7 @@ msgstr "Sichern: COMMIT WORK"
 
 #: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00002, maxlen=60
 msgid "Save: Error message"
-msgstr "Sichern: Fehlermeldung"
+msgstr "Sichern: Fehlernachricht"
 
 #: VALU/ZPRC_DEMO_BR_ERROR_MODE/DDTEXT 00006, maxlen=60
 msgid "Save: Lock error"

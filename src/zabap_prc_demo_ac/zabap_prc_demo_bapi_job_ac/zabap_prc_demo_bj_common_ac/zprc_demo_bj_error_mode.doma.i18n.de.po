@@ -15,7 +15,7 @@ msgstr "BAPI A: COMMIT WORK"
 
 #: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00001, maxlen=60
 msgid "BAPI A: Error message"
-msgstr "BAPI A: Fehlermeldung"
+msgstr "BAPI A: Fehlernachricht"
 
 #: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00005, maxlen=60
 msgid "BAPI A: Lock error"
@@ -43,7 +43,7 @@ msgstr "BAPI B: COMMIT WORK"
 
 #: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00008, maxlen=60
 msgid "BAPI B: Error message"
-msgstr "BAPI B: Fehlermeldung"
+msgstr "BAPI B: Fehlernachricht"
 
 #: VALU/ZPRC_DEMO_BJ_ERROR_MODE/DDTEXT 00012, maxlen=60
 msgid "BAPI B: Lock error"

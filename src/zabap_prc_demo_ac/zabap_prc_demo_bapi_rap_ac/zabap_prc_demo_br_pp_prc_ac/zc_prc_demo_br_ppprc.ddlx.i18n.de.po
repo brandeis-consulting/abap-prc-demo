@@ -15,7 +15,7 @@ msgstr "Beschreibung"
 
 #: TLGS/DDLXZC_PRC_DEMO_BR_PPPRC 06/0000100005TEXT, maxlen=255
 msgid "Latest Message (PRC)"
-msgstr "Letzte Meldung (PRC)"
+msgstr "Letzte Nachricht (PRC)"
 
 #: TLGS/DDLXZC_PRC_DEMO_BR_PPPRC 06/0000010005TEXT, maxlen=255
 #: TLGS/DDLXZC_PRC_DEMO_BR_PPPRC 06/0000080005TEXT, maxlen=255
