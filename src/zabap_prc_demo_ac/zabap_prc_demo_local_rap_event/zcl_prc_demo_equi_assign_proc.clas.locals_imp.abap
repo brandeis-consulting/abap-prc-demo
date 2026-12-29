@@ -20,6 +20,8 @@ ENDCLASS.
 "! Adds the contract and the item to the payload.
 "! The update goes through the service contract BO, so its lock applies: if the contract
 "! is locked, the step fails and the retry job assigns the equipment later.
+"! Steps run in parallel: after the update has locked the contract, the item is
+"! read again. If it is no longer free, the step fails instead of overwriting it.
 CLASS lcl_assign_to_srv_ctr DEFINITION INHERITING FROM lcl_root.
   PROTECTED SECTION.
     METHODS get_success_message REDEFINITION.
@@ -81,6 +83,21 @@ CLASS lcl_assign_to_srv_ctr IMPLEMENTATION.
     " FAILED or an error in REPORTED fails the step
     get_message_handler( )->add_eml_modify_result( i_failed   = ls_failed
                                                    i_reported = ls_reported ).
+
+    " The item was selected without a lock. Only now, with the contract locked, nobody else can
+    " change it: is it still free? Read from the database, where the update is not saved yet.
+    SELECT SINGLE FROM zprc_demo_sc_itm AS item
+             INNER JOIN zprc_demo_srvctr AS contract ON contract~uuid = item~parent_uuid
+           FIELDS @abap_true
+           WHERE item~uuid                 = @ls_free_item-UUID
+             AND item~equipment_id         = @space
+             AND contract~lifecycle_status IN @statuses
+           INTO @DATA(lv_still_free) ##NEEDED.
+    IF sy-subrc <> 0.
+      " Service contract &1 has changed - the step fails, the retry job looks for another item
+      MESSAGE e007(zprc_demo_event_equi) WITH mv_contract_id INTO lv_dummy_message ##NEEDED.
+      get_message_handler( )->add_message_from_sy( ).
+    ENDIF.
 
     " Shown in the app Processed Object. If the step fails, the payload stays as it was.
     payload-assigned_to = VALUE #( contract_id = ls_free_item-ServiceContractID

@@ -14,6 +14,18 @@ CLASS lcl_check IMPLEMENTATION.
   METHOD perform_transition.
     DATA(handler) = get_message_handler( ).
 
+    " Lock, then read, then change: otherwise the result could overwrite the status of a
+    " contract that was changed during the check. A locked contract fails the step.
+    DATA lock_failed   TYPE RESPONSE FOR FAILED EARLY zr_prc_demo_servicecontract.
+    DATA lock_reported TYPE RESPONSE FOR REPORTED EARLY zr_prc_demo_servicecontract.
+    SET LOCKS OF zr_prc_demo_servicecontract
+      ENTITY ServiceContract
+        FROM VALUE #( ( UUID = i_processed_object_ext_uuid ) )
+      FAILED lock_failed
+      REPORTED lock_reported.
+    handler->add_eml_modify_result( i_failed   = lock_failed
+                                    i_reported = lock_reported ).
+
     READ ENTITIES OF zr_prc_demo_servicecontract
       ENTITY ServiceContract
         FIELDS ( ServiceContractID ) WITH VALUE #( ( UUID = i_processed_object_ext_uuid ) )

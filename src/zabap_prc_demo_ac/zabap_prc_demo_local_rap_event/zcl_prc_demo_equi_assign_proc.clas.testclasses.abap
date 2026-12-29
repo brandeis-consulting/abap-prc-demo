@@ -14,7 +14,10 @@ CLASS ltc_assign DEFINITION INHERITING FROM zcl_prc_transition_handlr_test ABSTR
 
     CLASS-METHODS create_sql_double.
 
-    METHODS given_contracts.
+    "! @parameter i_taken_meanwhile    | The free item of SC-A has got an equipment after the step selected it
+    "! @parameter i_released_meanwhile | SC-A was released after the step selected its item
+    METHODS given_contracts IMPORTING i_taken_meanwhile    TYPE abap_bool DEFAULT abap_false
+                                      i_released_meanwhile TYPE abap_bool DEFAULT abap_false.
     METHODS given_assignment IMPORTING i_simulate_save TYPE abap_bool DEFAULT abap_true
                                        i_payload_json  TYPE zprc_payload_json OPTIONAL.
     "! Expects a failed step: the reason as message, "not assigned" as header
@@ -61,6 +64,15 @@ CLASS ltc_assign IMPLEMENTATION.
                                            ItemNumber  = i-item_number
                                            EquipmentId = i-equipment_id ) ).
 
+    " The step selects the item through the views and reads it again from the tables:
+    " what differs only in the tables has changed in between
+    IF i_taken_meanwhile = abap_true.
+      items[ uuid = co_free_item ]-equipment_id = 'EQ-OTHER'.
+    ENDIF.
+    IF i_released_meanwhile = abap_true.
+      contracts[ uuid = co_contract ]-lifecycle_status = zcl_prc_demo_cons_checker=>co_released.
+    ENDIF.
+
     sql_double->insert_test_data( contracts ).
     sql_double->insert_test_data( items ).
     sql_double->insert_test_data( contract_views ).
@@ -102,6 +114,8 @@ CLASS ltc_assign_to_contract DEFINITION INHERITING FROM ltc_assign FINAL
 
     METHODS first_free_item_is_assigned FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS no_free_item_fails          FOR TESTING.
+    METHODS item_taken_meanwhile_fails  FOR TESTING.
+    METHODS released_meanwhile_fails    FOR TESTING.
     METHODS result_is_added_to_payload  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS statuses_of_payload_decide  FOR TESTING RAISING zcx_prc_unit_of_work_failed.
     METHODS resume_uses_kept_criteria   FOR TESTING RAISING zcx_prc_unit_of_work_failed.
@@ -150,6 +164,18 @@ CLASS ltc_assign_to_contract IMPLEMENTATION.
 
   METHOD no_free_item_fails.
     assert_fails_with( '003' ).
+  ENDMETHOD.
+
+
+  METHOD item_taken_meanwhile_fails.
+    given_contracts( i_taken_meanwhile = abap_true ).
+    assert_fails_with( '007' ).
+  ENDMETHOD.
+
+
+  METHOD released_meanwhile_fails.
+    given_contracts( i_released_meanwhile = abap_true ).
+    assert_fails_with( '007' ).
   ENDMETHOD.
 
 

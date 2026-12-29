@@ -44,6 +44,12 @@
      <MSGNR>006</MSGNR>
      <TEXT>Assign Equipment to a Service Contract</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_EVENT_EQUI</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Service contract &amp;1 has changed - the assignment will be retried</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

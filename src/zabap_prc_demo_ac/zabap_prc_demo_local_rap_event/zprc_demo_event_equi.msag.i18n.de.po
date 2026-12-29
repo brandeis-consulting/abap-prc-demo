@@ -29,6 +29,10 @@ msgstr "Event-Verarbeitung für Equipments"
 msgid "No free item in an open or in-process service contract"
 msgstr "Keine freie Position in einem offenen oder laufenden Servicevertrag"
 
+#: MESS/ZPRC_DEMO_EVENT_EQUI007/TEXT, maxlen=73
+msgid "Service contract &1 has changed - the assignment will be retried"
+msgstr "Servicevertrag &1 hat sich geändert - die Zuordnung wird wiederholt"
+
 #: MESS/ZPRC_DEMO_EVENT_EQUI004/TEXT, maxlen=73
 msgid "Service contract &1 is locked - the assignment will be retried"
 msgstr "Servicevertrag &1 ist gesperrt - die Zuordnung wird wiederholt"
