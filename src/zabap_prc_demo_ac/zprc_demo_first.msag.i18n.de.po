@@ -1,0 +1,14 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRC_DEMO_FIRST/STEXT, maxlen=60
+msgid "ABAP-PRC Demo: The smallest process"
+msgstr "ABAP-PRC Demo: Der kleinste Prozess"
+
+#: MESS/ZPRC_DEMO_FIRST001/TEXT, maxlen=73
+msgid "First Process"
+msgstr "Erster Prozess"
