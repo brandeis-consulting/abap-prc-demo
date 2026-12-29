@@ -9,6 +9,6 @@ msgstr ""
 msgid "ABAP-PRC Demo: The smallest process"
 msgstr "ABAP-PRC Demo: Der kleinste Prozess"
 
-#: MESS/ZPRC_DEMO_FIRST001/TEXT, maxlen=73
+#: MESS/ZPRC_DEMO_FIRST 001/TEXT, maxlen=73
 msgid "First Process"
 msgstr "Erster Prozess"
