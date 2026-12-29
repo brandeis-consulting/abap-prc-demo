@@ -36,4 +36,7 @@ annotate entity ZC_PRC_DEMO_Equipment with
   @UI.selectionField: [{ position: 20 }]
   @UI.identification: [{ position: 20 }]
   EquipmentCategory;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
 }
