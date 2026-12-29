@@ -15,6 +15,10 @@ msgstr "Beschreibung"
 msgid "Service Contract"
 msgstr "Servicevertrag"
 
+#: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00006 DDDDLSRC03NT FIELDLABEL, maxlen=250
+msgid "Service Contract UUID"
+msgstr "UUID des Servicevertrags"
+
 #: DDLS/ZI_PRC_DEMO_SERVICECONTRACT/00004 DDDDLSRC03NT FIELDLABEL, maxlen=250
 msgid "Ship-To Party"
 msgstr "Warenempfänger"

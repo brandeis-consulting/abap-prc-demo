@@ -12,6 +12,7 @@ define root view entity ZI_PRC_DEMO_ServiceContract
   association [0..1] to ZI_PRC_DEMO_ErrorStatus     as _ErrorStatus     on $projection.ErrorStatus = _ErrorStatus.Value
 
 {
+      @EndUserText.label: 'Service Contract UUID'
   key uuid                                         as UUID,
 
       @EndUserText.label: 'Service Contract'
