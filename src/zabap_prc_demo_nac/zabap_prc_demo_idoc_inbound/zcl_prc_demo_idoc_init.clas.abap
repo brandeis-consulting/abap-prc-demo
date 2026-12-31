@@ -26,7 +26,6 @@ CLASS zcl_prc_demo_idoc_init DEFINITION
              text   TYPE string,
            END OF ty_result.
 
-    METHODS delete_records.
     METHODS get_idocs RETURNING VALUE(r_idocs) TYPE tt_idocs.
     METHODS send IMPORTING i_segments      TYPE tt_segments
                  RETURNING VALUE(r_result) TYPE ty_result.
@@ -40,7 +39,7 @@ ENDCLASS.
 CLASS zcl_prc_demo_idoc_init IMPLEMENTATION.
 
   METHOD if_oo_adt_classrun~main.
-    delete_records( ).
+    zcl_prc_demo_create_equi_init=>delete_records( CONV #( co_sender ) ).
     DATA(all_received) = abap_true.
 
     LOOP AT get_idocs( ) INTO DATA(segments).
@@ -56,33 +55,6 @@ CLASS zcl_prc_demo_idoc_init IMPLEMENTATION.
     ELSE.
       out->write( |Not received. Are the IDoc settings complete? See the documentation of package ZABAP_PRC_DEMO_IDOC_INBOUND| ).
     ENDIF.
-  ENDMETHOD.
-
-
-  METHOD delete_records.
-    " Technical cleanup of the demo data of this sender: no authorization checks
-    SELECT FROM zr_prc_demo_inboundequipment
-      FIELDS InboundUUID
-      WHERE Sender = @co_sender
-      INTO TABLE @DATA(records).
-    IF records IS INITIAL.
-      RETURN.
-    ENDIF.
-
-    SELECT FROM zr_prc_processedobjecttp WITH PRIVILEGED ACCESS
-      FIELDS UUID
-      FOR ALL ENTRIES IN @records
-      WHERE ExternalProcessedObjectUUID = @records-InboundUUID
-        AND ProcessName                 = @zcl_prc_demo_create_equi_proc=>co_process_name
-      INTO TABLE @DATA(processed).
-
-    MODIFY ENTITIES OF zr_prc_processedobjecttp PRIVILEGED
-           ENTITY ProcessedObject
-           DELETE FROM VALUE #( FOR p IN processed ( %key-uuid = p-UUID ) ).
-    MODIFY ENTITIES OF zr_prc_demo_inboundequipment
-           ENTITY InboundEquipment
-           DELETE FROM VALUE #( FOR r IN records ( %key-InboundUUID = r-InboundUUID ) ).
-    COMMIT ENTITIES.
   ENDMETHOD.
 
 

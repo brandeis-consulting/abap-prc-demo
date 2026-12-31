@@ -1,7 +1,7 @@
 "! <p class="shorttext synchronized">ABAP-PRC Demo: Initialize inbound equipment (F9)</p>
 "!
 "! Classrun: deletes the received records and their processed objects and
-"! simulates the sender, through the same entry point as a real call.
+"! simulates the sender by a direct call of the entry point, without RFC.
 "! Four of the eight records have an error that a correction in the app heals.
 "! The equipment and categories come from ZCL_PRC_DEMO_COMMON_INIT.
 CLASS zcl_prc_demo_create_equi_init DEFINITION
@@ -14,6 +14,11 @@ CLASS zcl_prc_demo_create_equi_init DEFINITION
 
     "! @parameter r_received | ABAP_TRUE: the records are stored
     CLASS-METHODS initialize RETURNING VALUE(r_received) TYPE abap_bool.
+
+    "! Deletes the records of one sender and their processed objects
+    "!
+    "! @parameter i_sender | Name of the sending system
+    CLASS-METHODS delete_records IMPORTING i_sender TYPE zr_prc_demo_inboundequipment-Sender.
 
   PROTECTED SECTION.
   PRIVATE SECTION.
@@ -39,6 +44,33 @@ CLASS zcl_prc_demo_create_equi_init IMPLEMENTATION.
     " No mailAddress is passed on: the demo sends no error notification
     r_received = zcl_prc_demo_inboundequi=>receive( i_sender    = 'WORKSHOP'
                                                      i_equipment = get_equipment( ) ).
+  ENDMETHOD.
+
+
+  METHOD delete_records.
+    " Technical cleanup of the demo data of this sender: no authorization checks
+    SELECT FROM zr_prc_demo_inboundequipment
+      FIELDS InboundUUID
+      WHERE Sender = @i_sender
+      INTO TABLE @DATA(records).
+    IF records IS INITIAL.
+      RETURN.
+    ENDIF.
+
+    SELECT FROM zr_prc_processedobjecttp WITH PRIVILEGED ACCESS
+      FIELDS UUID
+      FOR ALL ENTRIES IN @records
+      WHERE ExternalProcessedObjectUUID = @records-InboundUUID
+        AND ProcessName                 = @zcl_prc_demo_create_equi_proc=>co_process_name
+      INTO TABLE @DATA(processed).
+
+    MODIFY ENTITIES OF zr_prc_processedobjecttp PRIVILEGED
+           ENTITY ProcessedObject
+           DELETE FROM VALUE #( FOR p IN processed ( %key-uuid = p-UUID ) ).
+    MODIFY ENTITIES OF zr_prc_demo_inboundequipment
+           ENTITY InboundEquipment
+           DELETE FROM VALUE #( FOR r IN records ( %key-InboundUUID = r-InboundUUID ) ).
+    COMMIT ENTITIES.
   ENDMETHOD.
 
 

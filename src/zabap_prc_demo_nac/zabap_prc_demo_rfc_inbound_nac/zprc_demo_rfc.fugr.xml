@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_FUGR" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <AREAT>ABAP-PRC Demo: RFC inbound</AREAT>
+   <INCLUDES>
+    <SOBJ_NAME>LZPRC_DEMO_RFCTOP</SOBJ_NAME>
+    <SOBJ_NAME>SAPLZPRC_DEMO_RFC</SOBJ_NAME>
+   </INCLUDES>
+   <FUNCTIONS>
+    <item>
+     <FUNCNAME>Z_PRC_DEMO_RFC_RECEIVE_EQUI</FUNCNAME>
+     <REMOTE_CALL>R</REMOTE_CALL>
+     <SHORT_TEXT>ABAP-PRC Demo: Receive equipment by RFC</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>I_SENDER</PARAMETER>
+       <TYP>ZPRC_DEMO_EQIN-SENDER</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_MESSAGE_NUMBER</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <TYP>ZPRC_DEMO_EQIN-MESSAGE_NUMBER</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_EQUIPMENT</PARAMETER>
+       <TYP>ZPRC_DEMO_T_INBOUNDEQUI</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXPORT>
+      <RSEXP>
+       <PARAMETER>E_RETURN</PARAMETER>
+       <TYP>BAPIRET2</TYP>
+      </RSEXP>
+     </EXPORT>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>I_SENDER</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_MESSAGE_NUMBER</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_EQUIPMENT</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>E_RETURN</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+   </FUNCTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

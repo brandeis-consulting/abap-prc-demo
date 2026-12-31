@@ -29,10 +29,12 @@ CLASS zcl_prc_demo_inboundequi DEFINITION
     "! No authorization check of its own: the caller's entry point (function
     "! module, web API) has to check the sender.
     "!
-    "! @parameter i_sender    | Name of the sending system
-    "! @parameter i_equipment | Records as they were sent
-    "! @parameter r_received  | ABAP_TRUE: all records are stored. ABAP_FALSE: none is; the sender has to repeat the call
+    "! @parameter i_sender         | Name of the sending system
+    "! @parameter i_message_number | Number of the message at the sender. A message of this sender that is already stored is confirmed, but not stored again
+    "! @parameter i_equipment      | Records as they were sent
+    "! @parameter r_received       | ABAP_TRUE: all records are stored. ABAP_FALSE: none is; the sender has to repeat the call
     CLASS-METHODS receive IMPORTING i_sender          TYPE zr_prc_demo_inboundequipment-Sender
+                                    i_message_number  TYPE zr_prc_demo_inboundequipment-MessageNumber OPTIONAL
                                     i_equipment       TYPE tt_equipment
                           RETURNING VALUE(r_received) TYPE abap_bool.
 
@@ -59,8 +61,9 @@ ENDCLASS.
 CLASS zcl_prc_demo_inboundequi IMPLEMENTATION.
 
   METHOD receive.
-    IF store( i_sender    = i_sender
-              i_equipment = i_equipment ) = abap_false.
+    IF store( i_sender         = i_sender
+              i_message_number = i_message_number
+              i_equipment      = i_equipment ) = abap_false.
       ROLLBACK ENTITIES.
       RETURN.
     ENDIF.

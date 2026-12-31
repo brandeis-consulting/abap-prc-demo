@@ -58,6 +58,10 @@ msgstr "Equipment einbauen"
 msgid "Link Serial Number"
 msgstr "Serialnummer verknüpfen"
 
+#: MESS/ZPRC_DEMO_API_EQUI 026/TEXT, maxlen=73
+msgid "No authorization to send equipment by RFC."
+msgstr "Keine Berechtigung, Equipment per RFC zu senden."
+
 #: MESS/ZPRC_DEMO_API_EQUI 001/TEXT, maxlen=73
 msgid "No serial number provided."
 msgstr "Keine Serialnummer angegeben."

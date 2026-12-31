@@ -152,6 +152,12 @@
      <MSGNR>025</MSGNR>
      <TEXT>The received equipment could not be stored.</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>No authorization to send equipment by RFC.</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

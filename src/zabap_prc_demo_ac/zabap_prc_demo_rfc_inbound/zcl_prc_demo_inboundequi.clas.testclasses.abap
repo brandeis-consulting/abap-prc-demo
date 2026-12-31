@@ -17,6 +17,7 @@ CLASS ltc_store DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
 
     METHODS wrong_records_are_stored_too   FOR TESTING.
     METHODS message_is_stored_once         FOR TESTING.
+    METHODS repeated_message_is_confirmed  FOR TESTING.
     METHODS other_sender_same_number       FOR TESTING.
     METHODS without_number_always_stored   FOR TESTING.
 
@@ -74,6 +75,17 @@ CLASS ltc_store IMPLEMENTATION.
     given_message( co_number ).
     cl_abap_unit_assert=>assert_equals( exp = VALUE zcl_prc_demo_inboundequi=>tt_records( ( co_known ) )
                                         act = store( ) ).
+  ENDMETHOD.
+
+
+  METHOD repeated_message_is_confirmed.
+    given_message( co_number ).
+    cl_abap_unit_assert=>assert_true(
+        zcl_prc_demo_inboundequi=>receive( i_sender         = co_sender
+                                           i_message_number = co_number
+                                           i_equipment      = VALUE #( ( equipment_number = 'INB42' ) ) ) ).
+    SELECT COUNT(*) FROM zprc_demo_eqin INTO @DATA(new_records).
+    cl_abap_unit_assert=>assert_equals( exp = 0 act = new_records ).
   ENDMETHOD.
 
 
