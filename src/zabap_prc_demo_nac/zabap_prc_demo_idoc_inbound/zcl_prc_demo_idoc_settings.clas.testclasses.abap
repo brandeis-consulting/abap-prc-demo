@@ -59,8 +59,10 @@ CLASS ltd_access IMPLEMENTATION.
                                          WHEN 3 THEN `2`
                                          WHEN 4 THEN `0`
                                          WHEN 5 THEN `6`
-                                         WHEN 6 THEN `Z_PRC_DEMO_IDOC_INPUT_EQUI`
-                                         WHEN 9 THEN `ZPRC_DEMO_EQUIPMENT` ) ) TO rows.
+                                         WHEN 6 THEN `Z_PRC_DEMO_IDOC_INPUT_EQUI / INPUTERROROCCURRED / MASSINPUTFINISHED`
+                                                  && ` / IDOCPACKET / IDOCAPPL / INPUTFINISHED`
+                                         WHEN 8 THEN `A`
+                                         WHEN 9 THEN `ZPRC_DEMO_EQUIPMENT / X / 1` ) ) TO rows.
     ENDIF.
   ENDMETHOD.
 
@@ -89,6 +91,7 @@ CLASS ltc_settings DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHO
     METHODS creates_all_in_order         FOR TESTING.
     METHODS second_run_changes_nothing   FOR TESTING.
     METHODS other_values_stop_creation   FOR TESTING.
+    METHODS other_events_are_noticed     FOR TESTING.
     METHODS stops_after_silent_error     FOR TESTING.
     METHODS removes_in_reverse_order     FOR TESTING.
     METHODS logical_system_on_request    FOR TESTING.
@@ -154,6 +157,14 @@ CLASS ltc_settings IMPLEMENTATION.
     create( ).
     cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-differs act = status_of( 5 ) ).
     cl_abap_unit_assert=>assert_initial( access->calls ).
+  ENDMETHOD.
+
+
+  METHOD other_events_are_noticed.
+    " The function module is right, but without the events the workflow would not hear of errors
+    access->rows = VALUE #( ( id = 6 values = `Z_PRC_DEMO_IDOC_INPUT_EQUI /  /  /  /  / ` ) ).
+    create( ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-differs act = status_of( 6 ) ).
   ENDMETHOD.
 
 

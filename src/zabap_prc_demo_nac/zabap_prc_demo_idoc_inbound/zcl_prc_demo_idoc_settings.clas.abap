@@ -216,6 +216,8 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
     DATA(idoc_type)    = |{ zcl_prc_demo_idoc_inbound=>co_idoc_type }|.
     DATA(sender)       = |{ zcl_prc_demo_idoc_init=>co_sender }|.
 
+    " Values: texts, the release and the agent are left out. They depend on who created
+    " the setting and when, and the demo works with others too
     r_settings = VALUE #(
         ( id = co_id-message_type    transaction = 'WE81' view = 'VEDI_EDMSG' all_clients = abap_true
           key = message_type )
@@ -228,13 +230,14 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
         ( id = co_id-process_code    transaction = 'WE42' view = 'VED2_TEDE2'
           key = |{ co_process_code }| values = '6' )
         ( id = co_id-process_module  transaction = 'BD67' view = 'TBD52'
-          key = |{ co_process_code } / { co_function }| values = |{ co_function }| )
+          key = |{ co_process_code } / { co_function }|
+          values = |{ co_function } / INPUTERROROCCURRED / MASSINPUTFINISHED / IDOCPACKET / IDOCAPPL / INPUTFINISHED| )
         ( id = co_id-logical_system  transaction = 'BD54' view = 'V_TBDLS'    all_clients = abap_true
           key = sender )
         ( id = co_id-partner         transaction = 'WE20'
-          key = |LS { sender }| )
+          key = |LS { sender }| values = 'A' )
         ( id = co_id-partner_inbound transaction = 'WE20'
-          key = |LS { sender } / { message_type }| values = |{ co_process_code }| ) ).
+          key = |LS { sender } / { message_type }| values = |{ co_process_code } / X / 1| ) ).
   ENDMETHOD.
 
 

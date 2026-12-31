@@ -128,9 +128,14 @@ CLASS lcl_access IMPLEMENTATION.
           INTO @r_state.
       WHEN zcl_prc_demo_idoc_settings=>co_id-process_module.
         SELECT SINGLE FROM tbd52
-          FIELDS @abap_true, funcname
+          FIELDS funcname, event_type, mass_event, packetobjt, idocobjtyp, event_end
           WHERE evcode = @zcl_prc_demo_idoc_settings=>co_process_code
-          INTO @r_state.
+          INTO @DATA(process_module).
+        IF sy-subrc = 0.
+          r_state = VALUE #( found  = abap_true
+                             values = |{ process_module-funcname } / { process_module-event_type } / { process_module-mass_event } / |
+                                   && |{ process_module-packetobjt } / { process_module-idocobjtyp } / { process_module-event_end }| ).
+        ENDIF.
       WHEN zcl_prc_demo_idoc_settings=>co_id-logical_system.
         SELECT SINGLE FROM tbdls
           FIELDS @abap_true
@@ -138,13 +143,13 @@ CLASS lcl_access IMPLEMENTATION.
           INTO @r_state-found.
       WHEN zcl_prc_demo_idoc_settings=>co_id-partner.
         SELECT SINGLE FROM edpp1
-          FIELDS @abap_true
+          FIELDS @abap_true, matlvl
           WHERE parnum = @co_sender
             AND partyp = @co_partner_type
-          INTO @r_state-found.
+          INTO @r_state.
       WHEN zcl_prc_demo_idoc_settings=>co_id-partner_inbound.
         SELECT SINGLE FROM edp21
-          FIELDS @abap_true, evcode
+          FIELDS evcode, synchk, inmod
           WHERE sndprn = @co_sender
             AND sndprt = @co_partner_type
             AND sndpfc = @space
@@ -152,7 +157,11 @@ CLASS lcl_access IMPLEMENTATION.
             AND mescod = @space
             AND mesfct = @space
             AND test   = @space
-          INTO @r_state.
+          INTO @DATA(inbound).
+        IF sy-subrc = 0.
+          r_state = VALUE #( found  = abap_true
+                             values = |{ inbound-evcode } / { inbound-synchk } / { inbound-inmod }| ).
+        ENDIF.
     ENDCASE.
   ENDMETHOD.
 
