@@ -35,7 +35,7 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
            END OF ty_blocker.
     TYPES tt_blocker TYPE STANDARD TABLE OF ty_blocker WITH EMPTY KEY.
 
-    "! Only needed if the client records changes
+    " Only needed if the client records changes
     TYPES: BEGIN OF ty_requests,
              "! Workbench request for the settings of all clients
              workbench   TYPE e070-trkorr,
@@ -43,7 +43,7 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
              customizing TYPE e070-trkorr,
            END OF ty_requests.
 
-    "! The numbers are the order of creation; removal runs backwards
+    " The numbers are the order of creation; removal runs backwards
     CONSTANTS: BEGIN OF co_id,
                  message_type    TYPE i VALUE 1,
                  idoc_type       TYPE i VALUE 2,

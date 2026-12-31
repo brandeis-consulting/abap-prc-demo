@@ -121,7 +121,7 @@ CLASS ltc_settings IMPLEMENTATION.
 
 
   METHOD test_run_changes_nothing.
-    create( abap_false ).
+    create( i_go = abap_false ).
     cl_abap_unit_assert=>assert_initial( access->calls ).
     cl_abap_unit_assert=>assert_equals( exp = 9 act = lines( settings ) ).
     LOOP AT settings INTO DATA(setting).
