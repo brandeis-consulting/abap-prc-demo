@@ -33,7 +33,9 @@ ENDCLASS.
 CLASS ltc_store IMPLEMENTATION.
 
   METHOD class_setup.
-    sql_double = cl_osql_test_environment=>create( VALUE #( ( 'ZPRC_DEMO_EQIN' )
+    " STORE reads the view: the double of its table alone would leave it on the real data
+    sql_double = cl_osql_test_environment=>create( VALUE #( ( 'ZR_PRC_DEMO_INBOUNDEQUIPMENT' )
+                                                            ( 'ZPRC_DEMO_EQIN' )
                                                             ( 'ZPRC_DEMO_EQIN_D' ) ) ).
   ENDMETHOD.
 
@@ -114,12 +116,11 @@ CLASS ltc_store IMPLEMENTATION.
 
 
   METHOD given_message.
-    DATA records TYPE STANDARD TABLE OF zprc_demo_eqin WITH EMPTY KEY.
-    records = VALUE #( ( client         = sy-mandt
-                         inbound_uuid   = co_known
-                         equipment_id   = 'INB42'
-                         sender         = co_sender
-                         message_number = i_number ) ).
+    DATA records TYPE STANDARD TABLE OF zr_prc_demo_inboundequipment WITH EMPTY KEY.
+    records = VALUE #( ( InboundUUID     = co_known
+                         EquipmentNumber = 'INB42'
+                         Sender          = co_sender
+                         MessageNumber   = i_number ) ).
     sql_double->insert_test_data( records ).
   ENDMETHOD.
 

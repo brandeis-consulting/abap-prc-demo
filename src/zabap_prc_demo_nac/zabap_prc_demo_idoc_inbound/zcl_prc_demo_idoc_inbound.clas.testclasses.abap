@@ -36,7 +36,9 @@ ENDCLASS.
 CLASS ltc_process IMPLEMENTATION.
 
   METHOD class_setup.
-    sql_double = cl_osql_test_environment=>create( VALUE #( ( 'ZPRC_DEMO_EQIN' )
+    " The view too: an IDoc number that is already stored is looked up there
+    sql_double = cl_osql_test_environment=>create( VALUE #( ( 'ZR_PRC_DEMO_INBOUNDEQUIPMENT' )
+                                                            ( 'ZPRC_DEMO_EQIN' )
                                                             ( 'ZPRC_DEMO_EQIN_D' ) ) ).
   ENDMETHOD.
 
