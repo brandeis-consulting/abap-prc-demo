@@ -106,35 +106,35 @@ CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
 
   METHOD select.
     " Ranges typed like the fields they select
-    DATA range_contract_id      TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ServiceContractID.
-    DATA range_sold_to_party    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-SoldToPartyID.
-    DATA range_ship_to_party    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ShipToPartyID.
-    DATA range_lifecycle_status TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-LifecycleStatus.
-    DATA range_error_status     TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ErrorStatus.
+    DATA contracts          TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ServiceContractID.
+    DATA sold_to_parties    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-SoldToPartyID.
+    DATA ship_to_parties    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ShipToPartyID.
+    DATA lifecycle_statuses TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-LifecycleStatus.
+    DATA error_statuses     TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ErrorStatus.
 
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-contract_id
-               IMPORTING e_range          = range_contract_id ).
+               IMPORTING e_range          = contracts ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-sold_to_party
-               IMPORTING e_range          = range_sold_to_party ).
+               IMPORTING e_range          = sold_to_parties ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-ship_to_party
-               IMPORTING e_range          = range_ship_to_party ).
+               IMPORTING e_range          = ship_to_parties ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-lifecycle_status
-               IMPORTING e_range          = range_lifecycle_status ).
+               IMPORTING e_range          = lifecycle_statuses ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-error_status
-               IMPORTING e_range          = range_error_status ).
+               IMPORTING e_range          = error_statuses ).
 
     SELECT DISTINCT ServiceContractID, ContractUUID
       FROM ZI_PRC_Demo_SrvCtrItemSel
-      WHERE ServiceContractID IN @range_contract_id
-        AND SoldToPartyID     IN @range_sold_to_party
-        AND ShipToPartyID     IN @range_ship_to_party
-        AND LifecycleStatus   IN @range_lifecycle_status
-        AND ErrorStatus       IN @range_error_status
+      WHERE ServiceContractID IN @contracts
+        AND SoldToPartyID     IN @sold_to_parties
+        AND ShipToPartyID     IN @ship_to_parties
+        AND LifecycleStatus   IN @lifecycle_statuses
+        AND ErrorStatus       IN @error_statuses
       INTO TABLE @DATA(selected).
 
     r_objects = VALUE #( FOR s IN selected ( id   = s-ServiceContractID
