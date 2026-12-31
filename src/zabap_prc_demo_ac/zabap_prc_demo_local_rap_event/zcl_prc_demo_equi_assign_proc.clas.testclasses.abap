@@ -447,3 +447,31 @@ CLASS ltc_number_formats IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+
+
+"! Handler of each state: an unknown state has none, the engine reports it
+CLASS ltc_handler DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+  PRIVATE SECTION.
+    METHODS start_has_a_handler    FOR TESTING.
+    METHODS unknown_state_has_none FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltc_handler IMPLEMENTATION.
+  METHOD start_has_a_handler.
+    DATA process TYPE REF TO zif_prc_process.
+    process = NEW zcl_prc_demo_equi_assign_proc( ).
+    cl_abap_unit_assert=>assert_bound(
+        process->get_transition_handler( i_start_state      = zif_prc_process=>co_start
+                                         i_processed_object = '1' ) ).
+  ENDMETHOD.
+
+
+  METHOD unknown_state_has_none.
+    DATA process TYPE REF TO zif_prc_process.
+    process = NEW zcl_prc_demo_equi_assign_proc( ).
+    cl_abap_unit_assert=>assert_not_bound(
+        process->get_transition_handler( i_start_state      = 'UNKNOWN'
+                                         i_processed_object = '1' ) ).
+  ENDMETHOD.
+ENDCLASS.
