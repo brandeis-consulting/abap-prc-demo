@@ -1,0 +1,170 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TITLE, maxlen=70
+msgid "ABAP-PRC Demo: IDoc settings"
+msgstr "ABAP-PRC-Demo: IDoc-Einstellungen"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT A01 14, maxlen=14
+msgid "All clients"
+msgstr "Alle Mandanten"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_LOGSYS, maxlen=30
+msgid "Also the logical system"
+msgstr "Auch das logische System"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_GO, maxlen=30
+msgid "Change the system"
+msgstr "System ändern"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT F02 85, maxlen=85
+msgid "Check these settings in the transaction shown and maintain them by hand if needed."
+msgstr "Diese Einstellungen in der genannten Transaktion prüfen, bei Bedarf von Hand pflegen."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT T04 10, maxlen=10
+msgid "Client"
+msgstr "Mandant"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_CREATE, maxlen=30
+msgid "Create the settings"
+msgstr "Einstellungen anlegen"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_TRCUST, maxlen=30
+msgid "Customizing request"
+msgstr "Customizing-Auftrag"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S10 14, maxlen=14
+msgid "FAILED"
+msgstr "FEHLGESCHLAGEN"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT B02 10, maxlen=10
+msgid "How to run"
+msgstr "Ausführung"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P06 22, maxlen=22
+msgid "Missing authorization:"
+msgstr "Fehlende Berechtigung:"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT T01 10, maxlen=10
+msgid "No."
+msgstr "Nr."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT H03 37, maxlen=37
+msgid "Not possible, nothing was changed:"
+msgstr "Nicht möglich, nichts wurde geändert:"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT F01 72, maxlen=72
+msgid "Nothing was changed. To change the settings, select \"Change the system\"."
+msgstr "Nichts wurde geändert. Zum Ändern \"System ändern\" ankreuzen."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT C01 74, maxlen=74
+msgid "Received IDocs name the logical system as sender, so it stays by default."
+msgstr "Empfangene IDocs nennen das logische System als Absender, daher bleibt es."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_REMOVE, maxlen=30
+msgid "Remove the settings"
+msgstr "Einstellungen entfernen"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT C02 80, maxlen=80
+msgid "Requests: only if the client records changes. Partner profiles are not recorded."
+msgstr "Aufträge: nur bei Aufzeichnung. Partnervereinbarungen kommen nicht hinein."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT T05 10, maxlen=10
+msgid "Result"
+msgstr "Ergebnis"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT T03 11, maxlen=11
+msgid "Setting"
+msgstr "Einstellung"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT H02 29, maxlen=29
+msgid "Settings are changed"
+msgstr "Einstellungen werden geändert"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P03 71, maxlen=71
+msgid "Settings for all clients cannot be changed from this client."
+msgstr "Mandantenübergreifende Einstellungen sind in diesem Mandanten gesperrt."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT H01 33, maxlen=33
+msgid "TEST RUN: nothing is changed"
+msgstr "TESTLAUF: es wird nichts geändert"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P02 40, maxlen=40
+msgid "The client is closed for changes."
+msgstr "Der Mandant ist für Änderungen gesperrt."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P07 77, maxlen=77
+msgid "The client records changes: enter a customizing request."
+msgstr "Der Mandant zeichnet Änderungen auf: Bitte einen Customizing-Auftrag angeben."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P04 75, maxlen=75
+msgid "The client records changes: enter a workbench request."
+msgstr "Der Mandant zeichnet Änderungen auf: Bitte einen Workbench-Auftrag angeben."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P01 70, maxlen=70
+msgid "This is a productive client. The demo is for development systems only."
+msgstr "Produktiver Mandant. Die Demo ist nur für Entwicklungssysteme."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT P05 75, maxlen=75
+msgid "This request does not exist, is released or has another type:"
+msgstr "Dieser Auftrag existiert nicht, ist freigegeben oder hat einen anderen Typ:"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT T02 10, maxlen=10
+msgid "Trans."
+msgstr "Trans."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT B01 10, maxlen=10
+msgid "What to do"
+msgstr "Aktion"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT C03 49, maxlen=49
+msgid "Without this checkbox the report changes nothing."
+msgstr "Ohne dieses Kennzeichen ändert der Report nichts."
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/SELECT P_TRKORR, maxlen=30
+msgid "Workbench request"
+msgstr "Workbench-Auftrag"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S03 17, maxlen=17
+msgid "already exists"
+msgstr "bereits vorhanden"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S02 10, maxlen=10
+msgid "created"
+msgstr "angelegt"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S07 15, maxlen=15
+msgid "does not exist"
+msgstr "nicht vorhanden"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S04 44, maxlen=44
+msgid "exists with other values, not changed"
+msgstr "mit anderen Werten vorhanden, nicht geändert"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S09 38, maxlen=38
+msgid "kept, other settings use it"
+msgstr "bleibt, andere Einstellungen nutzen es"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S08 34, maxlen=34
+msgid "kept, received IDocs name it"
+msgstr "bleibt, empfangene IDocs nennen es"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S11 32, maxlen=32
+msgid "not done after the error"
+msgstr "nach dem Fehler nicht ausgeführt"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S06 10, maxlen=10
+msgid "removed"
+msgstr "entfernt"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S01 15, maxlen=15
+msgid "will be created"
+msgstr "wird angelegt"
+
+#: RPT4/ZPRC_DEMO_IDOC_SETTINGS/TEXT S05 15, maxlen=15
+msgid "will be removed"
+msgstr "wird entfernt"
