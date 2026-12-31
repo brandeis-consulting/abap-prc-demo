@@ -22,7 +22,7 @@ with additional save
   update ( features : instance );
   delete;
 
-  // One format for numbers, whoever writes them: 1 and 0000000001 are the same equipment
+  // One format for numbers, whoever writes them: 1 and 0000000001 are the same number
   determination standardizeNumbers on modify
     { field EquipmentNumber, SerialNumber, EquipmentCategory, SuperordinateEquipment; }
 

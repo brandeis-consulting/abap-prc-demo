@@ -76,8 +76,8 @@ ENDCLASS.
 CLASS lhc_inboundequipment IMPLEMENTATION.
 
   METHOD get_global_authorizations.
-    " Demo data: everybody who may start the app may correct. Who may resume is
-    " decided per record, by ABAP-PRC.
+    " No check of its own: everybody who may start the app may correct. Who may
+    " resume is decided per record, by ABAP-PRC.
     result = VALUE #( %create               = if_abap_behv=>auth-allowed
                       %update               = if_abap_behv=>auth-allowed
                       %delete               = if_abap_behv=>auth-allowed

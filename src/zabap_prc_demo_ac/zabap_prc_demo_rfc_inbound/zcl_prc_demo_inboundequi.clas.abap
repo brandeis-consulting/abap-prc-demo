@@ -2,7 +2,7 @@
 "!
 "! The one entry point of the interface. A remote-enabled function module or a
 "! web API only passes its data on:
-"! <p>DATA(received) = zcl_prc_demo_inboundequi=>receive( equipment ).</p>
+"! <p>DATA(received) = zcl_prc_demo_inboundequi=>receive( i_sender = sender i_equipment = data ).</p>
 "! A caller that commits itself, for example an IDoc function module, calls STORE.
 "!
 "! Every record is stored as it comes, wrong ones included, and gets a processed

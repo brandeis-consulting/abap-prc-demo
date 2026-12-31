@@ -13,7 +13,7 @@ annotate entity ZC_PRC_DEMO_InboundEquipment with
 
   @EndUserText.label: 'Equipment Number'
   @UI: { lineItem:       [ { position: 10 },
-                           { type: #FOR_ACTION, dataAction: 'resumeProcess', label: 'Resume Process', inline: true, position: 90 } ],
+                           { type: #FOR_ACTION, dataAction: 'resumeProcess', label: 'Resume Process', inline: true, position: 110 } ],
          identification: [ { position: 10 },
                            { type: #FOR_ACTION, dataAction: 'resumeProcess', label: 'Resume Process' } ],
          selectionField: [ { position: 10 } ] }
@@ -35,35 +35,35 @@ annotate entity ZC_PRC_DEMO_InboundEquipment with
   SuperordinateEquipment;
 
   @EndUserText.label: 'Sender'
-  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ], selectionField: [ { position: 40 } ] }
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ], selectionField: [ { position: 50 } ] }
   Sender;
 
   @EndUserText.label: 'Message Number'
-  @UI: { lineItem: [ { position: 55 } ], identification: [ { position: 55 } ], selectionField: [ { position: 45 } ] }
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ], selectionField: [ { position: 60 } ] }
   MessageNumber;
 
   @EndUserText.label: 'Received At'
-  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ], selectionField: [ { position: 50 } ] }
+  @UI: { lineItem: [ { position: 70 } ], identification: [ { position: 70 } ], selectionField: [ { position: 70 } ] }
   LocalCreatedAt;
 
   @EndUserText.label: 'Process (PRC)'
-  @UI.identification: [ { position: 65 } ]
+  @UI.identification: [ { position: 80 } ]
   ProcessName;
 
   @UI.hidden: true
   ProcessNameText;
 
   @EndUserText.label: 'Process State (PRC)'
-  @UI: { lineItem:       [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ],
-         identification: [ { position: 70, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ] }
+  @UI: { lineItem:       [ { position: 90, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ],
+         identification: [ { position: 90, criticality: 'ProcessCriticality', criticalityRepresentation: #WITHOUT_ICON } ] }
   ProcessState;
 
   @UI.hidden: true
   ProcessStateText;
 
   @EndUserText.label: 'Latest Message (PRC)'
-  @UI: { lineItem:       [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ],
-         identification: [ { position: 80, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ] }
+  @UI: { lineItem:       [ { position: 100, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ],
+         identification: [ { position: 100, criticality: 'ProcessCriticality', criticalityRepresentation: #WITH_ICON } ] }
   ProcessMessage;
 
   @UI.hidden: true
