@@ -12,7 +12,7 @@ CLASS lcl_access DEFINITION FINAL.
     CONSTANTS co_sender_text  TYPE c LENGTH 40 VALUE 'ABAP-PRC Demo: Sender'.
 
     "! Starts the report for one setting. The views of one function group share
-    "! their global data: after V_TBD51, a new row in TBD52 fails in the same session
+    "! their global data, so each setting gets a new session
     METHODS maintain_in_own_session IMPORTING i_id           TYPE i
                                               i_action       TYPE vimty_tcode
                                               i_request      TYPE e070-trkorr

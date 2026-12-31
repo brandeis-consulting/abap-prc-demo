@@ -143,8 +143,9 @@ CLASS ltc_settings IMPLEMENTATION.
 
 
   METHOD creates_all_in_order.
+    " 6 before 5: a new process code without its function module aborts a job
     create( ).
-    cl_abap_unit_assert=>assert_equals( exp = VALUE tt_id( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ( 6 ) ( 7 ) ( 8 ) ( 9 ) )
+    cl_abap_unit_assert=>assert_equals( exp = VALUE tt_id( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 6 ) ( 5 ) ( 7 ) ( 8 ) ( 9 ) )
                                         act = access->calls ).
     LOOP AT settings INTO DATA(setting).
       cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = setting-status ).
@@ -205,8 +206,8 @@ CLASS ltc_settings IMPLEMENTATION.
     create( ).
     cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = status_of( 4 ) ).
     cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-failed act = status_of( 5 ) ).
-    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-not_reached act = status_of( 6 ) ).
-    cl_abap_unit_assert=>assert_equals( exp = 5 act = lines( access->calls ) ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-not_reached act = status_of( 7 ) ).
+    cl_abap_unit_assert=>assert_equals( exp = 6 act = lines( access->calls ) ).
   ENDMETHOD.
 
 
