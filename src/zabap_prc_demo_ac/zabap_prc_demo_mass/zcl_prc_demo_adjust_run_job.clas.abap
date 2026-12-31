@@ -1,13 +1,14 @@
 "! <p class="shorttext synchronized">Job for Adjustment Run</p>
 "!
-"! Run pattern: selects the service contracts to adjust; the run, creating the
-"! processed objects and processing them is done by ZCL_PRC_RUN_JOB.
+"! Selects the service contracts to adjust; the run, creating the processed objects and processing
+"! them is done by ZCL_PRC_RUN_JOB.
 "!
-"! The parameter P_SIM makes the run a simulation (IS_SIMULATION): set when the
-"! job is scheduled directly, or passed by the service contract app.
+"! The parameter P_SIM makes the run a simulation: set when the job is scheduled directly, or
+"! passed by the service contract app.
 CLASS zcl_prc_demo_adjust_run_job DEFINITION
   PUBLIC
-  INHERITING FROM zcl_prc_run_job FINAL
+  INHERITING FROM zcl_prc_run_job
+  FINAL
   CREATE PUBLIC.
 
   PUBLIC SECTION.
@@ -40,13 +41,10 @@ CLASS zcl_prc_demo_adjust_run_job DEFINITION
     METHODS get_process          REDEFINITION.
     METHODS select               REDEFINITION.
     METHODS is_simulation        REDEFINITION.
-
-  PRIVATE SECTION.
 ENDCLASS.
 
 
 CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
-
   METHOD if_apj_dt_exec_object~get_parameters.
     et_parameter_def = VALUE #(
         changeable_ind = abap_true
@@ -77,7 +75,6 @@ CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
           datatype       = 'C'
           length         = 1
           param_text     = 'Error Status' )
-
         ( selname    = co_parameter-equipment_category
           kind       = if_apj_dt_exec_object=>parameter
           datatype   = 'C'
@@ -109,35 +106,35 @@ CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
 
   METHOD select.
     " Ranges typed like the fields they select
-    DATA contracts        TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ServiceContractID.
-    DATA sold_to_parties  TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-SoldToPartyID.
-    DATA ship_to_parties  TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ShipToPartyID.
-    DATA lifecycle_states TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-LifecycleStatus.
-    DATA error_states     TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ErrorStatus.
+    DATA range_contract_id      TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ServiceContractID.
+    DATA range_sold_to_party    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-SoldToPartyID.
+    DATA range_ship_to_party    TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ShipToPartyID.
+    DATA range_lifecycle_status TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-LifecycleStatus.
+    DATA range_error_status     TYPE RANGE OF ZI_PRC_Demo_SrvCtrItemSel-ErrorStatus.
 
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-contract_id
-               IMPORTING e_range          = contracts ).
+               IMPORTING e_range          = range_contract_id ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-sold_to_party
-               IMPORTING e_range          = sold_to_parties ).
+               IMPORTING e_range          = range_sold_to_party ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-ship_to_party
-               IMPORTING e_range          = ship_to_parties ).
+               IMPORTING e_range          = range_ship_to_party ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-lifecycle_status
-               IMPORTING e_range          = lifecycle_states ).
+               IMPORTING e_range          = range_lifecycle_status ).
     get_range( EXPORTING i_select_options = i_select_options
                          i_name           = co_parameter-error_status
-               IMPORTING e_range          = error_states ).
+               IMPORTING e_range          = range_error_status ).
 
     SELECT DISTINCT ServiceContractID, ContractUUID
       FROM ZI_PRC_Demo_SrvCtrItemSel
-      WHERE ServiceContractID IN @contracts
-        AND SoldToPartyID     IN @sold_to_parties
-        AND ShipToPartyID     IN @ship_to_parties
-        AND LifecycleStatus   IN @lifecycle_states
-        AND ErrorStatus       IN @error_states
+      WHERE ServiceContractID IN @range_contract_id
+        AND SoldToPartyID     IN @range_sold_to_party
+        AND ShipToPartyID     IN @range_ship_to_party
+        AND LifecycleStatus   IN @range_lifecycle_status
+        AND ErrorStatus       IN @range_error_status
       INTO TABLE @DATA(selected).
 
     r_objects = VALUE #( FOR s IN selected ( id   = s-ServiceContractID
@@ -161,9 +158,9 @@ CLASS zcl_prc_demo_adjust_run_job IMPLEMENTATION.
     r_application_name = co_application_name.
   ENDMETHOD.
 
+
   METHOD get_application_name_text.
     " Rate Adjustment of Service Contracts
     MESSAGE s011(zprc_demo_adjust_run) INTO r_text.
   ENDMETHOD.
-
 ENDCLASS.
