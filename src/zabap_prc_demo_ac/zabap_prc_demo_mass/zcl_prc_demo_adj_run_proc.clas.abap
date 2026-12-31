@@ -40,23 +40,29 @@ CLASS zcl_prc_demo_adj_run_proc IMPLEMENTATION.
       WHEN zif_prc_process~co_start.
         r_transition_handler = NEW lcl_adjust( ).
       WHEN OTHERS.
-        " unexpected state
-        ASSERT 1 = 2.
+        " No handler: the engine reports ZPRC_PROCESS_MESSAGE/007
     ENDCASE.
   ENDMETHOD.
 
   METHOD zif_prc_process~get_url_for_processed_object.
     " The processed object carries the contract UUID (see the run job's select)
+    IF i_processed_object_uuid IS INITIAL.
+      RETURN.
+    ENDIF.
     TRY.
         cl_system_uuid=>convert_uuid_x16_static( EXPORTING uuid     = i_processed_object_uuid
-                                                 IMPORTING uuid_c36 = DATA(lv_contract_uuid) ).
+                                                 IMPORTING uuid_c36 = DATA(contract_uuid) ).
       CATCH cx_uuid_error.
         " No link rather than a runtime error in the app
         RETURN.
     ENDTRY.
-    " Contract app: S_CTR (contract ID, digits only) filters the list, the key UUID opens the page
-    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show?S_CTR={ i_processed_object }| &&
-                     |&UUID={ to_lower( lv_contract_uuid ) }|.
+    " Contract app: S_CTR (contract ID) filters the list, the key UUID opens the page. Escaped
+    " twice: as a parameter of the intent, and the intent as a part of the URL.
+    DATA(contract_id) = escape( val    = escape( val    = |{ i_processed_object }|
+                                                 format = cl_abap_format=>e_url_full )
+                                format = cl_abap_format=>e_url_full ).
+    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show?S_CTR={ contract_id }| &&
+                     |&UUID={ to_lower( contract_uuid ) }|.
   ENDMETHOD.
 
   METHOD zif_prc_process~supports_simulation.

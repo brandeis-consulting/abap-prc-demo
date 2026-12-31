@@ -93,8 +93,12 @@ CLASS zcl_prc_demo_cons_check_proc IMPLEMENTATION.
         " No link rather than a runtime error in the app
         RETURN.
     ENDTRY.
-    " Contract app: S_CTR (contract ID, digits only) filters the list, the key UUID opens the page
-    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show?S_CTR={ i_processed_object }| &&
+    " Contract app: S_CTR (contract ID) filters the list, the key UUID opens the page. Escaped
+    " twice: as a parameter of the intent, and the intent as a part of the URL.
+    DATA(contract_id) = escape( val    = escape( val    = |{ i_processed_object }|
+                                                 format = cl_abap_format=>e_url_full )
+                                format = cl_abap_format=>e_url_full ).
+    r_relative_url = |#ABAP_PRC_Demo_ServiceContract-show?S_CTR={ contract_id }| &&
                      |&UUID={ to_lower( contract_uuid ) }|.
   ENDMETHOD.
 

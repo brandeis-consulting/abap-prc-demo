@@ -89,8 +89,7 @@ CLASS zcl_prc_demo_equi_assign_proc IMPLEMENTATION.
       WHEN zif_prc_process~co_start.
         r_transition_handler = NEW lcl_assign_to_srv_ctr( ).
       WHEN OTHERS.
-        " unexpected state
-        ASSERT 1 = 2.
+        " No handler: the engine reports ZPRC_PROCESS_MESSAGE/007
     ENDCASE.
   ENDMETHOD.
 
