@@ -11,6 +11,12 @@ CLASS lcl_access DEFINITION FINAL.
     CONSTANTS co_text         TYPE c LENGTH 40 VALUE 'ABAP-PRC Demo: Equipment'.
     CONSTANTS co_sender_text  TYPE c LENGTH 40 VALUE 'ABAP-PRC Demo: Sender'.
 
+    "! Starts the report for one setting. The views of one function group share
+    "! their global data: after V_TBD51, a new row in TBD52 fails in the same session
+    METHODS maintain_in_own_session IMPORTING i_id           TYPE i
+                                              i_action       TYPE vimty_tcode
+                                              i_request      TYPE e070-trkorr
+                                    RETURNING VALUE(r_error) TYPE string.
     "! One row through the generated maintenance of the view, without its screen
     METHODS maintain IMPORTING i_id           TYPE i
                                i_action       TYPE vimty_tcode
@@ -241,7 +247,9 @@ CLASS lcl_access IMPLEMENTATION.
     r_error = SWITCH #( i_id
                         WHEN zcl_prc_demo_idoc_settings=>co_id-partner         THEN create_partner( )
                         WHEN zcl_prc_demo_idoc_settings=>co_id-partner_inbound THEN create_partner_inbound( )
-                        ELSE maintain( i_id = i_id i_action = 'INS' i_request = i_request ) ).
+                        ELSE COND #( WHEN i_own_session = abap_true
+                                     THEN maintain_in_own_session( i_id = i_id i_action = 'INS' i_request = i_request )
+                                     ELSE maintain( i_id = i_id i_action = 'INS' i_request = i_request ) ) ).
   ENDMETHOD.
 
 
@@ -249,7 +257,41 @@ CLASS lcl_access IMPLEMENTATION.
     r_error = SWITCH #( i_id
                         WHEN zcl_prc_demo_idoc_settings=>co_id-partner         THEN delete_partner( )
                         WHEN zcl_prc_demo_idoc_settings=>co_id-partner_inbound THEN delete_partner_inbound( )
-                        ELSE maintain( i_id = i_id i_action = 'DEL' i_request = i_request ) ).
+                        ELSE COND #( WHEN i_own_session = abap_true
+                                     THEN maintain_in_own_session( i_id = i_id i_action = 'DEL' i_request = i_request )
+                                     ELSE maintain( i_id = i_id i_action = 'DEL' i_request = i_request ) ) ).
+  ENDMETHOD.
+
+
+  METHOD maintain_in_own_session.
+    DATA(create) = xsdbool( i_action = 'INS' ).
+    DATA(remove) = xsdbool( i_action = 'DEL' ).
+    DATA workbench TYPE e070-trkorr.
+    DATA customizing TYPE e070-trkorr.
+
+    IF    i_id = zcl_prc_demo_idoc_settings=>co_id-process_code
+       OR i_id = zcl_prc_demo_idoc_settings=>co_id-process_module.
+      customizing = i_request.
+    ELSE.
+      workbench = i_request.
+    ENDIF.
+
+    FREE MEMORY ID zcl_prc_demo_idoc_settings=>co_memory_id.
+    SUBMIT zprc_demo_idoc_settings
+      WITH p_create = create
+      WITH p_remove = remove
+      WITH p_logsys = remove
+      WITH p_trkorr = workbench
+      WITH p_trcust = customizing
+      WITH p_go     = abap_true
+      WITH p_only   = i_id
+      EXPORTING LIST TO MEMORY
+      AND RETURN.
+    IMPORT message = r_error FROM MEMORY ID zcl_prc_demo_idoc_settings=>co_memory_id.
+    IF sy-subrc <> 0.
+      CLEAR r_error.
+    ENDIF.
+    FREE MEMORY ID zcl_prc_demo_idoc_settings=>co_memory_id.
   ENDMETHOD.
 
 

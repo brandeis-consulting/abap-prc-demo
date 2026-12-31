@@ -26,11 +26,14 @@ INTERFACE lif_access.
   METHODS is_in_use IMPORTING i_id            TYPE i
                               i_ignore_demo   TYPE abap_bool
                     RETURNING VALUE(r_in_use) TYPE abap_bool.
-  "! @parameter r_error | Message of SAP, initial if there is none
+  "! @parameter i_own_session | Run the maintenance of SAP in a session of its own
+  "! @parameter r_error       | Message of SAP, initial if there is none
   METHODS create IMPORTING i_id           TYPE i
                            i_request      TYPE e070-trkorr
+                           i_own_session  TYPE abap_bool
                  RETURNING VALUE(r_error) TYPE string.
   METHODS delete IMPORTING i_id           TYPE i
                            i_request      TYPE e070-trkorr
+                           i_own_session  TYPE abap_bool
                  RETURNING VALUE(r_error) TYPE string.
 ENDINTERFACE.

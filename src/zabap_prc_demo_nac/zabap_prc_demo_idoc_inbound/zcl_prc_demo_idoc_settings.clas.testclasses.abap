@@ -14,6 +14,7 @@ CLASS ltd_access DEFINITION FINAL FOR TESTING.
 
     DATA rows         TYPE STANDARD TABLE OF ty_row WITH EMPTY KEY.
     DATA calls        TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    DATA own_sessions TYPE i.
     DATA client       TYPE lif_access=>ty_client.
     DATA open_requests TYPE zcl_prc_demo_idoc_settings=>ty_requests.
     DATA missing      TYPE string.
@@ -53,6 +54,9 @@ CLASS ltd_access IMPLEMENTATION.
 
   METHOD lif_access~create.
     APPEND i_id TO calls.
+    IF i_own_session = abap_true.
+      own_sessions = own_sessions + 1.
+    ENDIF.
     IF i_id <> silent_error.
       APPEND VALUE #( id     = i_id
                       values = SWITCH #( i_id
@@ -68,6 +72,9 @@ CLASS ltd_access IMPLEMENTATION.
 
   METHOD lif_access~delete.
     APPEND i_id TO calls.
+    IF i_own_session = abap_true.
+      own_sessions = own_sessions + 1.
+    ENDIF.
     IF i_id <> silent_error.
       DELETE rows WHERE id = i_id.
     ENDIF.
@@ -89,6 +96,8 @@ CLASS ltc_settings DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHO
     METHODS setup.
     METHODS test_run_changes_nothing     FOR TESTING.
     METHODS creates_all_in_order         FOR TESTING.
+    METHODS each_setting_in_own_session  FOR TESTING.
+    METHODS single_setting_runs_here     FOR TESTING.
     METHODS second_run_changes_nothing   FOR TESTING.
     METHODS other_values_stop_creation   FOR TESTING.
     METHODS other_events_are_noticed     FOR TESTING.
@@ -140,6 +149,29 @@ CLASS ltc_settings IMPLEMENTATION.
     LOOP AT settings INTO DATA(setting).
       cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = setting-status ).
     ENDLOOP.
+  ENDMETHOD.
+
+
+  METHOD each_setting_in_own_session.
+    create( ).
+    cl_abap_unit_assert=>assert_equals( exp = 9 act = access->own_sessions ).
+    CLEAR access->own_sessions.
+    remove( ).
+    cl_abap_unit_assert=>assert_equals( exp = 8 act = access->own_sessions ).
+  ENDMETHOD.
+
+
+  METHOD single_setting_runs_here.
+    " Otherwise the report would start itself again and again
+    cut->create( EXPORTING i_go = abap_true i_only = 6
+                 IMPORTING e_settings = settings ).
+    cl_abap_unit_assert=>assert_equals( exp = 1 act = lines( settings ) ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = status_of( 6 ) ).
+    cut->remove( EXPORTING i_go = abap_true i_only = 6
+                 IMPORTING e_settings = settings ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-removed act = status_of( 6 ) ).
+    cl_abap_unit_assert=>assert_equals( exp = VALUE tt_id( ( 6 ) ( 6 ) ) act = access->calls ).
+    cl_abap_unit_assert=>assert_equals( exp = 0 act = access->own_sessions ).
   ENDMETHOD.
 
 

@@ -21,6 +21,9 @@ PARAMETERS p_go AS CHECKBOX.
 SELECTION-SCREEN COMMENT /1(79) TEXT-c03.
 SELECTION-SCREEN END OF BLOCK run.
 
+* Set only when the report starts itself for one setting
+PARAMETERS p_only TYPE i NO-DISPLAY.
+
 
 START-OF-SELECTION.
   PERFORM main.
@@ -34,14 +37,22 @@ FORM main.
   IF p_create = abap_true.
     idoc_settings->create( EXPORTING i_go       = p_go
                                      i_requests = VALUE #( workbench = p_trkorr customizing = p_trcust )
+                                     i_only     = p_only
                            IMPORTING e_settings = settings
                                      e_blockers = blockers ).
   ELSEIF p_remove = abap_true.
     idoc_settings->remove( EXPORTING i_go             = p_go
                                      i_logical_system = p_logsys
                                      i_requests       = VALUE #( workbench = p_trkorr customizing = p_trcust )
+                                     i_only           = p_only
                            IMPORTING e_settings       = settings
                                      e_blockers       = blockers ).
+  ENDIF.
+
+  IF p_only IS NOT INITIAL.
+    READ TABLE settings INTO DATA(setting) INDEX 1.
+    EXPORT message = setting-message TO MEMORY ID zcl_prc_demo_idoc_settings=>co_memory_id.
+    RETURN.
   ENDIF.
 
   IF p_go = abap_true.

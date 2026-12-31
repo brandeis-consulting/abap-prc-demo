@@ -82,6 +82,8 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
 
     CONSTANTS co_function     TYPE tfdir-funcname VALUE 'Z_PRC_DEMO_IDOC_INPUT_EQUI'.
     CONSTANTS co_process_code TYPE tede2-evcode VALUE 'ZPRC_DEMO_EQUIPMENT'.
+    "! The report returns the message of a single setting here
+    CONSTANTS co_memory_id    TYPE c LENGTH 30 VALUE 'ZPRC_DEMO_IDOC_SETTINGS'.
 
     METHODS constructor.
 
@@ -89,10 +91,12 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
     "!
     "! @parameter i_go       | Without it nothing is changed: the result is the plan
     "! @parameter i_requests | Requests, needed if the client records changes
+    "! @parameter i_only     | Only this setting, in the current session. Initial: all, one session each
     "! @parameter e_settings | The settings with their status
     "! @parameter e_blockers | Reasons why nothing can be changed
     METHODS create IMPORTING i_go       TYPE abap_bool
                              i_requests TYPE ty_requests OPTIONAL
+                             i_only     TYPE i OPTIONAL
                    EXPORTING e_settings TYPE tt_setting
                              e_blockers TYPE tt_blocker.
 
@@ -102,6 +106,7 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
     METHODS remove IMPORTING i_go             TYPE abap_bool
                              i_logical_system TYPE abap_bool DEFAULT abap_false
                              i_requests       TYPE ty_requests OPTIONAL
+                             i_only           TYPE i OPTIONAL
                    EXPORTING e_settings       TYPE tt_setting
                              e_blockers       TYPE tt_blocker.
 
@@ -109,7 +114,8 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
   PRIVATE SECTION.
     DATA access TYPE REF TO lif_access.
 
-    METHODS get_settings RETURNING VALUE(r_settings) TYPE tt_setting.
+    METHODS get_settings IMPORTING i_only            TYPE i
+                         RETURNING VALUE(r_settings) TYPE tt_setting.
     METHODS get_blockers IMPORTING i_settings        TYPE tt_setting
                                    i_requests        TYPE ty_requests
                          RETURNING VALUE(r_blockers) TYPE tt_blocker.
@@ -127,7 +133,7 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
   METHOD create.
     CLEAR: e_settings, e_blockers.
 
-    e_settings = get_settings( ).
+    e_settings = get_settings( i_only ).
     LOOP AT e_settings ASSIGNING FIELD-SYMBOL(<setting>).
       DATA(state) = access->get_state( <setting>-id ).
       <setting>-status = COND #( WHEN state-found = abap_false            THEN co_status-to_create
@@ -150,10 +156,11 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
         <setting>-status = co_status-not_reached.
         CONTINUE.
       ENDIF.
-      <setting>-message = access->create( i_id      = <setting>-id
-                                          i_request = COND #( WHEN <setting>-all_clients = abap_true
-                                                              THEN i_requests-workbench
-                                                              ELSE i_requests-customizing ) ).
+      <setting>-message = access->create( i_id          = <setting>-id
+                                          i_request     = COND #( WHEN <setting>-all_clients = abap_true
+                                                                  THEN i_requests-workbench
+                                                                  ELSE i_requests-customizing )
+                                          i_own_session = xsdbool( i_only IS INITIAL ) ).
       " Read again: the maintenance of SAP does not report every error
       state = access->get_state( <setting>-id ).
       <setting>-status = COND #( WHEN state-found = abap_true AND state-values = <setting>-values
@@ -166,7 +173,7 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
   METHOD remove.
     CLEAR: e_settings, e_blockers.
 
-    e_settings = get_settings( ).
+    e_settings = get_settings( i_only ).
     SORT e_settings BY id DESCENDING.
     LOOP AT e_settings ASSIGNING FIELD-SYMBOL(<setting>).
       DATA(state) = access->get_state( <setting>-id ).
@@ -200,10 +207,11 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
         <setting>-status = co_status-in_use.
         CONTINUE.
       ENDIF.
-      <setting>-message = access->delete( i_id      = <setting>-id
-                                          i_request = COND #( WHEN <setting>-all_clients = abap_true
-                                                              THEN i_requests-workbench
-                                                              ELSE i_requests-customizing ) ).
+      <setting>-message = access->delete( i_id          = <setting>-id
+                                          i_request     = COND #( WHEN <setting>-all_clients = abap_true
+                                                                  THEN i_requests-workbench
+                                                                  ELSE i_requests-customizing )
+                                          i_own_session = xsdbool( i_only IS INITIAL ) ).
       <setting>-status = COND #( WHEN access->get_state( <setting>-id )-found = abap_false
                                  THEN co_status-removed
                                  ELSE co_status-failed ).
@@ -238,6 +246,9 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
           key = |LS { sender }| values = 'A' )
         ( id = co_id-partner_inbound transaction = 'WE20'
           key = |LS { sender } / { message_type }| values = |{ co_process_code } / X / 1| ) ).
+    IF i_only IS NOT INITIAL.
+      DELETE r_settings WHERE id <> i_only.
+    ENDIF.
   ENDMETHOD.
 
 
