@@ -134,6 +134,24 @@
      <MSGNR>022</MSGNR>
      <TEXT>Install Equipment</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Equipment received: &amp;1. ABAP-PRC processes it in the background.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>The message contains no equipment.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRC_DEMO_API_EQUI</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>The received equipment could not be stored.</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

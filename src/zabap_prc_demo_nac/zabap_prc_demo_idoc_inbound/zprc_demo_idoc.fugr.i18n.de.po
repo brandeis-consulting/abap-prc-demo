@@ -1,0 +1,14 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: FNC1/Z_PRC_DEMO_IDOC_INPUT_EQUI ZPRC_DEMO_IDOC/TFTIT 00001, maxlen=74
+msgid "ABAP-PRC Demo: Equipment from IDocs"
+msgstr "ABAP-PRC-Demo: Equipment aus IDocs"
+
+#: LBT1/ZPRC_DEMO_IDOC/AREAT 00001, maxlen=40
+msgid "ABAP-PRC Demo: IDoc inbound"
+msgstr "ABAP-PRC-Demo: IDoc-Eingang"

@@ -38,6 +38,10 @@ annotate entity ZC_PRC_DEMO_InboundEquipment with
   @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ], selectionField: [ { position: 40 } ] }
   Sender;
 
+  @EndUserText.label: 'Message Number'
+  @UI: { lineItem: [ { position: 55 } ], identification: [ { position: 55 } ], selectionField: [ { position: 45 } ] }
+  MessageNumber;
+
   @EndUserText.label: 'Received At'
   @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ], selectionField: [ { position: 50 } ] }
   LocalCreatedAt;

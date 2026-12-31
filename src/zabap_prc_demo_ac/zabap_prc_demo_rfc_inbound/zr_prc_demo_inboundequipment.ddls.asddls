@@ -14,6 +14,8 @@ define root view entity ZR_PRC_DEMO_InboundEquipment
       equipment_category_id   as EquipmentCategory,
       cast( superordinate_equi_id as zprc_demo_equipment_number preserving type ) as SuperordinateEquipment,
       sender                  as Sender,
+      // Number of the message that brought the record, for example of the IDoc
+      message_number          as MessageNumber,
       @Semantics.user.createdBy: true
       local_created_by        as LocalCreatedBy,
       @Semantics.systemDateTime.createdAt: true

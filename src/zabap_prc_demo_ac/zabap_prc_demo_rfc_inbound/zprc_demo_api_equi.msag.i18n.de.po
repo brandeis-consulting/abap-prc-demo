@@ -38,6 +38,10 @@ msgstr "Anlegen des Equipments nicht erfolgreich."
 msgid "Equipment installed on superordinate equipment &1."
 msgstr "Equipment in übergeordnetes Equipment &1 eingebaut."
 
+#: MESS/ZPRC_DEMO_API_EQUI 023/TEXT, maxlen=73
+msgid "Equipment received: &1. ABAP-PRC processes it in the background."
+msgstr "Equipments empfangen: &1. ABAP-PRC verarbeitet sie im Hintergrund."
+
 #: MESS/ZPRC_DEMO_API_EQUI 013/TEXT, maxlen=73
 msgid "Equipment requires installation."
 msgstr "Equipment erfordert Einbau."
@@ -81,6 +85,14 @@ msgstr "Erfolgreich geprüft."
 #: MESS/ZPRC_DEMO_API_EQUI 007/TEXT, maxlen=73
 msgid "Superordinate equipment &1 does not exist."
 msgstr "Übergeordnetes Equipment &1 existiert nicht."
+
+#: MESS/ZPRC_DEMO_API_EQUI 024/TEXT, maxlen=73
+msgid "The message contains no equipment."
+msgstr "Die Nachricht enthält kein Equipment."
+
+#: MESS/ZPRC_DEMO_API_EQUI 025/TEXT, maxlen=73
+msgid "The received equipment could not be stored."
+msgstr "Das empfangene Equipment konnte nicht gespeichert werden."
 
 #: MESS/ZPRC_DEMO_API_EQUI 015/TEXT, maxlen=73
 msgid "The received record no longer exists."

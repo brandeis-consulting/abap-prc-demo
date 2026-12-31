@@ -14,7 +14,7 @@ with additional save
 {
   field ( numbering : managed, readonly ) InboundUUID;
   // Identify the record at the sender: not to be corrected
-  field ( readonly : update ) EquipmentNumber, Sender;
+  field ( readonly : update ) EquipmentNumber, Sender, MessageNumber;
   field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
 
   create;
@@ -43,6 +43,7 @@ with additional save
       EquipmentCategory      = equipment_category_id;
       SuperordinateEquipment = superordinate_equi_id;
       Sender                 = sender;
+      MessageNumber          = message_number;
       LocalCreatedBy         = local_created_by;
       LocalCreatedAt         = local_created_at;
       LocalLastChangedBy     = local_last_changed_by;
