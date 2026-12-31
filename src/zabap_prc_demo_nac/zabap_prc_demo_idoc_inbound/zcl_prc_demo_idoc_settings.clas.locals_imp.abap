@@ -22,6 +22,12 @@ CLASS lcl_access DEFINITION FINAL.
                                i_action       TYPE vimty_tcode
                                i_request      TYPE e070-trkorr
                      RETURNING VALUE(r_error) TYPE string.
+    "! A process code and its function module (TBD52) need each other: TBD52 accepts only
+    "! an existing process code, and for a new one with function module SAP starts the
+    "! maintenance of TBD52 itself (report RSETBD52), which fails in a job. So the process
+    "! code starts with another processing type and gets the right one at the end
+    METHODS create_process_code IMPORTING i_request      TYPE e070-trkorr
+                                RETURNING VALUE(r_error) TYPE string.
     METHODS call_maintenance IMPORTING i_view         TYPE dd02v-tabname
                                        i_action       TYPE vimty_tcode
                                        i_request      TYPE e070-trkorr
@@ -295,7 +301,63 @@ CLASS lcl_access IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD create_process_code.
+    " Type 5 needs an existing process of the old workflow. It is never started: no
+    " partner uses the process code yet
+    SELECT MIN( prctp ) FROM twfpt INTO @DATA(process).
+
+    DATA(process_code) = VALUE ved2_tede2( mandt  = sy-mandt
+                                           evcode = zcl_prc_demo_idoc_settings=>co_process_code
+                                           edivr2 = '5'
+                                           evenid = process
+                                           descrp = co_text ).
+    r_error = call_maintenance( i_view    = 'VED2_TEDE2'
+                                i_action  = 'INS'
+                                i_request = i_request
+                                i_entry   = process_code ).
+    IF r_error IS NOT INITIAL.
+      RETURN.
+    ENDIF.
+
+    IF lif_access~get_state( zcl_prc_demo_idoc_settings=>co_id-process_module )-found = abap_false.
+      r_error = maintain( i_id      = zcl_prc_demo_idoc_settings=>co_id-process_module
+                          i_action  = 'INS'
+                          i_request = i_request ).
+    ENDIF.
+
+    IF r_error IS INITIAL.
+      process_code-edivr2 = '6'.
+      CLEAR process_code-evenid.
+      r_error = call_maintenance( i_view    = 'VED2_TEDE2'
+                                  i_action  = 'UPD'
+                                  i_request = i_request
+                                  i_entry   = process_code ).
+    ENDIF.
+
+    IF r_error IS INITIAL.
+      " The change of the type clears the text
+      r_error = call_maintenance( i_view    = 'VED2_TEDE2'
+                                  i_action  = 'UPD'
+                                  i_request = i_request
+                                  i_entry   = process_code ).
+    ELSE.
+      " Not with the wrong type: the report would treat it as a setting of somebody else
+      process_code-edivr2 = '5'.
+      process_code-evenid = process.
+      call_maintenance( i_view    = 'VED2_TEDE2'
+                        i_action  = 'DEL'
+                        i_request = i_request
+                        i_entry   = process_code ).
+    ENDIF.
+  ENDMETHOD.
+
+
   METHOD maintain.
+    IF i_id = zcl_prc_demo_idoc_settings=>co_id-process_code AND i_action = 'INS'.
+      r_error = create_process_code( i_request ).
+      RETURN.
+    ENDIF.
+
     CASE i_id.
       WHEN zcl_prc_demo_idoc_settings=>co_id-message_type.
         r_error = call_maintenance( i_view    = 'VEDI_EDMSG'

@@ -67,6 +67,11 @@ CLASS ltd_access IMPLEMENTATION.
                                                   && ` / IDOCPACKET / IDOCAPPL / INPUTFINISHED`
                                          WHEN 8 THEN `A`
                                          WHEN 9 THEN `ZPRC_DEMO_EQUIPMENT / X / 1` ) ) TO rows.
+      IF i_id = 5 AND NOT line_exists( rows[ id = 6 ] ).
+        APPEND VALUE #( id     = 6
+                        values = `Z_PRC_DEMO_IDOC_INPUT_EQUI / INPUTERROROCCURRED / MASSINPUTFINISHED`
+                              && ` / IDOCPACKET / IDOCAPPL / INPUTFINISHED` ) TO rows.
+      ENDIF.
     ENDIF.
   ENDMETHOD.
 
@@ -96,6 +101,7 @@ CLASS ltc_settings DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHO
     METHODS setup.
     METHODS test_run_changes_nothing     FOR TESTING.
     METHODS creates_all_in_order         FOR TESTING.
+    METHODS missing_module_is_added      FOR TESTING.
     METHODS each_setting_in_own_session  FOR TESTING.
     METHODS single_setting_runs_here     FOR TESTING.
     METHODS second_run_changes_nothing   FOR TESTING.
@@ -143,9 +149,9 @@ CLASS ltc_settings IMPLEMENTATION.
 
 
   METHOD creates_all_in_order.
-    " 6 before 5: a new process code without its function module aborts a job
+    " 6 comes with 5
     create( ).
-    cl_abap_unit_assert=>assert_equals( exp = VALUE tt_id( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 6 ) ( 5 ) ( 7 ) ( 8 ) ( 9 ) )
+    cl_abap_unit_assert=>assert_equals( exp = VALUE tt_id( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ( 7 ) ( 8 ) ( 9 ) )
                                         act = access->calls ).
     LOOP AT settings INTO DATA(setting).
       cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = setting-status ).
@@ -153,9 +159,18 @@ CLASS ltc_settings IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD missing_module_is_added.
+    access->rows = VALUE #( ( id = 5 values = `6` ) ).
+    create( ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-exists act = status_of( 5 ) ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = status_of( 6 ) ).
+    cl_abap_unit_assert=>assert_true( xsdbool( line_exists( access->calls[ table_line = 6 ] ) ) ).
+  ENDMETHOD.
+
+
   METHOD each_setting_in_own_session.
     create( ).
-    cl_abap_unit_assert=>assert_equals( exp = 9 act = access->own_sessions ).
+    cl_abap_unit_assert=>assert_equals( exp = 8 act = access->own_sessions ).
     CLEAR access->own_sessions.
     remove( ).
     cl_abap_unit_assert=>assert_equals( exp = 8 act = access->own_sessions ).
@@ -206,8 +221,8 @@ CLASS ltc_settings IMPLEMENTATION.
     create( ).
     cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-created act = status_of( 4 ) ).
     cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-failed act = status_of( 5 ) ).
-    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-not_reached act = status_of( 7 ) ).
-    cl_abap_unit_assert=>assert_equals( exp = 6 act = lines( access->calls ) ).
+    cl_abap_unit_assert=>assert_equals( exp = zcl_prc_demo_idoc_settings=>co_status-not_reached act = status_of( 6 ) ).
+    cl_abap_unit_assert=>assert_equals( exp = 5 act = lines( access->calls ) ).
   ENDMETHOD.
 
 
@@ -283,7 +298,7 @@ CLASS ltc_settings IMPLEMENTATION.
     access->open_requests = VALUE #( workbench = 'AAAK900001' customizing = 'AAAK900002' ).
     create( i_requests = access->open_requests ).
     cl_abap_unit_assert=>assert_initial( blockers ).
-    cl_abap_unit_assert=>assert_equals( exp = 9 act = lines( access->calls ) ).
+    cl_abap_unit_assert=>assert_equals( exp = 8 act = lines( access->calls ) ).
   ENDMETHOD.
 
 

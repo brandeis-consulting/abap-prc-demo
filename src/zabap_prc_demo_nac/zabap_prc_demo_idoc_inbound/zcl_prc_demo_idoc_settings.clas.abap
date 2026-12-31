@@ -43,8 +43,7 @@ CLASS zcl_prc_demo_idoc_settings DEFINITION
              customizing TYPE e070-trkorr,
            END OF ty_requests.
 
-    " The order for maintenance by hand; removal runs backwards. Creation takes the
-    " order of GET_SETTINGS
+    " The numbers are the order of creation; removal runs backwards
     CONSTANTS: BEGIN OF co_id,
                  message_type    TYPE i VALUE 1,
                  idoc_type       TYPE i VALUE 2,
@@ -157,6 +156,12 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
         <setting>-status = co_status-not_reached.
         CONTINUE.
       ENDIF.
+      " The process code is created together with its function module
+      state = access->get_state( <setting>-id ).
+      IF state-found = abap_true AND state-values = <setting>-values.
+        <setting>-status = co_status-created.
+        CONTINUE.
+      ENDIF.
       <setting>-message = access->create( i_id          = <setting>-id
                                           i_request     = COND #( WHEN <setting>-all_clients = abap_true
                                                                   THEN i_requests-workbench
@@ -226,11 +231,7 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
     DATA(sender)       = |{ zcl_prc_demo_idoc_init=>co_sender }|.
 
     " Values: texts, the release and the agent are left out. They depend on who created
-    " the setting and when, and the demo works with others too.
-    " Order: the function module of the process code comes before the process code. When
-    " SAP saves a new process code, it starts the maintenance of TBD52 itself (report
-    " RSETBD52), without a function module. In a job that ends with an error, unless the
-    " row exists
+    " the setting and when, and the demo works with others too
     r_settings = VALUE #(
         ( id = co_id-message_type    transaction = 'WE81' view = 'VEDI_EDMSG' all_clients = abap_true
           key = message_type )
@@ -240,11 +241,11 @@ CLASS zcl_prc_demo_idoc_settings IMPLEMENTATION.
           key = |{ co_function } / { message_type }| values = '2' )
         ( id = co_id-input_type      transaction = 'BD51' view = 'V_TBD51'    all_clients = abap_true
           key = |{ co_function }| values = '0' )
+        ( id = co_id-process_code    transaction = 'WE42' view = 'VED2_TEDE2'
+          key = |{ co_process_code }| values = '6' )
         ( id = co_id-process_module  transaction = 'BD67' view = 'TBD52'
           key = |{ co_process_code } / { co_function }|
           values = |{ co_function } / INPUTERROROCCURRED / MASSINPUTFINISHED / IDOCPACKET / IDOCAPPL / INPUTFINISHED| )
-        ( id = co_id-process_code    transaction = 'WE42' view = 'VED2_TEDE2'
-          key = |{ co_process_code }| values = '6' )
         ( id = co_id-logical_system  transaction = 'BD54' view = 'V_TBDLS'    all_clients = abap_true
           key = sender )
         ( id = co_id-partner         transaction = 'WE20'
