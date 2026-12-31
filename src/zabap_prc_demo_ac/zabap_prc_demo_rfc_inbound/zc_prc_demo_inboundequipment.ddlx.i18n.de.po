@@ -22,11 +22,11 @@ msgstr "Equipment-Eingang"
 msgid "Inbound Equipment - UI"
 msgstr "Equipment-Eingang - UI"
 
-#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000100005TEXT, maxlen=255
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000110005TEXT, maxlen=255
 msgid "Latest Message (PRC)"
 msgstr "Letzte Nachricht (PRC)"
 
-#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000110005TEXT, maxlen=255
+#: TLGS/DDLXZC_PRC_DEMO_INBOUNDEQUIPMENT 06/0000100005TEXT, maxlen=255
 msgid "Message Number"
 msgstr "Nachrichtennummer"
 
