@@ -188,3 +188,52 @@ CLASS ltc_link IMPLEMENTATION.
                                                i_processed_object_uuid = VALUE #( ) ) ).
   ENDMETHOD.
 ENDCLASS.
+
+
+"! What the billing run selects: the fixed conditions of the view
+"! @testing ZI_PRC_Demo_SrvCtrToBill
+CLASS ltc_contracts_to_bill DEFINITION FINAL FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+  PRIVATE SECTION.
+    CLASS-DATA environment TYPE REF TO if_cds_test_environment.
+
+    CLASS-METHODS class_setup.
+    CLASS-METHODS class_teardown.
+
+    METHODS released_and_not_billed FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltc_contracts_to_bill IMPLEMENTATION.
+  METHOD class_setup.
+    environment = cl_cds_test_environment=>create( 'ZI_PRC_DEMO_SRVCTRTOBILL' ).
+  ENDMETHOD.
+
+
+  METHOD class_teardown.
+    environment->destroy( ).
+  ENDMETHOD.
+
+
+  METHOD released_and_not_billed.
+    DATA contracts TYPE STANDARD TABLE OF ZI_PRC_DEMO_ServiceContract WITH EMPTY KEY.
+    DATA billed    TYPE STANDARD TABLE OF zprc_demo_billed WITH EMPTY KEY.
+    contracts = VALUE #( LifecycleStatus = zcl_prc_demo_cons_checker=>co_released
+                         ( UUID = '000000000000000000000000000000C1' ServiceContractID = 'OPEN' )
+                         ( UUID = '000000000000000000000000000000C2' ServiceContractID = 'BILLED' )
+                         LifecycleStatus = 'A'
+                         ( UUID = '000000000000000000000000000000C3' ServiceContractID = 'DRAFT' ) ).
+    billed = VALUE #( contract_uuid = '000000000000000000000000000000C2'
+                      ( item_number = '000010' )
+                      ( item_number = '000020' ) ).
+    environment->clear_doubles( ).
+    environment->insert_test_data( contracts ).
+    environment->insert_test_data( billed ).
+
+    SELECT FROM ZI_PRC_Demo_SrvCtrToBill
+      FIELDS ServiceContractID
+      INTO TABLE @DATA(selected).
+
+    cl_abap_unit_assert=>assert_equals( exp = 1 act = lines( selected ) ).
+    cl_abap_unit_assert=>assert_equals( exp = 'OPEN' act = selected[ 1 ]-ServiceContractID ).
+  ENDMETHOD.
+ENDCLASS.
