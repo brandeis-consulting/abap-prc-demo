@@ -7,7 +7,8 @@ persistent table zprc_demo_srvctr
 lock master
 authorization master ( global )
 {
-  field ( readonly ) ContractUUID, ServiceContractID, Description, SoldToPartyID, ErrorStatus, ErrorStatusCriticality;
+  field ( numbering : managed, readonly ) ContractUUID;
+  field ( readonly ) ServiceContractID, Description, SoldToPartyID, ErrorStatus, ErrorStatusCriticality;
 
   // Run for the contracts matching the filter values of the list report
   static action startBillingRun parameter ZA_PRC_Demo_BillingParamSelOpt result [1] ZA_PRC_RunActionResponse;

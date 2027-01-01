@@ -231,6 +231,7 @@ CLASS ltc_contracts_to_bill IMPLEMENTATION.
 
     SELECT FROM ZI_PRC_Demo_SrvCtrToBill
       FIELDS ServiceContractID
+      WHERE ServiceContractID IN ( 'OPEN', 'BILLED', 'DRAFT' )
       INTO TABLE @DATA(selected).
 
     cl_abap_unit_assert=>assert_equals( exp = 1 act = lines( selected ) ).

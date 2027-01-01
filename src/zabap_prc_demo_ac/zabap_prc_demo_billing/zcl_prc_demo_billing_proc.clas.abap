@@ -94,6 +94,11 @@ CLASS zcl_prc_demo_billing_proc IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD zif_prc_process~supports_simulation.
+    r_result = abap_false.
+  ENDMETHOD.
+
+
   METHOD to_payload.
     r_json = xco_cp_json=>data->from_abap( i_payload )->to_string( ).
   ENDMETHOD.
