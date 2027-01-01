@@ -13,7 +13,10 @@ define view entity ZI_PRC_Demo_SrvCtrToBill
       ServiceContract.ServiceContractID,
       ServiceContract.Description,
       ServiceContract.SoldToPartyID,
-      ServiceContract.ErrorStatus
+      ServiceContract.ErrorStatus,
+
+      ServiceContract._SoldToParty,
+      ServiceContract._ErrorStatus
 }
 where ServiceContract.LifecycleStatus = 'D' // Released
   and BilledItem.contract_uuid        is null

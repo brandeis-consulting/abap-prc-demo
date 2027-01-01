@@ -1,0 +1,6 @@
+CLASS zbp_r_prc_demo_srvctrtobill DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF ZR_PRC_Demo_SrvCtrToBill.
+ENDCLASS.
+
+
+CLASS zbp_r_prc_demo_srvctrtobill IMPLEMENTATION.
+ENDCLASS.

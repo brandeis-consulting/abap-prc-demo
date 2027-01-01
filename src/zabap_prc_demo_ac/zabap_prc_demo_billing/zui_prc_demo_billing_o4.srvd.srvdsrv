@@ -1,0 +1,7 @@
+@EndUserText.label: 'Demo: Billing'
+define service ZUI_PRC_Demo_Billing_O4 {
+  expose ZC_PRC_Demo_SrvCtrToBill    as ServiceContractToBill;
+  expose ZI_PRC_Demo_SrvCtrToBill    as ServiceContractToBillVH;
+  expose ZC_PRC_DEMO_BusinessPartner as BusinessPartner;
+  expose ZI_PRC_DEMO_ErrorStatus     as ErrorStatus;
+}

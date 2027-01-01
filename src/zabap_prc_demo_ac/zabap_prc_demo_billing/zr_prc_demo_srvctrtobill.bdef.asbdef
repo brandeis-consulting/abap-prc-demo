@@ -1,0 +1,23 @@
+managed implementation in class ZBP_R_PRC_Demo_SrvCtrToBill unique;
+strict ( 2 );
+
+// No create, update or delete: the contracts are maintained in ZR_PRC_DEMO_ServiceContract
+define behavior for ZR_PRC_Demo_SrvCtrToBill alias ServiceContractToBill
+persistent table zprc_demo_srvctr
+lock master
+authorization master ( global )
+{
+  field ( readonly ) ContractUUID, ServiceContractID, Description, SoldToPartyID, ErrorStatus, ErrorStatusCriticality;
+
+  // Run for the contracts matching the filter values of the list report
+  static action startBillingRun parameter ZA_PRC_Demo_BillingParamSelOpt result [1] ZA_PRC_RunActionResponse;
+
+  mapping for zprc_demo_srvctr
+    {
+      ContractUUID      = uuid;
+      ServiceContractID = service_contract_id;
+      Description       = description;
+      SoldToPartyID     = sold_to_party_id;
+      ErrorStatus       = error_status;
+    }
+}

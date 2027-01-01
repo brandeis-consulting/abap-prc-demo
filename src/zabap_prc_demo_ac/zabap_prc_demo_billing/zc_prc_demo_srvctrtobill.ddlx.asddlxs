@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { typeName: 'Service Contract',
+                  typeNamePlural: 'Service Contracts to Bill',
+                  title: { type: #STANDARD, value: 'S_CTR' } }
+
+@UI.presentationVariant: [ { sortOrder: [ { by: 'S_CTR', direction: #ASC } ],
+                             visualizations: [ { type: #AS_LINEITEM } ] } ]
+
+annotate view ZC_PRC_Demo_SrvCtrToBill with
+
+{
+  @UI.hidden
+  ContractUUID;
+
+  // The run is started by a custom action in the UI app, which then opens the Runs app
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_PRC_Demo_SrvCtrToBill', element: 'ServiceContractID' } } ]
+  @EndUserText.label: 'Service Contract'
+  @UI.lineItem: [ { position: 10,
+                    type: #WITH_INTENT_BASED_NAVIGATION,
+                    semanticObject: 'ABAP_PRC_Demo_ServiceContract',
+                    semanticObjectAction: 'show' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @UI.textArrangement: #TEXT_LAST
+  S_CTR;
+
+  @UI.hidden
+  Description;
+
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZC_PRC_DEMO_BusinessPartner', element: 'Identifier' } } ]
+  @EndUserText.label: 'Sold-To Party'
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  @UI.textArrangement: #TEXT_FIRST
+  S_SOLD;
+
+  @EndUserText.label: 'Error Status'
+  @UI.lineItem: [ { position: 30, criticality: 'ErrorStatusCriticality' } ]
+  ErrorStatus;
+
+  @UI.hidden
+  ErrorStatusCriticality;
+}
